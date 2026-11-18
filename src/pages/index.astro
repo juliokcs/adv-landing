@@ -1,18 +1,32 @@
 ---
 // Página provisória até o layout base (#8) e o montador de seções (#11).
+import Monograma from '../assinatura/Monograma.astro';
+import { ESTILOS_MONOGRAMA, monogramaSvg } from '../assinatura/monograma';
+import { carregarCliente } from '../lib/cliente';
+
+const cliente = carregarCliente();
+const favicon = `data:image/svg+xml,${encodeURIComponent(
+  monogramaSvg(cliente.nome, 'emoldurado', { cor: '#ffffff', fundo: cliente.cores.primaria ?? '#1f2a37' }),
+)}`;
 ---
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>adv-landing</title>
+    <title>{cliente.nome}</title>
     <meta name="description" content="Sistema de landing pages para advogados." />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
     <main>
-      <h1>adv-landing</h1>
+      <h1>{cliente.nome}</h1>
       <p>Base do projeto pronta. As seções entram nas próximas issues.</p>
+      <ul style="display:flex;gap:2rem;list-style:none;padding:0">
+        {ESTILOS_MONOGRAMA.map((estilo) => (
+          <li style="inline-size:8rem"><Monograma nome={cliente.nome} estilo={estilo} rotulo={`Monograma ${estilo}`} /></li>
+        ))}
+      </ul>
     </main>
   </body>
 </html>

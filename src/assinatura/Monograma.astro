@@ -1,0 +1,36 @@
+---
+import { gerarMonograma, type EstiloMonograma } from './monograma';
+
+interface Props {
+  nome: string;
+  /** Composição; quem escolhe é o tema. */
+  estilo: EstiloMonograma;
+  /** Texto acessível. Sem ele, o monograma é decorativo (aria-hidden). */
+  rotulo?: string;
+  class?: string;
+}
+
+const { nome, estilo, rotulo, class: classe } = Astro.props;
+const m = gerarMonograma(nome, estilo);
+---
+<svg
+  class:list={['monograma', classe]}
+  viewBox={m.viewBox}
+  data-estilo={estilo}
+  role={rotulo ? 'img' : undefined}
+  aria-label={rotulo}
+  aria-hidden={rotulo ? undefined : 'true'}
+  focusable="false"
+>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    {m.tracos.map((t) => <path {...t.atributos} />)}
+  </g>
+</svg>
+
+<style>
+  .monograma {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+</style>
