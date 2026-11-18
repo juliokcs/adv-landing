@@ -36,3 +36,7 @@ Uma linha por decisão. Formato: `AAAA-MM-DD · decisão · motivo`.
 - 2026-11-18 · Depoimentos desligados por padrão (`depoimentos.ativo: false`) · o Provimento 205/2021 restringe menção a clientes e resultados; só ligar com autorização expressa e texto revisado.
 - 2026-11-18 · Na dúvida de gosto, prevalece a opção mais sóbria · regra do briefing.
 - 2026-11-18 · Stack aprovada pelo usuário · issue #1.
+- 2026-11-18 · Mensagens de validação do `cliente.json` com mapa de erros próprio em pt-BR · o locale `pt` do Zod 4 é português europeu ("Demasiado pequeno").
+- 2026-11-18 · Seção ligada em `secoes` sem conteúdo correspondente reprova o build; `depoimentos` também exige `depoimentos.ativo = true` · evita bloco vazio e depoimento publicado por engano.
+- 2026-11-18 · Schema ganhou `email`, `telefone`, `trajetoria`, `etapas` e `diferenciais` além dos campos listados na issue #3 · são o conteúdo das seções de contato, linha do tempo, "como funciona" e diferenciais.
+- 2026-11-18 · CNPJ é opcional e aceita o formato alfanumérico da Receita (2026) · advogado pessoa física não tem CNPJ.

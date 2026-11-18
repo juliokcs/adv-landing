@@ -1,0 +1,78 @@
+{
+  "tema": "classico-editorial",
+  "nome": "Marina Albuquerque Teles",
+  "oab": { "numero": "98.765", "uf": "MG" },
+  "cnpj": "12.345.678/0001-95",
+  "bio": "Advogada inscrita na OAB/MG desde 2011, com atuação em direito empresarial e contratos. Atende empresas de pequeno e médio porte em Belo Horizonte, com foco em prevenção de conflitos e organização documental.",
+  "manifesto": "Orientação jurídica clara, para que cada decisão seja tomada com informação suficiente.",
+  "areas": [
+    {
+      "titulo": "Direito Empresarial",
+      "resumo": "Constituição e alteração de sociedades, acordos de sócios e governança.",
+      "descricao": "Assessoria na escolha do tipo societário, redação de contrato social e acordo de sócios, e acompanhamento de alterações na junta comercial."
+    },
+    {
+      "titulo": "Contratos",
+      "resumo": "Elaboração e revisão de contratos civis e comerciais.",
+      "descricao": "Análise de cláusulas, riscos e obrigações antes da assinatura, e acompanhamento da execução do contrato."
+    },
+    {
+      "titulo": "Direito do Consumidor para empresas",
+      "resumo": "Adequação de políticas de venda, trocas e atendimento ao Código de Defesa do Consumidor."
+    }
+  ],
+  "formacao": [
+    { "curso": "Bacharelado em Direito", "instituicao": "Universidade Federal de Minas Gerais", "ano": 2010 },
+    { "curso": "Especialização em Direito Empresarial", "instituicao": "Pontifícia Universidade Católica de Minas Gerais", "ano": 2014 }
+  ],
+  "trajetoria": [
+    { "ano": 2011, "texto": "Inscrição na OAB/MG." },
+    { "ano": 2014, "texto": "Especialização em Direito Empresarial." },
+    { "ano": 2018, "texto": "Abertura do escritório próprio em Belo Horizonte." }
+  ],
+  "etapas": [
+    { "titulo": "Primeiro contato", "texto": "Você descreve a situação pelo formulário ou WhatsApp, e o escritório retorna para agendar a conversa." },
+    { "titulo": "Análise", "texto": "Os documentos são examinados e as alternativas jurídicas são apresentadas com seus riscos." },
+    { "titulo": "Acompanhamento", "texto": "Cada etapa é comunicada por escrito, com prazos e próximos passos." }
+  ],
+  "diferenciais": [
+    { "titulo": "Comunicação por escrito", "texto": "Orientações e andamentos registrados, para consulta a qualquer momento." },
+    { "titulo": "Atendimento presencial e remoto", "texto": "Reuniões no escritório ou por videochamada." }
+  ],
+  "fotos": {},
+  "cores": {},
+  "endereco": {
+    "logradouro": "Avenida Afonso Pena",
+    "numero": "1500",
+    "complemento": "sala 804",
+    "bairro": "Centro",
+    "cidade": "Belo Horizonte",
+    "uf": "MG",
+    "cep": "30130-005"
+  },
+  "email": "contato@exemplo.adv.br",
+  "whatsapp": "5531999990000",
+  "redes": {
+    "linkedin": "https://www.linkedin.com/in/exemplo"
+  },
+  "depoimentos": { "ativo": false, "itens": [] },
+  "faq": [
+    {
+      "pergunta": "Como funciona o primeiro atendimento?",
+      "resposta": "Após o contato, o escritório agenda uma reunião para entender a situação e indicar quais documentos serão necessários."
+    },
+    {
+      "pergunta": "O atendimento pode ser feito à distância?",
+      "resposta": "Sim. Reuniões podem ocorrer por videochamada, e documentos podem ser enviados em formato digital."
+    }
+  ],
+  "equipe": [],
+  "artigos": [
+    {
+      "titulo": "Acordo de sócios: o que costuma ser definido",
+      "resumo": "Pontos que sócios costumam combinar por escrito, como entrada e saída de sócios e distribuição de lucros.",
+      "data": "2026-09-15"
+    }
+  ],
+  "secoes": ["hero", "manifesto", "sobre", "areas", "como-funciona", "diferenciais", "artigos", "faq", "localizacao", "contato"]
+}
