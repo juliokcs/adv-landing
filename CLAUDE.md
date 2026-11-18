@@ -33,4 +33,5 @@ docs/                          # decisoes, checklist-oab, skills-usadas, screens
 Proibido: promessa de resultado, preço ou "consulta grátis" como chamariz, superlativos e mercantilismo ("o melhor", "ganhe sua causa"), menção a clientes ou casos. Obrigatório em todo site: nome e número da OAB/UF visíveis. Tom informativo e sóbrio. Detalhes em `docs/checklist-oab.md`.
 
 ## Fluxo de trabalho
+Respostas no chat em modo caveman (pt-BR, curtas). Código, commits, issues e docs em prosa normal.
 Uma issue por sessão: `gh issue view N` → branch `issue-N-slug` → implementar lendo só o necessário → build + check → commit `Closes #N` → PR/merge → comentário de 2–3 linhas na issue. Imprevistos viram issue nova. Decisões novas vão para `docs/decisoes.md` (uma linha).
