@@ -1,0 +1,18 @@
+---
+/**
+ * Renderiza as seções ligadas no `cliente.json`, na ordem dele. A lista vem de
+ * `virtual:adv/secoes` (ver `src/temas/index.ts`): variante do tema ou componente
+ * padrão, e nada das seções desligadas.
+ */
+import secoes from 'virtual:adv/secoes';
+import type { ClienteCarregado } from '../lib/cliente';
+import type { DefinicaoTema } from '../temas/tipos';
+
+interface Props {
+  cliente: ClienteCarregado;
+  tema: DefinicaoTema;
+}
+
+const { cliente, tema } = Astro.props;
+---
+{secoes.map(([secao, Componente]) => <Componente cliente={cliente} tema={tema} id={secao} />)}
