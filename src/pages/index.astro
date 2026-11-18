@@ -1,6 +1,8 @@
 ---
 // Página provisória até o layout base (#8) e o montador de seções (#11).
 import Monograma from '../assinatura/Monograma.astro';
+import Padrao from '../assinatura/Padrao.astro';
+import { FAMILIAS_PADRAO } from '../assinatura/padrao';
 import { ESTILOS_MONOGRAMA, monogramaSvg } from '../assinatura/monograma';
 import { carregarCliente } from '../lib/cliente';
 
@@ -25,6 +27,14 @@ const favicon = `data:image/svg+xml,${encodeURIComponent(
       <ul style="display:flex;gap:2rem;list-style:none;padding:0">
         {ESTILOS_MONOGRAMA.map((estilo) => (
           <li style="inline-size:8rem"><Monograma nome={cliente.nome} estilo={estilo} rotulo={`Monograma ${estilo}`} /></li>
+        ))}
+      </ul>
+      <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;list-style:none;padding:0">
+        {FAMILIAS_PADRAO.map((familia) => (
+          <li style="position:relative;isolation:isolate;block-size:8rem;padding:1rem;border:1px solid">
+            <Padrao nome={cliente.nome} familia={familia} />
+            {familia}
+          </li>
         ))}
       </ul>
     </main>

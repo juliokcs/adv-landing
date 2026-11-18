@@ -1,0 +1,44 @@
+---
+/**
+ * Padrão de fundo decorativo. Ocupa o contêiner inteiro, atrás do conteúdo:
+ * o pai precisa de `position: relative` e `isolation: isolate`.
+ * A cor segue `color` do contêiner (ou `--padrao-cor`), aplicada por máscara.
+ */
+import { OPACIDADE_PADRAO, gerarPadrao, padraoUrl, type FamiliaPadrao } from './padrao';
+
+interface Props {
+  nome: string;
+  /** Desenho do padrão; quem escolhe é o tema. */
+  familia: FamiliaPadrao;
+  class?: string;
+}
+
+const { nome, familia, class: classe } = Astro.props;
+const { largura, altura } = gerarPadrao(nome, familia);
+const estilo = [
+  `--padrao-url: url("${padraoUrl(nome, familia)}")`,
+  `--padrao-tamanho: ${largura}px ${altura}px`,
+  `--padrao-opacidade-base: ${OPACIDADE_PADRAO}`,
+].join('; ');
+---
+<div class:list={['padrao', classe]} data-familia={familia} aria-hidden="true" style={estilo}></div>
+
+<style>
+  .padrao {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: var(--padrao-opacidade, var(--padrao-opacidade-base));
+  }
+
+  /* Sem suporte a máscara, não pinta nada (melhor que um véu chapado). */
+  @supports (mask-image: none) {
+    .padrao {
+      background-color: var(--padrao-cor, currentColor);
+      mask-image: var(--padrao-url);
+      mask-size: var(--padrao-tamanho);
+      mask-repeat: repeat;
+    }
+  }
+</style>
