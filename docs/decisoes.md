@@ -1,0 +1,37 @@
+# Decisões
+
+Uma linha por decisão. Formato: `AAAA-MM-DD · decisão · motivo`.
+
+## Stack (issue #1, aguardando aprovação)
+
+### Comparativo de geradores
+| Critério | **Astro** | Next.js (export estático) | Eleventy (11ty) | Hugo |
+|---|---|---|---|---|
+| Custo de hospedagem | Grátis (HTML estático) | Grátis no modo estático; recursos de servidor puxam para Vercel pago | Grátis | Grátis |
+| Curva de aprendizado | Baixa: HTML + componentes `.astro` | Média/alta: React, App Router, armadilhas do export | Baixa, mas o projeto é montado à mão | Média: templates Go são pouco ergonômicos |
+| Performance (JS enviado) | Zero JS por padrão; ilhas só onde precisa | Runtime React em toda página (~80 KB+) | Zero JS | Zero JS |
+| Lighthouse ≥ 95 | Natural | Exige esforço | Natural | Natural |
+| Imagens AVIF/WebP | Nativo (`astro:assets` + sharp) | `next/image` não otimiza no export estático | Plugin `eleventy-img` | Nativo |
+| Conteúdo tipado por cliente | Content Collections + Zod (valida o JSON no build) | Manual | Manual | Front matter sem tipagem |
+| Ecossistema e maturidade | Grande e ativo, docs excelentes, adotado por agências | O maior, mas centrado em apps | Estável, comunidade menor | Maduro, comunidade menor no front |
+| Deploy | Qualquer host estático; adaptadores oficiais | Melhor na Vercel | Qualquer host estático | Qualquer host estático |
+| N sites a partir de configs | Simples: `CLIENTE=<slug> astro build` | Possível | Possível | Possível |
+
+**Escolha: Astro.** Une zero JS por padrão, otimização de imagens nativa e validação tipada do conteúdo de cada cliente, com a menor curva para um dev solo. Next.js pesa demais para landings estáticas. 11ty e Hugo empatam em performance, mas não validam o JSON do cliente nem otimizam imagens com o mesmo conforto.
+
+### Demais escolhas
+| Tema | Escolha | Alternativas consideradas | Motivo |
+|---|---|---|---|
+| Estilos | CSS nativo moderno (custom properties, `@layer`, container queries) com estilos escopados do Astro | Tailwind v4, UnoCSS | Os temas precisam diferir em estrutura e tipografia, não só em cor. Tokens por tema e CSS escopado deixam isso explícito, sem dependência a mais. |
+| Animação | CSS + `IntersectionObserver`; [Motion](https://motion.dev) (vanilla, ~5 KB) só nos momentos memoráveis | GSAP, AOS | Motion é leve, mantido e documentado. Tudo passa por `prefers-reduced-motion`. |
+| Formulário | [Web3Forms](https://web3forms.com): grátis até 250 envios/mês, sem backend, uma chave por cliente, honeypot | Formspree (50/mês grátis), Netlify Forms (prende ao Netlify) | Plano grátis maior e independente do host. Fallback para WhatsApp e e-mail. |
+| Hospedagem | Cloudflare Pages, um projeto por cliente | Netlify, Vercel, GitHub Pages | Banda ilimitada no plano grátis, domínio próprio e HTTPS automáticos, deploy por `wrangler` ou Git. |
+| Fontes | Fontsource (self-hosted, `font-display: swap`, subset latin) | Google Fonts CDN | Performance e LGPD: sem requisição a terceiros. |
+| Mapa | Fachada estática que só carrega o iframe do Google Maps no clique | Iframe direto, Leaflet | Sem cookies de terceiros antes do consentimento e sem custo de performance. |
+| Validação de conteúdo | Zod no schema + lint de termos vedados pela OAB no build | Revisão manual | Barra copy fora da regra antes do deploy. |
+| Qualidade | `astro check`, Vitest, Playwright (screenshots), Lighthouse CI | — | Ferramentas padrão de mercado e gratuitas. |
+
+## Registro
+- 2026-11-18 · Cada cliente vive em `clientes/<slug>/cliente.json` com as fotos em `clientes/<slug>/fotos/` · fotos precisam ficar junto do JSON (o briefing sugeria `clientes/<slug>.json`).
+- 2026-11-18 · Depoimentos desligados por padrão (`depoimentos.ativo: false`) · o Provimento 205/2021 restringe menção a clientes e resultados; só ligar com autorização expressa e texto revisado.
+- 2026-11-18 · Na dúvida de gosto, prevalece a opção mais sóbria · regra do briefing.
