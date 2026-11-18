@@ -2,7 +2,7 @@
 
 Uma linha por decisão. Formato: `AAAA-MM-DD · decisão · motivo`.
 
-## Stack (issue #1, aguardando aprovação)
+## Stack (issue #1, aprovada em 2026-11-18)
 
 ### Comparativo de geradores
 | Critério | **Astro** | Next.js (export estático) | Eleventy (11ty) | Hugo |
@@ -35,3 +35,4 @@ Uma linha por decisão. Formato: `AAAA-MM-DD · decisão · motivo`.
 - 2026-11-18 · Cada cliente vive em `clientes/<slug>/cliente.json` com as fotos em `clientes/<slug>/fotos/` · fotos precisam ficar junto do JSON (o briefing sugeria `clientes/<slug>.json`).
 - 2026-11-18 · Depoimentos desligados por padrão (`depoimentos.ativo: false`) · o Provimento 205/2021 restringe menção a clientes e resultados; só ligar com autorização expressa e texto revisado.
 - 2026-11-18 · Na dúvida de gosto, prevalece a opção mais sóbria · regra do briefing.
+- 2026-11-18 · Stack aprovada pelo usuário · issue #1.
