@@ -54,6 +54,8 @@ Legenda: ✅ usar · ➖ opcional/pontual · ❌ não se aplica
 | Skill | Uso | Etapa / motivo |
 |---|---|---|
 | superpowers:using-superpowers | ✅ | Toda sessão: checar skills antes de agir. |
+| caveman (plugin `caveman@caveman`) | ✅ | Toda sessão: respostas no chat curtas para economizar tokens. Não se aplica a código, commits, issues e docs, que ficam em prosa normal. |
+| caveman-commit / caveman-review / caveman-compress | ➖ | Mensagens de commit curtas, revisão de PR e compressão do `CLAUDE.md` se ele crescer. |
 | superpowers:brainstorming | ➖ | O briefing já está detalhado. A aprovação da issue #1 cumpre o papel de gate de design. Usar antes de cada tema (M2) para fechar a direção. |
 | superpowers:writing-plans | ➖ | O plano vive nas issues. Usar só se uma issue crescer demais. |
 | superpowers:test-driven-development | ✅ | M1: schema do cliente, gerador de assinatura (hash → monograma/padrão/paleta) e lint OAB têm lógica testável. |
