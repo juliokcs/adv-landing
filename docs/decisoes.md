@@ -41,3 +41,4 @@ Uma linha por decisão. Formato: `AAAA-MM-DD · decisão · motivo`.
 - 2026-11-18 · Schema ganhou `email`, `telefone`, `trajetoria`, `etapas` e `diferenciais` além dos campos listados na issue #3 · são o conteúdo das seções de contato, linha do tempo, "como funciona" e diferenciais.
 - 2026-11-18 · CNPJ é opcional e aceita o formato alfanumérico da Receita (2026) · advogado pessoa física não tem CNPJ.
 - 2026-11-18 · `site` (https) é obrigatório no `cliente.json` e vira o `site` do Astro; o build roda `astro build` uma vez por cliente com `CLIENTE` e `outDir` em `dist/<slug>/` · issue #4; `npm run build` sem slug gera todos.
+- 2026-11-18 · Monograma usa alfabeto próprio de traço único (paths com stroke, viewBox 100 × 100) e iniciais do primeiro e do último nome, ignorando partículas e "Advogados"/"Associados" · permite animar o desenho, servir de favicon e não depende de fonte de terceiros.
