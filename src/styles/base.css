@@ -56,8 +56,8 @@
     --cor-primaria: #1f2a37;
     --cor-sobre-primaria: #fbfaf8;
 
-    --fonte-titulo: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
-    --fonte-texto: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --fonte-titulo: Georgia, 'Times New Roman', serif;
+    --fonte-texto: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
     --texto-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
     --entrelinha: 1.6;
