@@ -9,10 +9,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/build-cliente.mjs",
     "preview": "astro preview",
     "check": "astro check && vitest run",
-    "test": "vitest"
+    "test": "vitest",
+    "build:todos": "node scripts/build-cliente.mjs --todos"
   },
   "dependencies": {
     "astro": "^7.4.13",

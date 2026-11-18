@@ -18,7 +18,7 @@ docs/                          # decisoes, checklist-oab, skills-usadas, screens
 ```
 
 ## Comandos
-- `CLIENTE=<slug> npm run dev` / `npm run build` → `dist/<slug>/`
+- `CLIENTE=<slug> npm run dev` · `npm run build -- <slug>` → `dist/<slug>/` · `npm run build:todos`
 - `npm run check` (astro check + testes + lint OAB)
 
 ## Convenções
