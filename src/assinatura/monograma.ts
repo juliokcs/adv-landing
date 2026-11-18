@@ -4,6 +4,8 @@
  * Tudo cabe num viewBox 0 0 100 100, então o mesmo SVG serve de favicon.
  */
 
+import { escolher, hashNome, n2, normalizar } from './semente';
+
 export const ESTILOS_MONOGRAMA = ['entrelacado', 'empilhado', 'emoldurado'] as const;
 export type EstiloMonograma = (typeof ESTILOS_MONOGRAMA)[number];
 
@@ -68,10 +70,6 @@ const IGNORADAS = new Set([
   'ADVOGADO', 'ADVOGADA', 'ADVOGADOS', 'ADVOGADAS', 'ADVOCACIA', 'ASSOCIADOS', 'ASSOCIADAS', 'SOCIEDADE',
 ]);
 
-function normalizar(nome: string): string {
-  return nome.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
-}
-
 /** Iniciais do primeiro e do último nome significativo: "João da Silva" → ["J", "S"]. */
 export function iniciais(nome: string): string[] {
   const palavras = normalizar(nome)
@@ -81,23 +79,6 @@ export function iniciais(nome: string): string[] {
   const primeira = palavras[0]![0]!;
   return palavras.length === 1 ? [primeira] : [primeira, palavras.at(-1)![0]!];
 }
-
-/** FNV-1a de 32 bits sobre o nome normalizado. */
-function hashNome(nome: string): number {
-  let h = 0x811c9dc5;
-  for (const c of normalizar(nome).trim().replace(/\s+/g, ' ')) {
-    h ^= c.charCodeAt(0);
-    h = Math.imul(h, 0x01000193);
-  }
-  return h >>> 0;
-}
-
-/** Escolha estável: cada `k` usa uma faixa de bits diferente do hash. */
-function escolher<T>(opcoes: readonly T[], h: number, k: number): T {
-  return opcoes[(h >>> (k * 5)) % opcoes.length]!;
-}
-
-const n2 = (n: number) => Math.round(n * 100) / 100;
 
 function traco(d: string, x: number, y: number, s: number, tamanho: [number, number], espessura: number): Traco {
   const posicao: [number, number, number] = [n2(x), n2(y), n2(s)];
