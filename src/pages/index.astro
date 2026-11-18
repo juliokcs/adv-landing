@@ -1,42 +1,29 @@
 ---
-// Página provisória até o layout base (#8) e o montador de seções (#11).
+// Página provisória até o montador de seções (#11).
 import Monograma from '../assinatura/Monograma.astro';
 import Padrao from '../assinatura/Padrao.astro';
 import { FAMILIAS_PADRAO } from '../assinatura/padrao';
-import { ESTILOS_MONOGRAMA, monogramaSvg } from '../assinatura/monograma';
+import { ESTILOS_MONOGRAMA } from '../assinatura/monograma';
+import Base from '../layouts/Base.astro';
 import { carregarCliente } from '../lib/cliente';
+import { FONTES_BASE } from '../lib/fontes';
 
 const cliente = carregarCliente();
-const favicon = `data:image/svg+xml,${encodeURIComponent(
-  monogramaSvg(cliente.nome, 'emoldurado', { cor: '#ffffff', fundo: cliente.cores.primaria ?? '#1f2a37' }),
-)}`;
 ---
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{cliente.nome}</title>
-    <meta name="description" content="Sistema de landing pages para advogados." />
-    <link rel="icon" type="image/svg+xml" href={favicon} />
-  </head>
-  <body>
-    <main>
-      <h1>{cliente.nome}</h1>
-      <p>Base do projeto pronta. As seções entram nas próximas issues.</p>
-      <ul style="display:flex;gap:2rem;list-style:none;padding:0">
-        {ESTILOS_MONOGRAMA.map((estilo) => (
-          <li style="inline-size:8rem"><Monograma nome={cliente.nome} estilo={estilo} rotulo={`Monograma ${estilo}`} /></li>
-        ))}
-      </ul>
-      <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;list-style:none;padding:0">
-        {FAMILIAS_PADRAO.map((familia) => (
-          <li style="position:relative;isolation:isolate;block-size:8rem;padding:1rem;border:1px solid">
-            <Padrao nome={cliente.nome} familia={familia} />
-            {familia}
-          </li>
-        ))}
-      </ul>
-    </main>
-  </body>
-</html>
+<Base cliente={cliente} fontes={FONTES_BASE}>
+  <h1>{cliente.nome}</h1>
+  <p>Base do projeto pronta. As seções entram nas próximas issues.</p>
+  <ul style="display:flex;gap:2rem;list-style:none;padding:0">
+    {ESTILOS_MONOGRAMA.map((estilo) => (
+      <li style="inline-size:8rem"><Monograma nome={cliente.nome} estilo={estilo} rotulo={`Monograma ${estilo}`} /></li>
+    ))}
+  </ul>
+  <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;list-style:none;padding:0">
+    {FAMILIAS_PADRAO.map((familia) => (
+      <li style="position:relative;isolation:isolate;block-size:8rem;padding:1rem;border:1px solid">
+        <Padrao nome={cliente.nome} familia={familia} />
+        {familia}
+      </li>
+    ))}
+  </ul>
+</Base>

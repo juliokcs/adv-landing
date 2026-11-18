@@ -1,0 +1,71 @@
+---
+/**
+ * Layout raiz de todo site: metadados, Open Graph, fontes self-hosted com
+ * preload, camadas CSS, skip link e o <main> que recebe as seções.
+ * Cabeçalho e rodapé entram pelos slots homônimos.
+ */
+import '../styles/base.css';
+import { monogramaSvg } from '../assinatura/monograma';
+import type { ClienteCarregado } from '../lib/cliente';
+import { fontFaceCss, type Fonte } from '../lib/fontes';
+import { metadados } from '../lib/metadados';
+
+interface Props {
+  cliente: ClienteCarregado;
+  fontes: Fonte[];
+  /** Sobrescreve o título derivado do cliente (páginas internas). */
+  titulo?: string;
+  descricao?: string;
+}
+
+const { cliente, fontes, ...sobrescritos } = Astro.props;
+const padrao = metadados(cliente);
+const titulo = sobrescritos.titulo ?? padrao.titulo;
+const descricao = sobrescritos.descricao ?? padrao.descricao;
+
+// Sem `site` (ex.: `astro check` sem CLIENTE) não há URL absoluta para canonical e OG.
+const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+// Primeiro CSS do <head>: fixa a ordem das camadas antes de qualquer folha do bundle.
+const cssInicial = `@layer reset, tokens, base, tema, secoes, utilitarios;${fontFaceCss(fontes)}`;
+
+const favicon = `data:image/svg+xml,${encodeURIComponent(
+  monogramaSvg(cliente.nome, 'emoldurado', { cor: '#ffffff', fundo: cliente.cores.primaria ?? '#1f2a37' }),
+)}`;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {canonica && <link rel="canonical" href={canonica} />}
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+
+    {fontes.filter((f) => f.preload).map((f) => (
+      <link rel="preload" href={f.url} as="font" type="font/woff2" crossorigin />
+    ))}
+    <style is:inline set:html={cssInicial}></style>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={cliente.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    {canonica && <meta property="og:url" content={canonica} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <slot name="cabecalho" />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="rodape" />
+  </body>
+</html>
