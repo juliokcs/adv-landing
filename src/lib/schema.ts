@@ -66,6 +66,11 @@ const blocoTexto = z.strictObject({ titulo: texto, texto: texto });
 export const clienteSchema = z
   .strictObject({
     tema: z.enum(TEMAS),
+    // Endereço público do site; vira o `site` do Astro (URLs canônicas, sitemap, OG).
+    site: z.url({
+      protocol: /^https$/,
+      error: (issue) => (issue.code === 'invalid_format' ? 'site inválido; use o endereço completo com https://' : undefined),
+    }),
     nome: texto,
     oab,
     cnpj: z
