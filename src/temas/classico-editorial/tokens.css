@@ -1,0 +1,5 @@
+@layer tema {
+  :root {
+    --fonte-titulo: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  }
+}
