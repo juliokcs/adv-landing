@@ -1,0 +1,179 @@
+---
+/**
+ * Hero do Clássico Editorial: abertura de revista. O monograma ocupa a coluna
+ * de margem e se desenha traço a traço (só CSS, zero JS); a tese em display
+ * serifado ocupa as colunas de texto, e o colofão fecha a página com nome e
+ * OAB, obrigatórios pelo Provimento 205/2021.
+ */
+import Monograma from '../../../assinatura/Monograma.astro';
+import Padrao from '../../../assinatura/Padrao.astro';
+import type { PropsSecao } from '../../tipos';
+
+type Props = PropsSecao;
+const { cliente, tema, id } = Astro.props;
+const { endereco, oab } = cliente;
+
+const areas = new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(cliente.areas.map((a) => a.titulo));
+const tese = cliente.manifesto ?? `Advocacia em ${areas}.`;
+const contato = cliente.secoes.includes('contato')
+  ? { href: '#contato', texto: 'Enviar uma mensagem' }
+  : { href: `mailto:${cliente.email}`, texto: 'Escrever um e-mail' };
+---
+<section id={id} class="hero" aria-labelledby={`${id}-titulo`}>
+  <Padrao nome={cliente.nome} familia={tema.padrao} />
+  <div class="grade hero-grade">
+    <div class="hero-monograma">
+      <Monograma nome={cliente.nome} estilo={tema.monograma} />
+    </div>
+
+    <div class="hero-texto">
+      <h1 id={`${id}-titulo`}>{tese}</h1>
+      <p class="hero-areas">
+        {cliente.manifesto ? `Atuação em ${areas}, em ${endereco.cidade}.` : `Escritório em ${endereco.cidade}.`}
+      </p>
+      <div class="hero-acoes">
+        <a class="botao botao-primario" href={`https://wa.me/${cliente.whatsapp}`}>Conversar pelo WhatsApp</a>
+        <a class="botao botao-secundario" href={contato.href}>{contato.texto}</a>
+      </div>
+    </div>
+
+    <p class="hero-colofao">
+      <span class="hero-nome">{cliente.nome}</span>
+      <span>OAB/{oab.uf} {oab.numero}</span>
+      <span>{endereco.cidade}, {endereco.uf}</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-block-size: 100svh;
+    padding-block: clamp(3rem, 8vh, 6rem) clamp(1.5rem, 4vh, 2.5rem);
+    color: var(--cor-texto);
+  }
+
+  .hero-grade {
+    grid-template-rows: 1fr auto;
+    row-gap: clamp(2.5rem, 6vh, 4rem);
+  }
+
+  .hero-monograma {
+    grid-column: 1 / span 4;
+    align-self: center;
+    inline-size: 100%;
+    max-inline-size: 22rem;
+    color: var(--cor-destaque);
+  }
+
+  /* Traço fino de pena. Em unidades do viewBox: `non-scaling-stroke` quebraria o `pathLength` do desenho. */
+  .hero-monograma :global(path) {
+    stroke-width: 0.75;
+  }
+
+  .hero-texto {
+    grid-column: 6 / -1;
+    align-self: center;
+  }
+
+  h1 {
+    max-inline-size: 18ch;
+    font-size: var(--texto-display);
+    line-height: 1.04;
+  }
+
+  .hero-areas {
+    max-inline-size: 40ch;
+    margin-block-start: 1.75rem;
+    color: var(--cor-texto-suave);
+    font-size: var(--texto-medio);
+    line-height: 1.5;
+  }
+
+  .hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 2.5rem;
+  }
+
+  .hero-colofao {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--cor-destaque);
+    color: var(--cor-texto-suave);
+    font-size: var(--texto-pequeno);
+    font-variant-numeric: lining-nums;
+  }
+
+  .hero-colofao > span {
+    grid-column: span 3;
+  }
+
+  .hero-colofao > .hero-nome {
+    grid-column: 1 / span 6;
+    color: var(--cor-texto);
+    font-style: italic;
+  }
+
+  @media (max-width: 56rem) {
+    .hero-grade {
+      grid-template-rows: auto auto 1fr auto;
+    }
+
+    .hero-monograma {
+      grid-column: 1 / span 5;
+      max-inline-size: 8.5rem;
+      align-self: end;
+    }
+
+    .hero-texto {
+      grid-column: 1 / -1;
+      align-self: start;
+    }
+
+    .hero-colofao {
+      grid-row: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .hero-acoes .botao {
+      flex: 1 1 100%;
+    }
+  }
+
+  /* O gesto do tema: o monograma se desenha e o fio do colofão se estende. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-monograma :global(path) {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: desenhar 1.4s cubic-bezier(0.65, 0, 0.35, 1) calc(0.2s + var(--i, 0) * 0.45s) forwards;
+    }
+
+    .hero-colofao {
+      border-block-start-color: transparent;
+      background: linear-gradient(var(--cor-destaque), var(--cor-destaque)) top left / 0 1px no-repeat;
+      animation: estender 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
+    }
+  }
+
+  @keyframes desenhar {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes estender {
+    to {
+      background-size: 100% 1px;
+    }
+  }
+</style>

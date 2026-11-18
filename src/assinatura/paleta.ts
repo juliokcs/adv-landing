@@ -26,8 +26,11 @@ export interface Oklch {
 export interface TokensPaleta {
   fundo: string;
   texto: string;
-  /** Luminosidade e croma do destaque quando o matiz vem do nome. */
-  destaque: { l: number; c: number };
+  /**
+   * Luminosidade e croma do destaque quando o matiz vem do nome. Com `matiz`,
+   * o nome escolhe dentro dessa faixa (em graus) em vez do círculo inteiro.
+   */
+  destaque: { l: number; c: number; matiz?: [number, number] };
   /** Luminosidade e croma da primária quando o cliente não informa a cor. */
   primaria: { l: number; c: number };
 }
@@ -153,11 +156,15 @@ export function ajustar(cor: Oklch, fundos: string[], alvo = AA_TEXTO): string {
 /** Matiz estável derivado do nome, em graus. */
 export const matizDoNome = (nome: string) => hashNome(nome) % 360;
 
+function matizNaFaixa(nome: string, [de, ate]: [number, number] = [0, 360]): number {
+  return de + (matizDoNome(nome) / 360) * (ate - de);
+}
+
 export function gerarPaleta(cores: CoresCliente, tokens: TokensPaleta): Paleta {
   const fundo = tokens.fundo.toLowerCase();
   const destaqueBase = cores.destaque
     ? hexParaOklch(cores.destaque.toLowerCase())
-    : { ...tokens.destaque, h: matizDoNome(cores.nome) };
+    : { l: tokens.destaque.l, c: tokens.destaque.c, h: matizNaFaixa(cores.nome, tokens.destaque.matiz) };
 
   // Superfície: um passo do fundo em direção ao texto, levemente tingida pelo matiz.
   const fundoOk = hexParaOklch(fundo);
