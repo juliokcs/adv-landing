@@ -40,3 +40,4 @@ Uma linha por decisão. Formato: `AAAA-MM-DD · decisão · motivo`.
 - 2026-11-18 · Seção ligada em `secoes` sem conteúdo correspondente reprova o build; `depoimentos` também exige `depoimentos.ativo = true` · evita bloco vazio e depoimento publicado por engano.
 - 2026-11-18 · Schema ganhou `email`, `telefone`, `trajetoria`, `etapas` e `diferenciais` além dos campos listados na issue #3 · são o conteúdo das seções de contato, linha do tempo, "como funciona" e diferenciais.
 - 2026-11-18 · CNPJ é opcional e aceita o formato alfanumérico da Receita (2026) · advogado pessoa física não tem CNPJ.
+- 2026-11-18 · `site` (https) é obrigatório no `cliente.json` e vira o `site` do Astro; o build roda `astro build` uma vez por cliente com `CLIENTE` e `outDir` em `dist/<slug>/` · issue #4; `npm run build` sem slug gera todos.

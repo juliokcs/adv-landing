@@ -1,8 +1,15 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { carregarCliente } from './src/lib/cliente.ts';
 
-// Site estático. URL e cliente por build ficam a cargo da #4.
+// Um build por cliente: `CLIENTE=<slug>` define a URL do site e a pasta de saída.
+// Sem CLIENTE (ex.: `astro check`), a config fica neutra.
+const slug = process.env.CLIENTE;
+const cliente = slug ? carregarCliente(slug) : undefined;
+
 export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
+  site: cliente?.site,
+  outDir: slug ? `./dist/${slug}` : './dist',
 });

@@ -35,7 +35,7 @@ describe('validarCliente', () => {
     const cliente = validarCliente(exemplo);
     for (const campo of [
       'nome', 'oab', 'cnpj', 'areas', 'bio', 'formacao', 'fotos', 'cores', 'endereco',
-      'whatsapp', 'redes', 'depoimentos', 'faq', 'equipe', 'artigos', 'manifesto', 'tema', 'secoes',
+      'whatsapp', 'redes', 'depoimentos', 'faq', 'equipe', 'artigos', 'manifesto', 'tema', 'secoes', 'site',
     ]) {
       expect(cliente, campo).toHaveProperty(campo);
     }
@@ -45,6 +45,11 @@ describe('validarCliente', () => {
     const msg = mensagemDeErro(comAlteracao((d) => { d.oab = { numero: 'abc', uf: 'XX' }; }));
     expect(msg).toContain('oab.numero');
     expect(msg).toContain('oab.uf');
+  });
+
+  it('exige site com https', () => {
+    expect(mensagemDeErro(comAlteracao((d) => { delete d.site; }))).toMatch(/site: campo obrigatório/);
+    expect(mensagemDeErro(comAlteracao((d) => { d.site = 'http://exemplo.adv.br'; }))).toMatch(/site: site inválido/);
   });
 
   it('informa campo obrigatório ausente em pt-BR', () => {
