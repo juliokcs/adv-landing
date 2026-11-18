@@ -1,0 +1,167 @@
+---
+/**
+ * Hero do Contemporâneo Minimal: a tese em escala de cartaz, colada à esquerda,
+ * e o resto deslocado para as colunas da direita. O gesto do tema é a tese
+ * entrando linha a linha: as palavras já saem do build separadas, e um script
+ * curto só agrupa por linha renderizada e dispara a animação (ver `linhas.ts`).
+ */
+import type { PropsSecao } from '../../tipos';
+
+type Props = PropsSecao;
+const { cliente, id } = Astro.props;
+const { endereco, oab } = cliente;
+
+const areas = new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(cliente.areas.map((a) => a.titulo));
+const tese = cliente.manifesto ?? `Advocacia em ${areas}.`;
+const palavras = tese.split(/\s+/);
+const contato = cliente.secoes.includes('contato')
+  ? { href: '#contato', texto: 'Enviar uma mensagem' }
+  : { href: `mailto:${cliente.email}`, texto: 'Escrever um e-mail' };
+---
+<section id={id} class="hero" aria-labelledby={`${id}-titulo`}>
+  <div class="grade hero-grade">
+    <p class="hero-identidade">
+      <span class="hero-nome">{cliente.nome}</span>
+      <span>OAB/{oab.uf} {oab.numero}</span>
+    </p>
+
+    <h1 id={`${id}-titulo`} class="hero-tese" data-tese>
+      {palavras.map((p, i) => (
+        <>
+          <span class="palavra"><span>{p}</span></span>
+          {i < palavras.length - 1 && ' '}
+        </>
+      ))}
+    </h1>
+
+    <div class="hero-apoio">
+      <p class="hero-areas">
+        {cliente.manifesto ? `Atuação em ${areas}, em ${endereco.cidade}.` : `Escritório em ${endereco.cidade}.`}
+      </p>
+      <div class="hero-acoes">
+        <a class="botao botao-primario" href={`https://wa.me/${cliente.whatsapp}`}>Conversar pelo WhatsApp</a>
+        <a class="botao botao-secundario" href={contato.href}>{contato.texto}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { revelarPorLinha } from '../linhas';
+  document.querySelectorAll<HTMLElement>('[data-tese]').forEach(revelarPorLinha);
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    min-block-size: 100svh;
+    padding-block: clamp(1.5rem, 4vh, 2.5rem) clamp(3rem, 10vh, 7rem);
+  }
+
+  .hero-grade {
+    grid-template-rows: auto 1fr auto;
+    row-gap: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .hero-identidade {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  .hero-nome {
+    color: var(--cor-texto);
+    font-weight: 600;
+  }
+
+  .hero-tese {
+    grid-column: 1 / span 11;
+    align-self: end;
+    max-inline-size: 15ch;
+    font-size: var(--texto-display);
+    text-wrap: balance;
+  }
+
+  /* Cada palavra é uma janela; o texto de dentro sobe por ela. A folga em
+     bloco evita cortar acentos e descendentes. */
+  .palavra {
+    display: inline-block;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+    overflow: clip;
+    vertical-align: top;
+  }
+
+  .palavra > span {
+    display: inline-block;
+  }
+
+  .hero-apoio {
+    grid-column: 7 / -1;
+  }
+
+  .hero-areas {
+    max-inline-size: 36ch;
+    font-size: var(--texto-medio);
+    line-height: 1.45;
+    color: var(--cor-texto-suave);
+  }
+
+  .hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-block-start: 2rem;
+  }
+
+  @media (max-width: 56rem) {
+    .hero-tese {
+      grid-column: 1 / -1;
+    }
+
+    .hero-apoio {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .hero-identidade {
+      flex-direction: column;
+    }
+
+    .hero-acoes .botao-primario {
+      flex: 1 1 100%;
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    /* Até o script agrupar as linhas, a tese espera escondida; se ele não
+       rodar, a animação de segurança mostra tudo. */
+    .hero-tese:not([data-linhas]) {
+      opacity: 0;
+      animation: tese-seguranca 1ms 2.5s forwards;
+    }
+
+    .hero-tese[data-linhas] .palavra > span {
+      translate: 0 110%;
+      animation: tese-subir 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--linha, 0) * 0.12s) forwards;
+    }
+  }
+
+  @keyframes tese-subir {
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes tese-seguranca {
+    to {
+      opacity: 1;
+    }
+  }
+</style>
