@@ -1,0 +1,96 @@
+/*
+ * Institucional Premium: escritório com vários sócios, apresentado como instituição.
+ * Uma sans de desenho corporativo (IBM Plex Sans) com números tabulares e rótulos em versalete espaçado.
+ * Azul-noite como campo de cor no hero; no resto, papel frio e tinta azulada.
+ * Grade de 12 colunas rígida: todo bloco começa e termina numa coluna, com fios finos marcando as divisões.
+ * Um gesto: os números da trajetória contam até o valor e a linha de sócios se estende sob a tese.
+ */
+
+@layer tema {
+  :root {
+    --fonte-titulo: 'IBM Plex Sans Variable', 'Segoe UI', Arial, sans-serif;
+    --fonte-texto: 'IBM Plex Sans Variable', 'Segoe UI', Arial, sans-serif;
+
+    --texto-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    --texto-pequeno: 0.875rem;
+    --texto-rotulo: 0.75rem;
+    --texto-medio: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    --texto-titulo-3: 1.375rem;
+    --texto-titulo-2: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+    --texto-display: clamp(2.375rem, 1.3rem + 3.9vw, 4.75rem);
+    --texto-numero: clamp(2.5rem, 1.8rem + 2.6vw, 4rem);
+    --entrelinha: 1.6;
+    --largura-texto: 62ch;
+    --largura-max: 80rem;
+    --margem: clamp(1.25rem, 4vw, 3.5rem);
+
+    --grade-colunas: 12;
+    --grade-vao: clamp(1rem, 1.8vw, 2rem);
+    --fio: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  /* Rótulo institucional: versalete espaçado sobre fio. */
+  .rotulo {
+    font-size: var(--texto-rotulo);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Grade rígida: as seções posicionam blocos em linhas de coluna exatas. */
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(var(--grade-colunas), minmax(0, 1fr));
+    column-gap: var(--grade-vao);
+    inline-size: 100%;
+    max-inline-size: var(--largura-max);
+    margin-inline: auto;
+    padding-inline: var(--margem);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color var(--duracao) ease-out,
+      border-color var(--duracao) ease-out,
+      color var(--duracao) ease-out;
+  }
+
+  .botao-primario {
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+  }
+
+  .botao-primario:hover {
+    background: var(--cor-destaque);
+    color: var(--cor-sobre-destaque);
+  }
+
+  .botao-secundario {
+    border-color: currentColor;
+    color: var(--cor-texto);
+  }
+
+  .botao-secundario:hover {
+    background: var(--cor-superficie);
+  }
+}

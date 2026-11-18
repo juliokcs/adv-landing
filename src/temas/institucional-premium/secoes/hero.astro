@@ -1,0 +1,324 @@
+---
+/**
+ * Hero do Institucional Premium: um campo azul-noite em grade rígida, como a
+ * primeira página de um relatório anual. Identidade no topo (monograma, nome e
+ * OAB/UF), a tese nas oito primeiras colunas, a linha de sócios sob ela e, no
+ * pé, a faixa de números da trajetória, que conta até o valor ao entrar.
+ */
+import Monograma from '../../../assinatura/Monograma.astro';
+import Padrao from '../../../assinatura/Padrao.astro';
+import Movimento from '../../../movimento/Movimento.astro';
+import type { PropsSecao } from '../../tipos';
+import { numerosTrajetoria, socios } from '../numeros';
+
+type Props = PropsSecao;
+const { cliente, tema, id } = Astro.props;
+const { endereco, oab } = cliente;
+
+const areas = new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(cliente.areas.map((a) => a.titulo));
+const tese = cliente.manifesto ?? `Advocacia em ${areas}.`;
+const numeros = numerosTrajetoria(cliente);
+const linhaSocios = socios(cliente);
+const contato = cliente.secoes.includes('contato')
+  ? { href: '#contato', texto: 'Enviar uma mensagem' }
+  : { href: `mailto:${cliente.email}`, texto: 'Escrever um e-mail' };
+---
+<section id={id} class="hero" aria-labelledby={`${id}-titulo`}>
+  <Padrao nome={cliente.nome} familia={tema.padrao} />
+  <div class="grade hero-grade">
+    <p class="hero-identidade">
+      <span class="hero-monograma"><Monograma nome={cliente.nome} estilo={tema.monograma} /></span>
+      <span class="hero-nome">{cliente.nome}</span>
+      <span class="hero-oab">OAB/{oab.uf} {oab.numero}</span>
+      <span class="hero-cidade">{endereco.cidade}, {endereco.uf}</span>
+    </p>
+
+    <div class="hero-corpo">
+      <h1 id={`${id}-titulo`} data-entrada="0">{tese}</h1>
+      <div class="hero-apoio" data-entrada="1">
+        <p class="hero-areas">
+          {cliente.manifesto ? `Atuação em ${areas}, em ${endereco.cidade}.` : `Escritório em ${endereco.cidade}.`}
+        </p>
+        <div class="hero-acoes">
+          <a class="botao botao-primario" href={`https://wa.me/${cliente.whatsapp}`}>Conversar pelo WhatsApp</a>
+          <a class="botao botao-secundario" href={contato.href}>{contato.texto}</a>
+        </div>
+      </div>
+    </div>
+
+    {linhaSocios.length > 0 && (
+      <div class="hero-socios" data-entrada="2">
+        <p class="rotulo" id={`${id}-socios`}>{linhaSocios.length === 1 ? 'Sócio' : 'Sócios'}</p>
+        <ul aria-labelledby={`${id}-socios`}>
+          {linhaSocios.map((p) => (
+            <li>
+              <span class="socio-nome">{p.nome}</span>
+              {p.oab && <span class="socio-oab">OAB/{p.oab.uf} {p.oab.numero}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <dl class="hero-numeros" data-entrada="3">
+      {numeros.map((n) => (
+        <div>
+          <dt>{n.rotulo}</dt>
+          <dd><span data-contador={n.valor}>{n.valor}</span></dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+<Movimento />
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-block-size: 100svh;
+    padding-block: clamp(1.25rem, 3vh, 2rem) clamp(2rem, 5vh, 3.5rem);
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+    --padrao-opacidade: 0.05;
+    /* Texto secundário: a cor do texto puxada para o azul, ainda acima de 7:1. */
+    --hero-suave: color-mix(in oklab, var(--cor-sobre-primaria) 74%, var(--cor-primaria));
+    --foco-cor: var(--cor-sobre-primaria);
+  }
+
+  .hero-grade {
+    grid-template-rows: auto 1fr auto auto;
+    row-gap: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  /* --- Identidade: cabeçalho de papel timbrado --------------------------- */
+
+  .hero-identidade {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
+    padding-block-end: 1.25rem;
+    border-block-end: var(--fio);
+    font-size: var(--texto-pequeno);
+    color: var(--hero-suave);
+  }
+
+  .hero-monograma {
+    grid-column: 1;
+    inline-size: 2.75rem;
+  }
+
+  .hero-nome {
+    grid-column: 2 / span 5;
+    color: var(--cor-sobre-primaria);
+    font-weight: 600;
+  }
+
+  .hero-oab {
+    grid-column: 7 / span 3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-cidade {
+    grid-column: 10 / -1;
+    justify-self: end;
+  }
+
+  /* --- Tese ---------------------------------------------------------------- */
+
+  .hero-corpo {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: center;
+    row-gap: 1.75rem;
+  }
+
+  h1 {
+    grid-column: 1 / span 9;
+    max-inline-size: 22ch;
+    font-size: var(--texto-display);
+    text-wrap: balance;
+  }
+
+  .hero-apoio {
+    grid-column: 1 / span 6;
+  }
+
+  .hero-areas {
+    max-inline-size: 46ch;
+    font-size: var(--texto-medio);
+    line-height: 1.5;
+    color: var(--hero-suave);
+  }
+
+  .hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 2rem;
+  }
+
+  /* No azul-noite os botões se invertem: claro cheio e contorno claro. */
+  .hero .botao-primario {
+    background: var(--cor-sobre-primaria);
+    color: var(--cor-primaria);
+  }
+
+  .hero .botao-primario:hover {
+    background: var(--hero-suave);
+  }
+
+  .hero .botao-secundario {
+    color: var(--cor-sobre-primaria);
+  }
+
+  .hero .botao-secundario:hover {
+    background: color-mix(in oklab, var(--cor-sobre-primaria) 10%, transparent);
+  }
+
+  /* --- Linha de sócios -------------------------------------------------------- */
+
+  .hero-socios {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    padding-block-start: 1rem;
+    border-block-start: var(--fio);
+  }
+
+  .hero-socios .rotulo {
+    grid-column: 1 / span 2;
+    color: var(--hero-suave);
+  }
+
+  .hero-socios ul {
+    grid-column: 3 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-socios li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .socio-nome {
+    font-weight: 500;
+  }
+
+  .socio-oab {
+    font-size: var(--texto-pequeno);
+    color: var(--hero-suave);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* --- Faixa de números ------------------------------------------------- */
+
+  .hero-numeros {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 1.5rem;
+    margin: 0;
+  }
+
+  .hero-numeros > div {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    padding-inline-start: 1rem;
+    border-inline-start: var(--fio);
+  }
+
+  .hero-numeros dt {
+    font-size: var(--texto-pequeno);
+    color: var(--hero-suave);
+  }
+
+  .hero-numeros dd {
+    margin: 0;
+    font-size: var(--texto-numero);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 56rem) {
+    .hero-nome {
+      grid-column: 2 / span 7;
+    }
+
+    .hero-oab {
+      grid-column: 9 / -1;
+      justify-self: end;
+    }
+
+    .hero-cidade {
+      display: none;
+    }
+
+    h1,
+    .hero-apoio,
+    .hero-socios .rotulo,
+    .hero-socios ul {
+      grid-column: 1 / -1;
+    }
+
+    .hero-socios {
+      row-gap: 0.75rem;
+    }
+
+    .hero-numeros > div {
+      grid-column: span 6;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .hero-identidade {
+      row-gap: 0.25rem;
+    }
+
+    .hero-monograma {
+      grid-row: span 2;
+      inline-size: 2.25rem;
+    }
+
+    .hero-nome,
+    .hero-oab {
+      grid-column: 3 / -1;
+      justify-self: start;
+    }
+
+    .hero-acoes .botao {
+      flex: 1 1 100%;
+    }
+  }
+
+  /* O fio dos sócios se estende da esquerda depois que a tese entra. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .hero-socios {
+      border-block-start-color: transparent;
+      --fio-cor: color-mix(in oklab, currentColor 22%, transparent);
+      background: linear-gradient(var(--fio-cor), var(--fio-cor)) top left / 0 1px no-repeat;
+    }
+
+    .hero-socios[data-revelado] {
+      animation: estender 1.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+    }
+  }
+
+  @keyframes estender {
+    to {
+      background-size: 100% 1px;
+    }
+  }
+</style>
