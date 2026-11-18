@@ -5,6 +5,8 @@
  *
  * - `virtual:adv/tema`: o `DefinicaoTema` de `src/temas/<cliente.tema>/`.
  * - `virtual:adv/secoes`: `[secao, Componente][]` na ordem de `cliente.secoes`.
+ * - `virtual:adv/fotos`: `{ [arquivo]: ImageMetadata }` com as fotos citadas
+ *   no `cliente.json` (ver `src/lib/fotos.ts`).
  *
  * Import dinâmico não serve: o Astro empacota o CSS de todo componente
  * alcançável pelo grafo de módulos, mesmo que nunca seja renderizado.
@@ -14,12 +16,16 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
-import { ErroCliente, type Cliente, type Secao } from '../lib/schema';
+import type { ClienteCarregado } from '../lib/cliente';
+import { resolverFotos } from '../lib/fotos';
+import { ErroCliente, type Secao } from '../lib/schema';
 
 const SRC = fileURLToPath(new URL('..', import.meta.url));
 
 const TEMA = 'virtual:adv/tema';
 const SECOES = 'virtual:adv/secoes';
+const FOTOS = 'virtual:adv/fotos';
+const VIRTUAIS = [TEMA, SECOES, FOTOS];
 
 export function arquivoTema(tema: string, existe: (arquivo: string) => boolean = existsSync): string {
   const arquivo = join(SRC, 'temas', tema, 'index.ts');
@@ -50,16 +56,22 @@ export function resolverSecoes(
 
 const importavel = (arquivo: string) => JSON.stringify(arquivo.replaceAll('\\', '/'));
 
-export function montagem(cliente: Pick<Cliente, 'tema' | 'secoes'>): Plugin {
+export function montagem(cliente: ClienteCarregado): Plugin {
   const tema = arquivoTema(cliente.tema);
+  const fotos = [...resolverFotos(cliente)];
   const { resolvidas, faltando } = resolverSecoes(cliente.tema, cliente.secoes);
   if (faltando.length) console.warn(`[adv] seções sem componente, ignoradas: ${faltando.join(', ')}`);
 
   return {
     name: 'adv:montagem',
-    resolveId: (id) => (id === TEMA || id === SECOES ? `\0${id}` : undefined),
+    resolveId: (id) => (VIRTUAIS.includes(id) ? `\0${id}` : undefined),
     load(id) {
       if (id === `\0${TEMA}`) return `export { default } from ${importavel(tema)};`;
+      if (id === `\0${FOTOS}`) {
+        const imports = fotos.map(([, caminho], i) => `import F${i} from ${importavel(caminho)};`);
+        const mapa = fotos.map(([arquivo], i) => `${JSON.stringify(arquivo)}: F${i}`);
+        return `${imports.join('\n')}\nexport default { ${mapa.join(', ')} };`;
+      }
       if (id !== `\0${SECOES}`) return undefined;
       const imports = resolvidas.map(([, arquivo], i) => `import S${i} from ${importavel(arquivo)};`);
       const lista = resolvidas.map(([secao], i) => `[${JSON.stringify(secao)}, S${i}]`);

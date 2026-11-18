@@ -1,0 +1,83 @@
+/*
+ * Humano e Próximo: família, consumidor e previdenciário; quem procura chega preocupado.
+ * Serifa macia (Fraunces) no manifesto e humanista (Source Sans 3) no texto, em tamanho confortável.
+ * Tons quentes: papel creme, tinta castanha e um destaque entre terracota e ocre.
+ * Formas suaves: cantos arredondados, foto em arco e nenhuma linha dura.
+ * Um gesto: o manifesto em destaque tipográfico ao lado da foto, que se abre de baixo para cima.
+ */
+
+@layer tema {
+  :root {
+    --fonte-titulo: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+    --fonte-texto: 'Source Sans 3 Variable', 'Segoe UI', Arial, sans-serif;
+
+    --texto-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --texto-pequeno: 0.9375rem;
+    --texto-medio: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+    --texto-titulo-3: 1.5rem;
+    --texto-titulo-2: clamp(2rem, 1.5rem + 2vw, 3rem);
+    --texto-display: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
+    --entrelinha: 1.65;
+    --largura-texto: 62ch;
+    --largura-max: 78rem;
+    --margem: clamp(1.25rem, 5vw, 4rem);
+
+    --raio: 1.25rem;
+    --raio-botao: 0.875rem;
+    --grade-colunas: 12;
+    --grade-vao: clamp(1rem, 2vw, 2rem);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 450;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(var(--grade-colunas), minmax(0, 1fr));
+    column-gap: var(--grade-vao);
+    inline-size: 100%;
+    max-inline-size: var(--largura-max);
+    margin-inline: auto;
+    padding-inline: var(--margem);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3.25rem;
+    padding: 0.875rem 1.625rem;
+    border-radius: var(--raio-botao);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color var(--duracao) ease-out,
+      color var(--duracao) ease-out;
+  }
+
+  .botao-primario {
+    background: var(--cor-destaque);
+    color: var(--cor-sobre-destaque);
+  }
+
+  .botao-primario:hover {
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+  }
+
+  .botao-secundario {
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+  }
+
+  .botao-secundario:hover {
+    background: color-mix(in oklab, var(--cor-superficie) 80%, var(--cor-texto));
+  }
+}
