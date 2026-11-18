@@ -1,0 +1,92 @@
+/*
+ * Contemporâneo Minimal: escritório como estúdio, pouco texto e muito espaço.
+ * Uma grotesca só (Schibsted Grotesk) em pesos extremos; o tamanho faz a hierarquia.
+ * Monocromático: preto sobre branco quente. A cor de destaque aparece uma vez por tela.
+ * Grade de 12 colunas assimétrica: títulos colados à esquerda, texto deslocado à direita.
+ * Um único gesto: a tese entra linha a linha, em escala de cartaz.
+ */
+
+@layer tema {
+  :root {
+    --fonte-titulo: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+    --fonte-texto: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+
+    --texto-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    --texto-pequeno: 0.875rem;
+    --texto-medio: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    --texto-titulo-3: 1.5rem;
+    --texto-titulo-2: clamp(2.5rem, 1.5rem + 3.5vw, 4.5rem);
+    --texto-display: clamp(2.75rem, 0.9rem + 6.4vw, 7rem);
+    --entrelinha: 1.55;
+    --largura-texto: 58ch;
+    --largura-max: 90rem;
+    --margem: clamp(1.25rem, 5vw, 5rem);
+
+    --grade-colunas: 12;
+    --grade-vao: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  /* Grade assimétrica: seções alinham blocos às colunas desta grade. */
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(var(--grade-colunas), minmax(0, 1fr));
+    column-gap: var(--grade-vao);
+    inline-size: 100%;
+    max-inline-size: var(--largura-max);
+    margin-inline: auto;
+    padding-inline: var(--margem);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3.25rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color var(--duracao) ease-out,
+      color var(--duracao) ease-out,
+      scale var(--duracao) ease-out;
+  }
+
+  .botao:active {
+    scale: 0.98;
+  }
+
+  /* A cor do tema mora aqui: o botão principal é o destaque da tela. */
+  .botao-primario {
+    background: var(--cor-destaque);
+    color: var(--cor-sobre-destaque);
+  }
+
+  .botao-primario:hover {
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+  }
+
+  .botao-secundario {
+    padding-inline: 0;
+    border-radius: 0;
+    color: var(--cor-texto);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+
+  .botao-secundario:hover {
+    text-decoration-thickness: 2px;
+  }
+}
