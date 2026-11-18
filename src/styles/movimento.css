@@ -1,0 +1,55 @@
+/*
+ * Movimento de entrada e de scroll. Entra na página junto com o script, por
+ * `src/movimento/Movimento.astro`; seção que usa os atributos abaixo renderiza
+ * esse componente.
+ *
+ * - `data-reveal`: aparece ao entrar na viewport. Itens que entram juntos
+ *   ganham atraso escalonado automaticamente.
+ * - `data-entrada="N"`: entrada na carga da página (hero), na ordem N.
+ * - `data-contador="1200"`: número animado de 0 até o valor. O texto do
+ *   elemento já traz o valor final formatado; ponha-o dentro de um bloco
+ *   com `data-reveal` para a troca por 0 não aparecer.
+ *
+ * Sem JS ou com `prefers-reduced-motion: reduce`, nada fica escondido: o estado
+ * oculto só existe com `scripting: enabled` e movimento permitido.
+ */
+
+@layer tokens {
+  :root {
+    --reveal-deslocamento: 1.25rem;
+    --reveal-duracao: 700ms;
+    --reveal-curva: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer utilitarios {
+  [data-contador] {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    :is([data-reveal], [data-entrada]):not([data-revelado]) {
+      opacity: 0;
+      translate: 0 var(--reveal-deslocamento);
+    }
+
+    :is([data-reveal], [data-entrada]) {
+      transition:
+        opacity var(--reveal-duracao) var(--reveal-curva) var(--reveal-atraso, 0ms),
+        translate var(--reveal-duracao) var(--reveal-curva) var(--reveal-atraso, 0ms);
+    }
+
+    /* Rede de segurança: se o script não carregar, mostra tudo após 3 s. */
+    :root:not([data-movimento]) :is([data-reveal], [data-entrada]):not([data-revelado]) {
+      animation: movimento-seguranca 1ms 3s forwards;
+    }
+  }
+
+  @keyframes movimento-seguranca {
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}

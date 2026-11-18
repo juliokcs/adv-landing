@@ -1,0 +1,12 @@
+---
+/**
+ * Liga o movimento da página (CSS + script). Toda seção que usa `data-reveal`,
+ * `data-entrada` ou `data-contador` renderiza este componente; o Astro inclui
+ * o script uma vez só. Página sem ele não carrega JS de movimento.
+ */
+import '../styles/movimento.css';
+---
+<script>
+  import { iniciarMovimento } from './index';
+  iniciarMovimento();
+</script>
