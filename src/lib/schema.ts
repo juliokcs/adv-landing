@@ -212,6 +212,12 @@ function caminho(path: PropertyKey[]): string {
   );
 }
 
+/** Valida um único campo contra o pedaço do schema; devolve a primeira mensagem de erro, se houver. */
+export function validarCampo(schema: z.ZodType, valor: unknown): string | undefined {
+  const resultado = schema.safeParse(valor, { error: mensagemPtBr });
+  return resultado.success ? undefined : resultado.error.issues[0]?.message;
+}
+
 /** Valida os dados do cliente. Lança `ErroCliente` com uma linha por problema. */
 export function validarCliente(dados: unknown, origem = 'cliente.json'): Cliente {
   const resultado = clienteSchema.safeParse(dados, { error: mensagemPtBr });

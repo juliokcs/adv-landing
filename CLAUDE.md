@@ -20,6 +20,7 @@ docs/                          # decisoes, checklist-oab, skills-usadas, screens
 ## Comandos
 - `CLIENTE=<slug> npm run dev` · `npm run build -- <slug>` → `dist/<slug>/` · `npm run build:todos`
 - `npm run check` (astro check + testes + lint OAB)
+- `npm run novo-cliente` (perguntas de briefing → `clientes/<slug>/cliente.json` validado)
 
 ## Convenções
 - Textos de UI e conteúdo em pt-BR; código e identificadores em português simples (`cliente`, `tema`, `secao`).
