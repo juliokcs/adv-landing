@@ -1,0 +1,108 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { ErroCliente, validarCliente } from './schema';
+
+const exemplo = JSON.parse(
+  readFileSync(new URL('../../clientes/exemplo/cliente.json', import.meta.url), 'utf8'),
+);
+
+/** Cópia do exemplo com alterações; evita que um teste contamine outro. */
+function comAlteracao(alterar: (dados: any) => void) {
+  const dados = structuredClone(exemplo);
+  alterar(dados);
+  return dados;
+}
+
+function mensagemDeErro(dados: unknown): string {
+  try {
+    validarCliente(dados);
+  } catch (erro) {
+    expect(erro).toBeInstanceOf(ErroCliente);
+    return (erro as Error).message;
+  }
+  throw new Error('era esperado erro de validação');
+}
+
+describe('validarCliente', () => {
+  it('aceita o cliente de exemplo e aplica padrões', () => {
+    const cliente = validarCliente(exemplo);
+    expect(cliente.nome).toBe(exemplo.nome);
+    expect(cliente.secoes.length).toBeGreaterThan(0);
+    expect(cliente.depoimentos.ativo).toBe(false);
+  });
+
+  it('cobre todos os campos do briefing', () => {
+    const cliente = validarCliente(exemplo);
+    for (const campo of [
+      'nome', 'oab', 'cnpj', 'areas', 'bio', 'formacao', 'fotos', 'cores', 'endereco',
+      'whatsapp', 'redes', 'depoimentos', 'faq', 'equipe', 'artigos', 'manifesto', 'tema', 'secoes',
+    ]) {
+      expect(cliente, campo).toHaveProperty(campo);
+    }
+  });
+
+  it('exige OAB com número e UF válidos', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.oab = { numero: 'abc', uf: 'XX' }; }));
+    expect(msg).toContain('oab.numero');
+    expect(msg).toContain('oab.uf');
+  });
+
+  it('informa campo obrigatório ausente em pt-BR', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { delete d.nome; }));
+    expect(msg).toMatch(/nome: campo obrigatório/);
+  });
+
+  it('distingue e-mail ausente de e-mail malformado', () => {
+    expect(mensagemDeErro(comAlteracao((d) => { delete d.email; }))).toMatch(/email: campo obrigatório/);
+    expect(mensagemDeErro(comAlteracao((d) => { d.email = 'contato@'; }))).toMatch(/email: e-mail inválido/);
+  });
+
+  it('rejeita chave desconhecida, para pegar erro de digitação', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.telefonee = '1'; }));
+    expect(msg).toMatch(/campo desconhecido: "telefonee"/);
+  });
+
+  it('rejeita CNPJ com dígito verificador errado', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.cnpj = '11.222.333/0001-00'; }));
+    expect(msg).toMatch(/cnpj: CNPJ inválido/);
+  });
+
+  it('aceita cliente sem CNPJ (advogado pessoa física)', () => {
+    expect(() => validarCliente(comAlteracao((d) => { delete d.cnpj; }))).not.toThrow();
+  });
+
+  it('rejeita tema inexistente listando as opções', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.tema = 'neon'; }));
+    expect(msg).toMatch(/tema: valor inválido; use um destes: .*classico-editorial/);
+  });
+
+  it('rejeita seção repetida em secoes', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.secoes = ['hero', 'faq', 'hero']; }));
+    expect(msg).toMatch(/secoes: seção "hero" repetida/);
+  });
+
+  it('rejeita seção ativa sem conteúdo correspondente', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.faq = []; d.secoes = ['hero', 'faq']; }));
+    expect(msg).toMatch(/secoes: a seção "faq" está ativa, mas "faq" está vazio/);
+  });
+
+  it('só permite a seção de depoimentos com depoimentos.ativo = true', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.secoes.push('depoimentos'); }));
+    expect(msg).toMatch(/depoimentos\.ativo/);
+  });
+
+  it('valida WhatsApp com DDI 55 e DDD', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.whatsapp = '99999-9999'; }));
+    expect(msg).toContain('whatsapp');
+  });
+
+  it('valida cor em hexadecimal', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.cores = { primaria: 'azul' }; }));
+    expect(msg).toContain('cores.primaria');
+  });
+
+  it('aponta o índice do item com problema', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => { d.areas[1].titulo = ''; }));
+    expect(msg).toContain('areas[1].titulo');
+  });
+});
