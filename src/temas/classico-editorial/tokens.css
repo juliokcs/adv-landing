@@ -1,5 +1,82 @@
+/*
+ * Clássico Editorial: a página como revista de ensaios jurídicos.
+ * Tinta sobre papel creme; o dourado só em fios, no monograma e em detalhes.
+ * Cormorant Garamond nos títulos, Newsreader no texto: serifa de livro, nada de sans.
+ * Grade de 12 colunas com coluna estreita de margem, como a de uma revista.
+ * Um único gesto: o monograma se desenha no hero; o resto fica parado e quieto.
+ */
+
 @layer tema {
   :root {
-    --fonte-titulo: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+    --fonte-titulo: 'Cormorant Garamond Variable', Garamond, 'Times New Roman', serif;
+    --fonte-texto: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+
+    /* Escala clássica (Bringhurst), com os degraus grandes fluidos. */
+    --texto-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --texto-pequeno: 0.875rem;
+    --texto-medio: 1.3125rem;
+    --texto-titulo-3: 1.75rem;
+    --texto-titulo-2: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
+    --texto-display: clamp(2.625rem, 1.3rem + 4.4vw, 5.25rem);
+    --entrelinha: 1.65;
+    --largura-texto: 62ch;
+    --largura-max: 76rem;
+
+    --grade-colunas: 12;
+    --grade-vao: clamp(1rem, 2.5vw, 2rem);
+    --fio: 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+
+  /* Grade da revista: seções alinham blocos às colunas desta grade. */
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(var(--grade-colunas), minmax(0, 1fr));
+    column-gap: var(--grade-vao);
+    inline-size: 100%;
+    max-inline-size: var(--largura-max);
+    margin-inline: auto;
+    padding-inline: var(--margem);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 3rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--cor-primaria);
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color var(--duracao) ease-out,
+      color var(--duracao) ease-out;
+  }
+
+  .botao-primario {
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+  }
+
+  .botao-primario:hover {
+    background: color-mix(in oklab, var(--cor-primaria) 85%, var(--cor-fundo));
+  }
+
+  .botao-secundario {
+    color: var(--cor-texto);
+  }
+
+  .botao-secundario:hover {
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
   }
 }

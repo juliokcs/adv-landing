@@ -1,15 +1,20 @@
 import './tokens.css';
-import { FONTES_BASE } from '../../lib/fontes';
+import cormorantLatin from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 import type { DefinicaoTema } from '../tipos';
 
 const tema: DefinicaoTema = {
   id: 'classico-editorial',
-  fontes: FONTES_BASE,
+  fontes: [
+    { familia: 'Cormorant Garamond Variable', url: cormorantLatin, peso: '300 700', preload: true },
+    { familia: 'Newsreader Variable', url: newsreaderLatin, peso: '200 800', preload: true },
+  ],
   paleta: {
-    fundo: '#fbfaf8',
-    texto: '#1c1f24',
-    destaque: { l: 0.45, c: 0.08 },
-    primaria: { l: 0.28, c: 0.04 },
+    // Papel creme e tinta; o destaque é um dourado cujo tom exato vem do nome.
+    fundo: '#f8f4ea',
+    texto: '#1b1a1f',
+    destaque: { l: 0.6, c: 0.1, matiz: [70, 95] },
+    primaria: { l: 0.24, c: 0.03 },
   },
   monograma: 'entrelacado',
   padrao: 'filetes',

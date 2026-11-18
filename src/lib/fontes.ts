@@ -4,8 +4,6 @@
  * para `/_astro/` com hash, e a mesma URL serve ao `@font-face` e ao preload,
  * condição para o navegador reaproveitar o arquivo pré-carregado.
  */
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import sourceSerifLatin from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
 
 /** Faixa `latin` do Fontsource (Basic Latin, Latin-1 e pontuação geral). */
 export const UNICODE_LATIN =
@@ -21,11 +19,6 @@ export interface Fonte {
   preload: boolean;
 }
 
-/** Par neutro do layout base; cada tema troca pelo seu (#11). */
-export const FONTES_BASE: Fonte[] = [
-  { familia: 'Source Serif 4 Variable', url: sourceSerifLatin, peso: '200 900', preload: true },
-  { familia: 'Inter Variable', url: interLatin, peso: '100 900', preload: true },
-];
 
 export function fontFaceCss(fontes: Fonte[]): string {
   return fontes

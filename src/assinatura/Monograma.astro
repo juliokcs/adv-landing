@@ -23,7 +23,8 @@ const m = gerarMonograma(nome, estilo);
   focusable="false"
 >
   <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-    {m.tracos.map((t) => <path {...t.atributos} />)}
+    {/* `--i`: ordem do traço, para animar o desenho em sequência. */}
+    {m.tracos.map((t, i) => <path {...t.atributos} style={`--i: ${i}`} />)}
   </g>
 </svg>
 
