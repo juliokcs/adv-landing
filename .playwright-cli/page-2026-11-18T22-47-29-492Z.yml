@@ -1,0 +1,48 @@
+- generic [active] [ref=f4e1]:
+  - link "Pular para o conteúdo" [ref=f4e2] [cursor=pointer]:
+    - /url: "#conteudo"
+  - main [ref=f4e3]:
+    - region "Orientação jurídica clara, para que cada decisão seja tomada com informação suficiente." [ref=f4e4]:
+      - generic [ref=f4e5]:
+        - paragraph [ref=f4e6]:
+          - generic [ref=f4e13]: Marina Albuquerque Teles
+          - generic [ref=f4e14]: OAB/MG 98.765
+          - generic [ref=f4e15]: Belo Horizonte, MG
+        - generic [ref=f4e16]:
+          - heading "Orientação jurídica clara, para que cada decisão seja tomada com informação suficiente." [level=1] [ref=f4e17]
+          - generic [ref=f4e18]:
+            - paragraph [ref=f4e19]: Atuação em Direito Empresarial, Contratos e Direito do Consumidor para empresas, em Belo Horizonte.
+            - generic [ref=f4e20]:
+              - link "Conversar pelo WhatsApp" [ref=f4e21] [cursor=pointer]:
+                - /url: https://wa.me/5531999990000
+              - link "Enviar uma mensagem" [ref=f4e22] [cursor=pointer]:
+                - /url: "#contato"
+        - generic [ref=f4e23]:
+          - paragraph [ref=f4e24]: Sócios
+          - list "Sócios" [ref=f4e25]:
+            - listitem [ref=f4e26]:
+              - generic [ref=f4e27]: Marina Albuquerque Teles
+              - generic [ref=f4e28]: OAB/MG 98.765
+            - listitem [ref=f4e29]:
+              - generic [ref=f4e30]: Rafael Moura Siqueira
+              - generic [ref=f4e31]: OAB/MG 112.340
+            - listitem [ref=f4e32]:
+              - generic [ref=f4e33]: Helena Prado Vasconcelos
+              - generic [ref=f4e34]: OAB/MG 131.002
+        - generic [ref=f4e35]:
+          - generic [ref=f4e36]:
+            - term [ref=f4e37]: anos de trajetória
+            - definition [ref=f4e38]:
+              - generic [ref=f4e39]: "1"
+          - generic [ref=f4e40]:
+            - term [ref=f4e41]: áreas de atuação
+            - definition [ref=f4e42]:
+              - generic [ref=f4e43]: "0"
+          - generic [ref=f4e44]:
+            - term [ref=f4e45]: sócios
+            - definition [ref=f4e46]:
+              - generic [ref=f4e47]: "0"
+          - generic [ref=f4e48]:
+            - term [ref=f4e49]: pessoas na equipe
+            - definition [ref=f4e50]:
+              - generic [ref=f4e51]: "0"
