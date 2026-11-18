@@ -6,19 +6,22 @@
  */
 import '../styles/base.css';
 import { monogramaSvg } from '../assinatura/monograma';
+import { gerarPaleta, paletaCss } from '../assinatura/paleta';
 import type { ClienteCarregado } from '../lib/cliente';
-import { fontFaceCss, type Fonte } from '../lib/fontes';
+import { fontFaceCss } from '../lib/fontes';
 import { metadados } from '../lib/metadados';
+import type { DefinicaoTema } from '../temas/tipos';
 
 interface Props {
   cliente: ClienteCarregado;
-  fontes: Fonte[];
+  tema: DefinicaoTema;
   /** Sobrescreve o título derivado do cliente (páginas internas). */
   titulo?: string;
   descricao?: string;
 }
 
-const { cliente, fontes, ...sobrescritos } = Astro.props;
+const { cliente, tema, ...sobrescritos } = Astro.props;
+const { fontes } = tema;
 const padrao = metadados(cliente);
 const titulo = sobrescritos.titulo ?? padrao.titulo;
 const descricao = sobrescritos.descricao ?? padrao.descricao;
@@ -26,11 +29,19 @@ const descricao = sobrescritos.descricao ?? padrao.descricao;
 // Sem `site` (ex.: `astro check` sem CLIENTE) não há URL absoluta para canonical e OG.
 const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 
+const paleta = gerarPaleta({ nome: cliente.nome, ...cliente.cores }, tema.paleta);
+
 // Primeiro CSS do <head>: fixa a ordem das camadas antes de qualquer folha do bundle.
-const cssInicial = `@layer reset, tokens, base, tema, secoes, utilitarios;${fontFaceCss(fontes)}`;
+// A paleta entra na camada `tema`, acima dos valores neutros de `tokens`.
+const cssInicial =
+  `@layer reset, tokens, base, tema, secoes, utilitarios;` +
+  `@layer tema{:root{${paletaCss(paleta)}}}${fontFaceCss(fontes)}`;
 
 const favicon = `data:image/svg+xml,${encodeURIComponent(
-  monogramaSvg(cliente.nome, 'emoldurado', { cor: '#ffffff', fundo: cliente.cores.primaria ?? '#1f2a37' }),
+  monogramaSvg(cliente.nome, tema.monograma, {
+    cor: paleta['--cor-sobre-primaria'],
+    fundo: paleta['--cor-primaria'],
+  }),
 )}`;
 ---
 <!doctype html>

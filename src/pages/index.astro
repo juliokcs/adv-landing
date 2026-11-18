@@ -1,32 +1,11 @@
 ---
-// Página provisória até o montador de seções (#11).
-import Monograma from '../assinatura/Monograma.astro';
-import Padrao from '../assinatura/Padrao.astro';
-import { FAMILIAS_PADRAO } from '../assinatura/padrao';
-import { ESTILOS_MONOGRAMA } from '../assinatura/monograma';
+import tema from 'virtual:adv/tema';
 import Base from '../layouts/Base.astro';
-import Movimento from '../movimento/Movimento.astro';
+import Montador from '../secoes/Montador.astro';
 import { carregarCliente } from '../lib/cliente';
-import { FONTES_BASE } from '../lib/fontes';
 
 const cliente = carregarCliente();
 ---
-<Base cliente={cliente} fontes={FONTES_BASE}>
-  <Movimento />
-  <h1 data-entrada="0">{cliente.nome}</h1>
-  <p data-entrada="1">Base do projeto pronta. As seções entram nas próximas issues.</p>
-  <p data-reveal><span data-contador={ESTILOS_MONOGRAMA.length}>{ESTILOS_MONOGRAMA.length}</span> estilos de monograma e <span data-contador={FAMILIAS_PADRAO.length}>{FAMILIAS_PADRAO.length}</span> famílias de padrão.</p>
-  <ul style="display:flex;gap:2rem;list-style:none;padding:0">
-    {ESTILOS_MONOGRAMA.map((estilo) => (
-      <li data-reveal style="inline-size:8rem"><Monograma nome={cliente.nome} estilo={estilo} rotulo={`Monograma ${estilo}`} /></li>
-    ))}
-  </ul>
-  <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;list-style:none;padding:0">
-    {FAMILIAS_PADRAO.map((familia) => (
-      <li data-reveal style="position:relative;isolation:isolate;block-size:8rem;padding:1rem;border:1px solid">
-        <Padrao nome={cliente.nome} familia={familia} />
-        {familia}
-      </li>
-    ))}
-  </ul>
+<Base cliente={cliente} tema={tema}>
+  <Montador cliente={cliente} tema={tema} />
 </Base>
