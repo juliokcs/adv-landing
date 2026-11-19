@@ -32,6 +32,11 @@
     --cabecalho-link-fundo: var(--cor-superficie);
     --cabecalho-link-sublinhado: none;
     --cabecalho-nome-tamanho: 1.25rem;
+
+    /* Sobre: traço largo e macio no destaque esmaecido, marcador redondo e número no destaque. */
+    --sobre-traco: 2px solid color-mix(in oklab, var(--cor-destaque) 30%, transparent);
+    --sobre-marcador-tamanho: 0.875rem;
+    --sobre-numero-cor: var(--cor-destaque);
   }
 
   h1,

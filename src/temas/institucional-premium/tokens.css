@@ -36,6 +36,12 @@
     --cabecalho-fio: 1px solid color-mix(in oklab, var(--cor-sobre-primaria) 22%, transparent);
     --cabecalho-nome-peso: 600;
     --cabecalho-nome-tamanho: 1rem;
+
+    /* Sobre: o fio da grade, marcador quadrado e o número leve e tabular da faixa do hero. */
+    --sobre-traco: var(--fio);
+    --sobre-marcador-raio: 0;
+    --sobre-marcador-tamanho: 0.4375rem;
+    --sobre-numero-peso: 300;
   }
 
   h1,
