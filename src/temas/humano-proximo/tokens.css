@@ -63,6 +63,13 @@
     /* Equipe: retrato em arco, como o do hero. */
     --equipe-foto-raio: 999px 999px var(--raio) var(--raio);
     --equipe-largura-min: 15rem;
+
+    /* Perguntas: cartões macios na superfície, sem fio, com os cantos do tema. */
+    --faq-fundo: var(--cor-superficie);
+    --faq-traco: 0;
+    --faq-raio: var(--raio);
+    --faq-respiro: clamp(1.25rem, 3vw, 1.75rem);
+    --faq-vao: 0.75rem;
   }
 
   h1,

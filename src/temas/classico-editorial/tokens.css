@@ -50,6 +50,9 @@
 
     /* Equipe: retrato de livro, sem cantos nem filtro, em colunas largas. */
     --equipe-largura-min: 16rem;
+
+    /* Perguntas: fio fino entre as perguntas, marca dourada. */
+    --faq-traco: var(--fio);
   }
 
   h1,
