@@ -1,0 +1,221 @@
+---
+/**
+ * Seção "Sobre": biografia e tempo de trajetória à esquerda; linha do tempo e
+ * formação à direita. O único número é factual (anos desde o primeiro marco
+ * da trajetória) e conta até o valor ao entrar na tela; sem JS ou com
+ * movimento reduzido, o HTML já traz o valor final.
+ *
+ * A estrutura é a mesma nos quatro temas; traço, marcador e tipografia da
+ * linha do tempo vêm dos tokens `--sobre-*` do `tokens.css` de cada tema.
+ */
+import Movimento from '../movimento/Movimento.astro';
+import { tempoDeTrajetoria } from '../lib/trajetoria';
+import type { PropsSecao } from '../temas/tipos';
+
+type Props = PropsSecao;
+const { cliente, id } = Astro.props;
+const { trajetoria, formacao } = cliente;
+
+const marcos = trajetoria.toSorted((a, b) => a.ano - b.ano);
+const tempo = tempoDeTrajetoria(trajetoria);
+---
+<section id={id} class="sobre" aria-labelledby={`${id}-titulo`}>
+  <div class="grade sobre-grade">
+    <div class="sobre-texto">
+      <h2 id={`${id}-titulo`}>Sobre</h2>
+      <p class="sobre-bio">{cliente.bio}</p>
+
+      {tempo && (
+        <p class="sobre-numero">
+          <span class="sobre-numero-valor" data-contador={tempo.anos}>{tempo.anos}</span>
+          <span class="sobre-numero-rotulo">
+            {tempo.anos === 1 ? 'ano' : 'anos'} de trajetória, desde {tempo.desde}
+          </span>
+        </p>
+      )}
+    </div>
+
+    {(marcos.length > 0 || formacao.length > 0) && (
+      <div class="sobre-percurso">
+        {marcos.length > 0 && (
+          <>
+            <h3 id={`${id}-trajetoria`}>Trajetória</h3>
+            <ol class="linha-tempo" aria-labelledby={`${id}-trajetoria`}>
+              {marcos.map((m) => (
+                <li>
+                  <time datetime={String(m.ano)}>{m.ano}</time>
+                  <p>{m.texto}</p>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+
+        {formacao.length > 0 && (
+          <>
+            <h3 id={`${id}-formacao`}>Formação</h3>
+            <ul class="formacao" aria-labelledby={`${id}-formacao`}>
+              {formacao.map((f) => (
+                <li>
+                  <span class="formacao-curso">{f.curso}</span>
+                  <span class="formacao-instituicao">
+                    {f.instituicao}{f.ano && <>, <time datetime={String(f.ano)}>{f.ano}</time></>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    )}
+  </div>
+</section>
+{tempo && <Movimento />}
+
+<style>
+  .sobre {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  .sobre-grade {
+    row-gap: 3rem;
+  }
+
+  .sobre-texto {
+    grid-column: 1 / span 5;
+  }
+
+  .sobre-percurso {
+    grid-column: 7 / -1;
+  }
+
+  h2 {
+    font-size: var(--texto-titulo-2);
+  }
+
+  .sobre-bio {
+    max-inline-size: var(--largura-texto);
+    margin-block-start: 1.5rem;
+    font-size: var(--texto-medio);
+  }
+
+  /* --- Tempo de trajetória --------------------------------------------------- */
+
+  .sobre-numero {
+    display: grid;
+    gap: 0.25rem;
+    margin-block-start: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .sobre-numero-valor {
+    justify-self: start;
+    color: var(--sobre-numero-cor, var(--cor-texto));
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-numero, var(--texto-display));
+    font-weight: var(--sobre-numero-peso, 400);
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
+  }
+
+  .sobre-numero-rotulo {
+    color: var(--cor-texto-suave);
+    font-size: var(--texto-pequeno);
+  }
+
+  /* --- Trajetória e formação ------------------------------------------------- */
+
+  h3 {
+    font-size: var(--texto-titulo-3);
+  }
+
+  h3:not(:first-child) {
+    margin-block-start: 3rem;
+  }
+
+  ol,
+  ul {
+    margin-block-start: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  /*
+   * Ano à esquerda, traço vertical entre ano e texto, marcador sobre o traço.
+   * `--marcador` é o centro do marcador na primeira linha do texto.
+   */
+  .linha-tempo li {
+    --coluna-ano: 4.5rem;
+    --vao: 2rem;
+    --marcador: calc(var(--entrelinha) * 0.5em);
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--coluna-ano) 1fr;
+    column-gap: var(--vao);
+    padding-block-end: 1.75rem;
+  }
+
+  .linha-tempo li::before,
+  .linha-tempo li::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(var(--coluna-ano) + var(--vao) / 2);
+    translate: -50% 0;
+  }
+
+  .linha-tempo li::before {
+    /* Do próprio marcador até o do item seguinte. */
+    inset-block: var(--marcador) calc(-1 * var(--marcador));
+    border-inline-start: var(--sobre-traco, 1px solid color-mix(in oklab, var(--cor-texto) 25%, transparent));
+  }
+
+  .linha-tempo li:last-child::before {
+    content: none;
+  }
+
+  .linha-tempo li::after {
+    inset-block-start: var(--marcador);
+    inline-size: var(--sobre-marcador-tamanho, 0.5rem);
+    aspect-ratio: 1;
+    border-radius: var(--sobre-marcador-raio, 50%);
+    background: var(--sobre-marcador-cor, var(--cor-destaque));
+    translate: -50% -50%;
+  }
+
+  .linha-tempo time {
+    font-family: var(--sobre-ano-fonte, var(--fonte-titulo));
+    font-style: var(--sobre-ano-estilo, normal);
+    font-weight: var(--sobre-ano-peso, 500);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .linha-tempo p {
+    max-inline-size: 48ch;
+  }
+
+  .formacao li + li {
+    margin-block-start: 1rem;
+  }
+
+  .formacao-curso {
+    display: block;
+    font-weight: 600;
+  }
+
+  .formacao-instituicao {
+    color: var(--cor-texto-suave);
+  }
+
+  @media (max-width: 56rem) {
+    .sobre-texto,
+    .sobre-percurso {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .linha-tempo li {
+      --coluna-ano: 3.25rem;
+      --vao: 1.5rem;
+    }
+  }
+</style>

@@ -1,4 +1,5 @@
 import type { Cliente } from '../../lib/schema';
+import { tempoDeTrajetoria } from '../../lib/trajetoria';
 
 export interface Numero {
   valor: number;
@@ -23,9 +24,8 @@ export function numerosTrajetoria(
 ): Numero[] {
   const numeros: Numero[] = [];
 
-  const inicio = Math.min(...cliente.trajetoria.map((t) => t.ano));
-  const anos = anoAtual - inicio;
-  if (anos >= 1) numeros.push({ valor: anos, rotulo: plural(anos, 'ano de trajetória', 'anos de trajetória') });
+  const anos = tempoDeTrajetoria(cliente.trajetoria, anoAtual)?.anos;
+  if (anos) numeros.push({ valor: anos, rotulo: plural(anos, 'ano de trajetória', 'anos de trajetória') });
 
   const areas = cliente.areas.length;
   numeros.push({ valor: areas, rotulo: plural(areas, 'área de atuação', 'áreas de atuação') });
