@@ -1,11 +1,10 @@
 ---
 /**
  * Hero do Institucional Premium: um campo azul-noite em grade rígida, como a
- * primeira página de um relatório anual. Identidade no topo (monograma, nome e
- * OAB/UF), a tese nas oito primeiras colunas, a linha de sócios sob ela e, no
+ * primeira página de um relatório anual. Sob o cabeçalho (monograma e nome),
+ * a linha de papel timbrado com OAB/UF e cidade, a tese nas oito primeiras colunas, a linha de sócios sob ela e, no
  * pé, a faixa de números da trajetória, que conta até o valor ao entrar.
  */
-import Monograma from '../../../assinatura/Monograma.astro';
 import Padrao from '../../../assinatura/Padrao.astro';
 import Movimento from '../../../movimento/Movimento.astro';
 import type { PropsSecao } from '../../tipos';
@@ -27,8 +26,6 @@ const contato = cliente.secoes.includes('contato')
   <Padrao nome={cliente.nome} familia={tema.padrao} />
   <div class="grade hero-grade">
     <p class="hero-identidade">
-      <span class="hero-monograma"><Monograma nome={cliente.nome} estilo={tema.monograma} /></span>
-      <span class="hero-nome">{cliente.nome}</span>
       <span class="hero-oab">OAB/{oab.uf} {oab.numero}</span>
       <span class="hero-cidade">{endereco.cidade}, {endereco.uf}</span>
     </p>
@@ -77,7 +74,8 @@ const contato = cliente.secoes.includes('contato')
     position: relative;
     isolation: isolate;
     display: grid;
-    min-block-size: 100svh;
+    /* A tela cheia descontada do cabeçalho fixo. */
+    min-block-size: calc(100svh - var(--altura-cabecalho));
     padding-block: clamp(1.25rem, 3vh, 2rem) clamp(2rem, 5vh, 3.5rem);
     background: var(--cor-primaria);
     color: var(--cor-sobre-primaria);
@@ -105,24 +103,13 @@ const contato = cliente.secoes.includes('contato')
     color: var(--hero-suave);
   }
 
-  .hero-monograma {
-    grid-column: 1;
-    inline-size: 2.75rem;
-  }
-
-  .hero-nome {
-    grid-column: 2 / span 5;
-    color: var(--cor-sobre-primaria);
-    font-weight: 600;
-  }
-
   .hero-oab {
-    grid-column: 7 / span 3;
+    grid-column: 1 / span 6;
     font-variant-numeric: tabular-nums;
   }
 
   .hero-cidade {
-    grid-column: 10 / -1;
+    grid-column: 7 / -1;
     justify-self: end;
   }
 
@@ -253,19 +240,6 @@ const contato = cliente.secoes.includes('contato')
   }
 
   @media (max-width: 56rem) {
-    .hero-nome {
-      grid-column: 2 / span 7;
-    }
-
-    .hero-oab {
-      grid-column: 9 / -1;
-      justify-self: end;
-    }
-
-    .hero-cidade {
-      display: none;
-    }
-
     h1,
     .hero-apoio,
     .hero-socios .rotulo,
@@ -283,21 +257,6 @@ const contato = cliente.secoes.includes('contato')
   }
 
   @media (max-width: 30rem) {
-    .hero-identidade {
-      row-gap: 0.25rem;
-    }
-
-    .hero-monograma {
-      grid-row: span 2;
-      inline-size: 2.25rem;
-    }
-
-    .hero-nome,
-    .hero-oab {
-      grid-column: 3 / -1;
-      justify-self: start;
-    }
-
     .hero-acoes .botao {
       flex: 1 1 100%;
     }

@@ -64,6 +64,7 @@
     --largura-texto: 65ch;
     --largura-max: 72rem;
     --margem: clamp(1.25rem, 4vw, 3rem);
+    --altura-cabecalho: 4.5rem;
 
     --foco-cor: var(--cor-destaque);
     --foco-largura: 3px;
@@ -119,7 +120,7 @@
   }
 
   :target {
-    scroll-margin-block-start: 5rem;
+    scroll-margin-block-start: calc(var(--altura-cabecalho) + 1rem);
   }
 
   .pular-conteudo {
