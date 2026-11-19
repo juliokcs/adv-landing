@@ -18,14 +18,16 @@ import type { DefinicaoTema } from '../temas/tipos';
 interface Props {
   cliente: ClienteCarregado;
   tema: DefinicaoTema;
+  /** Em páginas internas (ex.: artigo), `"/"`: as âncoras apontam para a página inicial. */
+  inicio?: string;
 }
 
-const { cliente, tema } = Astro.props;
+const { cliente, tema, inicio = '' } = Astro.props;
 const links = linksNavegacao(secoes.map(([secao]) => secao));
 ---
 <header class="cabecalho">
   <div class="cabecalho-barra">
-    <a class="cabecalho-marca" href="#conteudo">
+    <a class="cabecalho-marca" href={inicio || '#conteudo'}>
       <span class="cabecalho-monograma"><Monograma nome={cliente.nome} estilo={tema.monograma} /></span>
       <span class="cabecalho-nome">{cliente.nome}</span>
     </a>
@@ -34,7 +36,7 @@ const links = linksNavegacao(secoes.map(([secao]) => secao));
       <>
         <nav class="cabecalho-nav" aria-label="Seções">
           <ul>
-            {links.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+            {links.map((l) => <li><a href={inicio + l.href}>{l.rotulo}</a></li>)}
           </ul>
         </nav>
 
@@ -60,7 +62,7 @@ const links = linksNavegacao(secoes.map(([secao]) => secao));
           </div>
           <nav aria-label="Seções">
             <ul>
-              {links.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+              {links.map((l) => <li><a href={inicio + l.href}>{l.rotulo}</a></li>)}
             </ul>
           </nav>
         </dialog>

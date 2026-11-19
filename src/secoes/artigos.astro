@@ -1,0 +1,111 @@
+---
+/**
+ * Seção "Artigos": textos informativos do cliente, mais recente primeiro, cada
+ * um com data, título e resumo, ligando para `/artigos/<slug>/`. Os artigos vêm
+ * de `clientes/<slug>/artigos/*.md` (ver `src/content.config.ts`); sem nenhum,
+ * a montagem tira a seção da página e da navegação.
+ *
+ * Mesma grade de "Diferenciais": título à esquerda, lista à direita; abaixo de
+ * 56rem, tudo empilha. O cartão inteiro é clicável pelo link do título.
+ */
+import { getCollection } from 'astro:content';
+import { dataIso, formatarData, ordenarArtigos } from '../lib/artigos';
+import type { PropsSecao } from '../temas/tipos';
+
+type Props = PropsSecao;
+const { id } = Astro.props;
+const artigos = ordenarArtigos(await getCollection('artigos'));
+---
+{artigos.length > 0 && (
+  <section id={id} class="artigos" aria-labelledby={`${id}-titulo`}>
+    <div class="grade">
+      <h2 id={`${id}-titulo`}>Artigos</h2>
+      <ul class="artigos-lista">
+        {artigos.map((artigo) => (
+          <li>
+            <article>
+              <h3><a href={`/artigos/${artigo.id}/`}>{artigo.data.titulo}</a></h3>
+              <time datetime={dataIso(artigo.data.data)}>{formatarData(artigo.data.data)}</time>
+              <p>{artigo.data.resumo}</p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .artigos {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  h2 {
+    grid-column: 1 / span 4;
+    font-size: var(--texto-titulo-2);
+  }
+
+  .artigos-lista {
+    grid-column: 6 / -1;
+    padding: 0;
+    list-style: none;
+  }
+
+  article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-block: 1.5rem;
+    border-block-start: var(--fio, 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent));
+  }
+
+  li:last-child article {
+    border-block-end: var(--fio, 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent));
+  }
+
+  /* Data acima do título na leitura visual; no HTML, o título vem primeiro. */
+  time {
+    order: -1;
+    margin-block-end: 0.375rem;
+    font-size: var(--texto-pequeno, 0.875rem);
+    color: var(--cor-texto-suave);
+  }
+
+  h3 {
+    font-size: var(--texto-titulo-3);
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  /* O link do título cobre o cartão inteiro. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  article:hover h3 a,
+  h3 a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  p {
+    max-inline-size: var(--largura-texto);
+    margin-block-start: 0.5rem;
+    color: var(--cor-texto-suave);
+  }
+
+  @media (max-width: 56rem) {
+    h2,
+    .artigos-lista {
+      grid-column: 1 / -1;
+    }
+
+    .artigos-lista {
+      margin-block-start: 2rem;
+    }
+  }
+</style>

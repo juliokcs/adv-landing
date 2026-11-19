@@ -35,7 +35,7 @@ describe('validarCliente', () => {
     const cliente = validarCliente(exemplo);
     for (const campo of [
       'nome', 'oab', 'cnpj', 'areas', 'bio', 'formacao', 'fotos', 'cores', 'endereco',
-      'whatsapp', 'redes', 'depoimentos', 'faq', 'equipe', 'artigos', 'manifesto', 'tema', 'secoes', 'site',
+      'whatsapp', 'redes', 'depoimentos', 'faq', 'equipe', 'manifesto', 'tema', 'secoes', 'site',
     ]) {
       expect(cliente, campo).toHaveProperty(campo);
     }

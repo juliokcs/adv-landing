@@ -134,9 +134,6 @@ export const clienteSchema = z
         }),
       )
       .default([]),
-    artigos: z
-      .array(z.strictObject({ titulo: texto, resumo: texto, url: url.optional(), data: z.iso.date().optional() }))
-      .default([]),
     secoes: z.array(z.enum(SECOES)).min(1),
   })
   .superRefine((c, ctx) => {
@@ -152,7 +149,6 @@ export const clienteSchema = z
       'como-funciona': ['etapas', c.etapas],
       diferenciais: ['diferenciais', c.diferenciais],
       equipe: ['equipe', c.equipe],
-      artigos: ['artigos', c.artigos],
       faq: ['faq', c.faq],
       depoimentos: ['depoimentos.itens', c.depoimentos.itens],
     };

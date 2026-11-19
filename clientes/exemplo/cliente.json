@@ -68,12 +68,5 @@
     }
   ],
   "equipe": [],
-  "artigos": [
-    {
-      "titulo": "Acordo de sócios: o que costuma ser definido",
-      "resumo": "Pontos que sócios costumam combinar por escrito, como entrada e saída de sócios e distribuição de lucros.",
-      "data": "2026-09-15"
-    }
-  ],
   "secoes": ["hero", "manifesto", "sobre", "areas", "como-funciona", "diferenciais", "artigos", "faq", "localizacao", "contato"]
 }
