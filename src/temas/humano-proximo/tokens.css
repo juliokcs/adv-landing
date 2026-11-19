@@ -37,6 +37,14 @@
     --sobre-traco: 2px solid color-mix(in oklab, var(--cor-destaque) 30%, transparent);
     --sobre-marcador-tamanho: 0.875rem;
     --sobre-numero-cor: var(--cor-destaque);
+
+    /* Áreas: cartões macios na superfície, cantos do tema e ícone maior no destaque. */
+    --areas-fundo: var(--cor-superficie);
+    --areas-topo: 0;
+    --areas-raio: var(--raio);
+    --areas-respiro: clamp(1.5rem, 3vw, 2rem);
+    --areas-vao: 1.25rem;
+    --areas-icone-tamanho: 2.5rem;
   }
 
   h1,

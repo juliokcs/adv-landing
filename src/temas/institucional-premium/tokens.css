@@ -42,6 +42,11 @@
     --sobre-marcador-raio: 0;
     --sobre-marcador-tamanho: 0.4375rem;
     --sobre-numero-peso: 300;
+
+    /* Áreas: régua azul-noite no topo de cada coluna da grade, ícone no destaque. */
+    --areas-topo: 2px solid var(--cor-primaria);
+    --areas-respiro: 1.75rem 0 0;
+    --areas-largura-min: 16rem;
   }
 
   h1,

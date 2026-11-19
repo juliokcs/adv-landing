@@ -1,0 +1,191 @@
+---
+/**
+ * Seção "Áreas de atuação": um cartão por área, com ícone, título e resumo.
+ * Quando a área tem `descricao`, ela fica num `<details>` dentro do próprio
+ * cartão: abre no lugar, por teclado ou toque, sem JS e sem tirar o leitor da
+ * lista. O ícone vem do título (`src/lib/icones.ts`).
+ *
+ * A estrutura é a mesma nos quatro temas; superfície, fio, raio e cor do ícone
+ * vêm dos tokens `--areas-*` do `tokens.css` de cada tema.
+ */
+import { ICONES, iconeDaArea } from '../lib/icones';
+import type { PropsSecao } from '../temas/tipos';
+
+type Props = PropsSecao;
+const { cliente, id } = Astro.props;
+---
+<section id={id} class="areas" aria-labelledby={`${id}-titulo`}>
+  <div class="grade">
+    <h2 id={`${id}-titulo`}>Áreas de atuação</h2>
+    <ul class="areas-lista">
+      {cliente.areas.map((area) => (
+        <li class="area">
+          <svg class="area-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            {ICONES[iconeDaArea(area.titulo)].map((d) => <path d={d} />)}
+          </svg>
+          <h3>{area.titulo}</h3>
+          <p class="area-resumo">{area.resumo}</p>
+          {area.descricao && (
+            <details class="area-detalhe">
+              <summary>
+                O que inclui<span class="sr-only">, {area.titulo}</span>
+                <span class="area-marca" aria-hidden="true"></span>
+              </summary>
+              <p>{area.descricao}</p>
+            </details>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .areas {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+    /* Deixa o `<details>` animar até `auto`. */
+    interpolate-size: allow-keywords;
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    font-size: var(--texto-titulo-2);
+  }
+
+  .areas-lista {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--areas-largura-min, 17rem)), 1fr));
+    gap: var(--areas-vao, clamp(1.5rem, 3vw, 2.5rem));
+    margin-block-start: clamp(2rem, 5vw, 3.5rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .area {
+    display: flex;
+    flex-direction: column;
+    padding: var(--areas-respiro, 1.5rem 0 0);
+    border: var(--areas-borda, 0);
+    border-block-start: var(--areas-topo, var(--fio, 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent)));
+    border-radius: var(--areas-raio, 0);
+    background: var(--areas-fundo, transparent);
+    transition: border-color var(--duracao) ease-out;
+  }
+
+  .area-icone {
+    inline-size: var(--areas-icone-tamanho, 2rem);
+    block-size: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--areas-icone-traco, 1.5);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--areas-icone-cor, var(--cor-destaque));
+    transition:
+      color var(--duracao) ease-out,
+      translate var(--duracao) ease-out;
+  }
+
+  /* Intenção: o cartão sob o ponteiro ou com foco dentro acende o ícone. */
+  .area:hover .area-icone,
+  .area:focus-within .area-icone {
+    color: var(--areas-icone-ativo, var(--cor-destaque));
+    translate: 0 -2px;
+  }
+
+  h3 {
+    margin-block-start: 1.25rem;
+    font-size: var(--texto-titulo-3);
+  }
+
+  .area-resumo {
+    margin-block-start: 0.75rem;
+    color: var(--cor-texto-suave);
+  }
+
+  /* --- Detalhe que abre no lugar ---------------------------------------------- */
+
+  .area-detalhe {
+    margin-block-start: auto;
+    padding-block-start: 1.25rem;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 2.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  /* Mais que vira menos: a haste vertical gira até deitar. */
+  .area-marca {
+    position: relative;
+    inline-size: 0.75rem;
+    aspect-ratio: 1;
+    color: var(--areas-icone-ativo, var(--cor-destaque));
+  }
+
+  .area-marca::before,
+  .area-marca::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    block-size: 2px;
+    margin-block-start: -1px;
+    background: currentColor;
+    transition: rotate var(--duracao) ease-out;
+  }
+
+  .area-marca::after {
+    rotate: 90deg;
+  }
+
+  .area-detalhe[open] .area-marca::after {
+    rotate: 0deg;
+  }
+
+  .area-detalhe::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--duracao) ease-out,
+      content-visibility var(--duracao) allow-discrete;
+  }
+
+  .area-detalhe[open]::details-content {
+    block-size: auto;
+  }
+
+  .area-detalhe p {
+    max-inline-size: var(--largura-texto);
+    padding-block-start: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .area,
+    .area-icone,
+    .area-marca::before,
+    .area-marca::after,
+    .area-detalhe::details-content {
+      transition: none;
+    }
+
+    .area:hover .area-icone,
+    .area:focus-within .area-icone {
+      translate: none;
+    }
+  }
+</style>
