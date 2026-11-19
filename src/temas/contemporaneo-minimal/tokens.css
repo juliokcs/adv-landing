@@ -30,6 +30,13 @@
     --cabecalho-nome-peso: 700;
     --cabecalho-nome-tamanho: 1rem;
     --cabecalho-suave: var(--cor-texto);
+
+    /* Sobre: preto puro, marcador quadrado, anos e número no peso alto. */
+    --sobre-traco: 1px solid var(--cor-texto);
+    --sobre-marcador-raio: 0;
+    --sobre-marcador-cor: var(--cor-texto);
+    --sobre-ano-peso: 700;
+    --sobre-numero-peso: 800;
   }
 
   h1,
