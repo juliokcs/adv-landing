@@ -1,0 +1,93 @@
+{
+  "tema": "classico-editorial",
+  "site": "https://helenaprado.example",
+  "nome": "Helena Vasconcelos Prado",
+  "oab": { "numero": "54.321", "uf": "PR" },
+  "bio": "Advogada inscrita na OAB/PR desde 2009. Atua em direito empresarial e em direito criminal, com atenção especial aos pontos em que as duas áreas se encontram: a responsabilidade de sócios e administradores, os crimes contra a ordem tributária e as investigações que envolvem a rotina de uma empresa.",
+  "manifesto": "Ler a lei com atenção antes de cada decisão.",
+  "areas": [
+    {
+      "titulo": "Direito Empresarial",
+      "resumo": "Constituição de sociedades, acordos de sócios, contratos e organização jurídica do dia a dia da empresa.",
+      "descricao": "Escolha do tipo societário, redação de contrato social e acordo de sócios, revisão de contratos com clientes e fornecedores, e acompanhamento de alterações na junta comercial."
+    },
+    {
+      "titulo": "Direito Criminal",
+      "resumo": "Defesa em inquéritos e processos criminais, do primeiro atendimento à fase de recursos.",
+      "descricao": "Acompanhamento em depoimentos e inquéritos policiais, defesa em ações penais, pedidos de liberdade, recursos aos tribunais e atuação na execução da pena."
+    },
+    {
+      "titulo": "Crimes Tributários e Empresariais",
+      "resumo": "Orientação a empresas, sócios e administradores em investigações ligadas à atividade empresarial.",
+      "descricao": "Atuação em apurações de crimes tributários, contra as relações de consumo e contra o meio ambiente, e revisão preventiva de rotinas internas que costumam gerar esse tipo de investigação."
+    }
+  ],
+  "formacao": [
+    { "curso": "Bacharelado em Direito", "instituicao": "Universidade Federal do Paraná", "ano": 2008 },
+    { "curso": "Especialização em Direito Penal Econômico", "instituicao": "Pontifícia Universidade Católica do Paraná", "ano": 2012 },
+    { "curso": "Mestrado em Direito Empresarial", "instituicao": "Universidade Federal do Paraná", "ano": 2017 }
+  ],
+  "trajetoria": [
+    { "ano": 2009, "texto": "Inscrição na OAB/PR e início da atuação na advocacia criminal." },
+    { "ano": 2012, "texto": "Especialização em Direito Penal Econômico." },
+    { "ano": 2014, "texto": "Abertura do escritório próprio no Centro de Curitiba." },
+    { "ano": 2017, "texto": "Mestrado em Direito Empresarial, com dissertação sobre deveres dos administradores." }
+  ],
+  "etapas": [
+    { "titulo": "Primeiro contato", "texto": "Você descreve a situação pelo formulário, por e-mail ou pelo WhatsApp, e o escritório indica se há providência urgente." },
+    { "titulo": "Leitura dos documentos", "texto": "Contratos, autos do processo ou do inquérito são lidos com atenção antes de qualquer orientação." },
+    { "titulo": "Orientação por escrito", "texto": "As alternativas são apresentadas com seus riscos, prazos e custos, para que a decisão seja sua e informada." },
+    { "titulo": "Acompanhamento", "texto": "Cada ato relevante é comunicado, com explicação do que significa e do que vem a seguir." }
+  ],
+  "diferenciais": [
+    { "titulo": "Sigilo profissional", "texto": "Tudo o que é relatado ao escritório fica protegido pelo sigilo previsto no Estatuto da Advocacia." },
+    { "titulo": "Registro por escrito", "texto": "Orientações, prazos e andamentos ficam registrados e podem ser consultados a qualquer momento." },
+    { "titulo": "Atendimento presencial e remoto", "texto": "Reuniões no escritório, em Curitiba, ou por videochamada, conforme a sua preferência." }
+  ],
+  "fotos": {
+    "retrato": { "arquivo": "helena-prado.jpg", "alt": "Helena Vasconcelos Prado, de terninho cinza e camisa branca, em pé no saguão de um edifício comercial." }
+  },
+  "cores": {},
+  "endereco": {
+    "logradouro": "Rua Marechal Deodoro",
+    "numero": "630",
+    "complemento": "conjunto 1402",
+    "bairro": "Centro",
+    "cidade": "Curitiba",
+    "uf": "PR",
+    "cep": "80010-010"
+  },
+  "horario": "Segunda a sexta, das 9h às 18h, com hora marcada",
+  "email": "contato@helenaprado.example",
+  "telefone": "(41) 3000-0000",
+  "whatsapp": "5541900000000",
+  "web3forms": "00000000-0000-4000-8000-000000000000",
+  "redes": {
+    "linkedin": "https://www.linkedin.com/in/exemplo"
+  },
+  "depoimentos": { "ativo": false, "itens": [] },
+  "faq": [
+    {
+      "pergunta": "Fui intimado para depor na delegacia. Preciso de advogado?",
+      "resposta": "A presença de advogado não é obrigatória, mas é recomendada. Ele orienta sobre o direito de permanecer em silêncio e acompanha o depoimento."
+    },
+    {
+      "pergunta": "O que eu contar à advogada pode ser usado contra mim?",
+      "resposta": "Não. A conversa com a advogada está protegida pelo sigilo profissional, que ela é obrigada a respeitar."
+    },
+    {
+      "pergunta": "O sócio responde pessoalmente por crimes atribuídos à empresa?",
+      "resposta": "A responsabilidade penal é sempre individual. Ser sócio, por si só, não basta: é preciso apurar qual foi a conduta de cada pessoa nos fatos investigados."
+    },
+    {
+      "pergunta": "Vale a pena fazer um acordo de sócios mesmo com poucos sócios?",
+      "resposta": "Sim. O acordo registra por escrito como serão tomadas as decisões e o que acontece na saída de um sócio, questões que o contrato social costuma deixar em aberto."
+    },
+    {
+      "pergunta": "O atendimento pode ser feito à distância?",
+      "resposta": "Sim. Reuniões podem ocorrer por videochamada, e documentos podem ser enviados em formato digital."
+    }
+  ],
+  "equipe": [],
+  "secoes": ["hero", "manifesto", "sobre", "areas", "como-funciona", "diferenciais", "artigos", "faq", "localizacao", "contato"]
+}
