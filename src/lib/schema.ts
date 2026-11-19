@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { termosDeResultado } from './depoimentos';
+import { termosDeResultado } from './lint-oab';
 
 /**
  * Schema do `clientes/<slug>/cliente.json`. Todo campo do briefing passa por aqui;
