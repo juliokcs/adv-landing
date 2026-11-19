@@ -37,6 +37,13 @@
     --sobre-marcador-cor: var(--cor-texto);
     --sobre-ano-peso: 700;
     --sobre-numero-peso: 800;
+
+    /* Áreas: régua preta grossa no topo, ícone em preto e traço pesado; o destaque fica no botão. */
+    --areas-topo: 2px solid var(--cor-texto);
+    --areas-icone-cor: var(--cor-texto);
+    --areas-icone-ativo: var(--cor-texto);
+    --areas-icone-traco: 2;
+    --areas-largura-min: 20rem;
   }
 
   h1,
