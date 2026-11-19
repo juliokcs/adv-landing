@@ -1,0 +1,64 @@
+---
+/**
+ * Seção "Equipe": sócios primeiro, numa lista própria, e depois os demais
+ * integrantes, cada grupo na ordem do `cliente.json`. Quem é sócio sai do
+ * cargo (`src/lib/equipe.ts`), o mesmo critério da linha de sócios do
+ * Institucional. A OAB/UF aparece em todo integrante inscrito.
+ *
+ * A estrutura é a mesma nos quatro temas; foto, largura dos cartões e o
+ * destaque dos sócios vêm dos tokens `--equipe-*` do `tokens.css` de cada
+ * tema. O Institucional usa o destaque: sócio em cartão largo, foto ao lado.
+ */
+import { gruposEquipe } from '../lib/equipe';
+import type { PropsSecao } from '../temas/tipos';
+import MembroEquipe from './MembroEquipe.astro';
+
+type Props = PropsSecao;
+const { cliente, tema, id } = Astro.props;
+const { socios, demais } = gruposEquipe(cliente.equipe);
+const grupos = [
+  { pessoas: socios, socio: true, rotulo: socios.length === 1 ? 'Sócio' : 'Sócios' },
+  { pessoas: demais, socio: false, rotulo: 'Advogados e equipe' },
+].filter((g) => g.pessoas.length > 0);
+---
+<section id={id} class="equipe" aria-labelledby={`${id}-titulo`}>
+  <div class="grade">
+    <h2 id={`${id}-titulo`}>Equipe</h2>
+    {grupos.map((g) => (
+      <ul
+        class:list={['equipe-lista', { 'equipe-socios': g.socio }]}
+        aria-label={grupos.length > 1 ? g.rotulo : undefined}
+      >
+        {g.pessoas.map((pessoa) => <MembroEquipe pessoa={pessoa} socio={g.socio} tema={tema} />)}
+      </ul>
+    ))}
+  </div>
+</section>
+
+<style>
+  .equipe {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    font-size: var(--texto-titulo-2);
+  }
+
+  .equipe-lista {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--equipe-largura-min, 15rem)), 1fr));
+    gap: clamp(2rem, 4vw, 3rem) var(--grade-vao);
+    margin-block-start: clamp(2rem, 5vw, 3.5rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .equipe-socios {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--equipe-socio-largura-min, var(--equipe-largura-min, 15rem))), 1fr)
+    );
+  }
+</style>

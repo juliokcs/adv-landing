@@ -59,6 +59,10 @@
     --diferenciais-marcador-largura: 2rem;
     --diferenciais-marcador-altura: 4px;
     --diferenciais-marcador-raio: 999px;
+
+    /* Equipe: retrato em arco, como o do hero. */
+    --equipe-foto-raio: 999px 999px var(--raio) var(--raio);
+    --equipe-largura-min: 15rem;
   }
 
   h1,

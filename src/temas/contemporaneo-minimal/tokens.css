@@ -53,6 +53,11 @@
     --etapas-traco: 2px solid var(--cor-texto);
     --diferenciais-traco: 1px solid var(--cor-texto);
     --diferenciais-marcador-largura: 0;
+
+    /* Equipe: retratos em preto e branco, quadrados, como contatos de estúdio. */
+    --equipe-foto-proporcao: 1;
+    --equipe-foto-filtro: grayscale(1);
+    --equipe-largura-min: 14rem;
   }
 
   h1,
