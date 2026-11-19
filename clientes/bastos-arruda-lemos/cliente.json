@@ -1,0 +1,140 @@
+{
+  "tema": "institucional-premium",
+  "site": "https://bastosarrudalemos.example",
+  "nome": "Bastos Arruda Lemos Advogados",
+  "oab": { "numero": "21.904", "uf": "SP" },
+  "bio": "Sociedade de advogados registrada na OAB/SP, fundada em 2006 por Eduardo Bastos e Beatriz Arruda. Atende empresas de médio e grande porte em questões societárias, tributárias, contratuais e trabalhistas, com uma equipe organizada por área e um sócio responsável por cada cliente.",
+  "manifesto": "Assessoria jurídica contínua, com um sócio responsável por cada empresa.",
+  "areas": [
+    {
+      "titulo": "Direito Societário",
+      "resumo": "Constituição e reorganização de sociedades, acordos de sócios e governança.",
+      "descricao": "Estruturação societária, redação de contratos sociais, estatutos e acordos de sócios ou acionistas, operações de incorporação, fusão e cisão, e apoio à rotina de conselhos e assembleias."
+    },
+    {
+      "titulo": "Direito Tributário",
+      "resumo": "Planejamento, consultoria e defesa em processos administrativos e judiciais tributários.",
+      "descricao": "Análise da carga tributária da operação, respostas a fiscalizações, defesa em autos de infração e acompanhamento de discussões tributárias perante os tribunais."
+    },
+    {
+      "titulo": "Contratos Empresariais",
+      "resumo": "Negociação, redação e revisão de contratos comerciais e de fornecimento.",
+      "descricao": "Contratos de fornecimento, distribuição, prestação de serviços e parceria, com atenção a riscos, obrigações das partes e mecanismos de solução de conflitos."
+    },
+    {
+      "titulo": "Trabalhista Empresarial",
+      "resumo": "Orientação preventiva e defesa de empresas em relações de trabalho.",
+      "descricao": "Revisão de políticas internas, apoio em negociações coletivas, auditorias de rotinas de pessoal e defesa em reclamações trabalhistas."
+    }
+  ],
+  "formacao": [],
+  "trajetoria": [
+    { "ano": 2006, "texto": "Fundação do escritório por Eduardo Bastos e Beatriz Arruda." },
+    { "ano": 2012, "texto": "Tiago Lemos passa a integrar a sociedade, com a área de contratos empresariais." },
+    { "ano": 2017, "texto": "Mudança para a sede atual, no Itaim Bibi." },
+    { "ano": 2021, "texto": "Criação da área trabalhista empresarial, coordenada por Rodrigo Fontana." }
+  ],
+  "etapas": [
+    { "titulo": "Reunião de diagnóstico", "texto": "Um sócio conhece a empresa, as operações em curso e as questões jurídicas em aberto." },
+    { "titulo": "Proposta de trabalho", "texto": "Escopo, equipe responsável, prazos e forma de cobrança dos honorários são apresentados por escrito." },
+    { "titulo": "Execução", "texto": "A equipe da área trabalha sob a coordenação do sócio responsável, que é o ponto de contato da empresa." },
+    { "titulo": "Relatórios periódicos", "texto": "A empresa recebe relatórios com o andamento de cada assunto, os prazos e os próximos passos." }
+  ],
+  "diferenciais": [
+    { "titulo": "Sócio responsável", "texto": "Cada cliente tem um sócio como ponto de contato, que coordena as áreas envolvidas." },
+    { "titulo": "Relatórios por escrito", "texto": "Andamentos, prazos e riscos de cada assunto são reportados periodicamente." },
+    { "titulo": "Atuação integrada", "texto": "Questões societárias, tributárias, contratuais e trabalhistas de uma mesma operação são tratadas em conjunto." }
+  ],
+  "fotos": {
+    "escritorio": { "arquivo": "escritorio.jpg", "alt": "Sala de reunião com paredes de vidro e revestimento de madeira clara, com mesa e cadeiras de escritório." }
+  },
+  "cores": {},
+  "endereco": {
+    "logradouro": "Rua Joaquim Floriano",
+    "numero": "960",
+    "complemento": "8º andar",
+    "bairro": "Itaim Bibi",
+    "cidade": "São Paulo",
+    "uf": "SP",
+    "cep": "04534-004"
+  },
+  "horario": "Segunda a sexta, das 9h às 19h",
+  "email": "contato@bastosarrudalemos.example",
+  "telefone": "(11) 3000-0000",
+  "whatsapp": "5511900000000",
+  "mensagemWhatsapp": "Olá, vim pelo site e gostaria de agendar uma reunião com o escritório.",
+  "web3forms": "00000000-0000-4000-8000-000000000000",
+  "redes": {
+    "linkedin": "https://www.linkedin.com/company/exemplo"
+  },
+  "depoimentos": { "ativo": false, "itens": [] },
+  "faq": [
+    {
+      "pergunta": "Como são definidos os honorários?",
+      "resposta": "Conforme o escopo: por hora, por assunto ou por valor mensal fixo para a assessoria contínua, sempre por proposta escrita e de acordo com a tabela de honorários da OAB/SP."
+    },
+    {
+      "pergunta": "O escritório atende empresas fora de São Paulo?",
+      "resposta": "Sim. Reuniões podem ocorrer por videochamada, e processos em outros estados são acompanhados diretamente ou com escritórios correspondentes."
+    },
+    {
+      "pergunta": "Quem acompanha o dia a dia da empresa?",
+      "resposta": "Um sócio responsável, que é o ponto de contato e coordena os advogados das áreas envolvidas em cada assunto."
+    },
+    {
+      "pergunta": "É possível contratar apenas uma revisão pontual?",
+      "resposta": "Sim. Além da assessoria contínua, o escritório atende demandas específicas, como a revisão de um contrato ou a análise de uma operação."
+    }
+  ],
+  "equipe": [
+    {
+      "nome": "Eduardo Bastos",
+      "cargo": "Sócio fundador",
+      "oab": { "numero": "187.342", "uf": "SP" },
+      "formacao": "Mestre em Direito Comercial (USP)",
+      "areas": ["Direito Societário"],
+      "bio": "Coordena a área societária, com atuação em reorganizações, acordos de acionistas e governança de empresas familiares.",
+      "foto": { "arquivo": "eduardo-bastos.jpg", "alt": "Eduardo Bastos, de cabelo e barba grisalhos, com blazer bege e camisa azul-clara." }
+    },
+    {
+      "nome": "Beatriz Arruda",
+      "cargo": "Sócia fundadora",
+      "oab": { "numero": "176.905", "uf": "SP" },
+      "formacao": "Especialização em Direito Tributário (IBET)",
+      "areas": ["Direito Tributário"],
+      "bio": "Coordena a área tributária, com atuação em consultoria e em processos administrativos perante o fisco federal e estadual.",
+      "foto": { "arquivo": "beatriz-arruda.jpg", "alt": "Beatriz Arruda, de cabelo loiro na altura do queixo e blusa branca, sorrindo num escritório." }
+    },
+    {
+      "nome": "Tiago Lemos",
+      "cargo": "Sócio",
+      "oab": { "numero": "254.118", "uf": "SP" },
+      "formacao": "Mestre em Direito dos Contratos (FGV)",
+      "areas": ["Contratos Empresariais"],
+      "bio": "Responsável pela área de contratos, com atuação em contratos de fornecimento, distribuição e parcerias comerciais.",
+      "foto": { "arquivo": "tiago-lemos.jpg", "alt": "Tiago Lemos, de óculos e blazer azul-claro, sorrindo no corredor de um edifício comercial." }
+    },
+    {
+      "nome": "Rodrigo Fontana",
+      "cargo": "Sócio",
+      "oab": { "numero": "301.477", "uf": "SP" },
+      "formacao": "Especialização em Direito do Trabalho (PUC-SP)",
+      "areas": ["Trabalhista Empresarial"],
+      "bio": "Coordena a área trabalhista empresarial, com atuação preventiva e em negociações coletivas.",
+      "foto": { "arquivo": "rodrigo-fontana.jpg", "alt": "Rodrigo Fontana, de terno cinza-claro e gravata preta, de braços cruzados no saguão de um edifício." }
+    },
+    {
+      "nome": "Mariana Queiroz",
+      "cargo": "Advogada associada",
+      "oab": { "numero": "398.260", "uf": "SP" },
+      "areas": ["Direito Societário", "Contratos Empresariais"]
+    },
+    {
+      "nome": "Felipe Antunes",
+      "cargo": "Advogado associado",
+      "oab": { "numero": "421.093", "uf": "SP" },
+      "areas": ["Direito Tributário"]
+    }
+  ],
+  "secoes": ["hero", "sobre", "areas", "equipe", "como-funciona", "diferenciais", "artigos", "faq", "localizacao", "contato"]
+}
