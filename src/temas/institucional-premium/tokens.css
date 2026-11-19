@@ -63,6 +63,10 @@
     --equipe-socio-topo: 2px solid var(--cor-primaria);
     --equipe-socio-respiro: 1.5rem 0 0;
     --equipe-largura-min: 13rem;
+
+    /* Perguntas: fio da grade e marca azul-noite. */
+    --faq-traco: var(--fio);
+    --faq-marca-cor: var(--cor-primaria);
   }
 
   h1,

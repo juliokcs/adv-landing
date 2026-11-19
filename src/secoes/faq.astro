@@ -1,0 +1,152 @@
+---
+/**
+ * Seção "Perguntas frequentes": cada pergunta é um `<details>` independente,
+ * então teclado, estado aberto/fechado e leitura por leitor de tela vêm do
+ * navegador, sem JS. Várias respostas podem ficar abertas ao mesmo tempo, para
+ * quem quer comparar. A altura anima até `auto` por `::details-content`; com
+ * movimento reduzido (ou navegador sem suporte), a resposta aparece direto.
+ *
+ * O título fica na coluna da esquerda e as perguntas à direita; abaixo de 56rem,
+ * tudo empilha. Fio, marca e superfície vêm dos tokens `--faq-*` de cada tema.
+ */
+import type { PropsSecao } from '../temas/tipos';
+
+type Props = PropsSecao;
+const { cliente, id } = Astro.props;
+---
+<section id={id} class="faq" aria-labelledby={`${id}-titulo`}>
+  <div class="grade">
+    <h2 id={`${id}-titulo`}>Perguntas frequentes</h2>
+    <ul class="faq-lista">
+      {cliente.faq.map((item) => (
+        <li>
+          <details class="faq-item">
+            <summary>
+              <span class="faq-pergunta">{item.pergunta}</span>
+              <span class="faq-marca" aria-hidden="true"></span>
+            </summary>
+            <p>{item.resposta}</p>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+    /* Deixa o `<details>` animar até `auto`. */
+    interpolate-size: allow-keywords;
+  }
+
+  h2 {
+    grid-column: 1 / span 4;
+    font-size: var(--texto-titulo-2);
+  }
+
+  .faq-lista {
+    grid-column: 6 / -1;
+    display: grid;
+    gap: var(--faq-vao, 0);
+    padding: 0;
+    list-style: none;
+    border-block-end: var(--faq-traco, 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent));
+  }
+
+  .faq-item {
+    padding-inline: var(--faq-respiro, 0);
+    border-block-start: var(--faq-traco, 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent));
+    border-radius: var(--faq-raio, 0);
+    background: var(--faq-fundo, transparent);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-block-size: 2.75rem;
+    padding-block: 1.25rem;
+    font-size: var(--texto-titulo-3);
+    font-family: var(--fonte-titulo, inherit);
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover .faq-pergunta {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  /* Mais que vira menos: a haste vertical gira até deitar. */
+  .faq-marca {
+    position: relative;
+    flex: none;
+    inline-size: 0.875rem;
+    aspect-ratio: 1;
+    color: var(--faq-marca-cor, var(--cor-destaque));
+  }
+
+  .faq-marca::before,
+  .faq-marca::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    block-size: 2px;
+    margin-block-start: -1px;
+    background: currentColor;
+    transition: rotate var(--duracao) ease-out;
+  }
+
+  .faq-marca::after {
+    rotate: 90deg;
+  }
+
+  .faq-item[open] .faq-marca::after {
+    rotate: 0deg;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--duracao) ease-out,
+      content-visibility var(--duracao) allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+
+  .faq-item p {
+    max-inline-size: var(--largura-texto);
+    padding-block-end: 1.5rem;
+    color: var(--cor-texto-suave);
+  }
+
+  @media (max-width: 56rem) {
+    h2,
+    .faq-lista {
+      grid-column: 1 / -1;
+    }
+
+    .faq-lista {
+      margin-block-start: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-marca::before,
+    .faq-marca::after,
+    .faq-item::details-content {
+      transition: none;
+    }
+  }
+</style>
