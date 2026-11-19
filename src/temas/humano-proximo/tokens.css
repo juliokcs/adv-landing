@@ -70,6 +70,14 @@
     --faq-raio: var(--raio);
     --faq-respiro: clamp(1.25rem, 3vw, 1.75rem);
     --faq-vao: 0.75rem;
+
+    /* Depoimentos: cartões macios na superfície, aspas grandes em Fraunces no destaque. */
+    --depoimentos-fundo: var(--cor-superficie);
+    --depoimentos-traco: 0;
+    --depoimentos-raio: var(--raio);
+    --depoimentos-respiro: clamp(1.5rem, 3vw, 2rem);
+    --depoimentos-vao: 1.25rem;
+    --depoimentos-aspas-tamanho: 5rem;
   }
 
   h1,

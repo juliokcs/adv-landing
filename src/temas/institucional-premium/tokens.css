@@ -67,6 +67,11 @@
     /* Perguntas: fio da grade e marca azul-noite. */
     --faq-traco: var(--fio);
     --faq-marca-cor: var(--cor-primaria);
+
+    /* Depoimentos: régua azul-noite no topo, aspas azul-noite contidas, texto em corpo de leitura. */
+    --depoimentos-traco: 2px solid var(--cor-primaria);
+    --depoimentos-aspas-cor: var(--cor-primaria);
+    --depoimentos-aspas-tamanho: 3rem;
   }
 
   h1,

@@ -105,6 +105,27 @@ describe('validarCliente', () => {
     expect(msg).toMatch(/depoimentos\.ativo/);
   });
 
+  it('exige autorização registrada em cada depoimento quando ativo', () => {
+    const item = { texto: 'Explicou cada etapa com clareza e respondeu no prazo combinado.', autor: 'Marina S.' };
+    const semAutorizacao = comAlteracao((d) => {
+      d.depoimentos = { ativo: true, itens: [item] };
+      d.secoes.push('depoimentos');
+    });
+    expect(mensagemDeErro(semAutorizacao)).toMatch(/depoimentos\.itens\[0\]\.autorizacao: depoimento sem autorização/);
+    const comAutorizacao = comAlteracao((d) => {
+      d.depoimentos = { ativo: true, itens: [{ ...item, autorizacao: 'Termo assinado em 02/10/2026' }] };
+      d.secoes.push('depoimentos');
+    });
+    expect(() => validarCliente(comAutorizacao)).not.toThrow();
+  });
+
+  it('recusa depoimento que menciona resultado', () => {
+    const msg = mensagemDeErro(comAlteracao((d) => {
+      d.depoimentos = { ativo: true, itens: [{ texto: 'Ganhei a causa em seis meses.', autor: 'R. A.', autorizacao: 'E-mail de 05/10/2026' }] };
+    }));
+    expect(msg).toMatch(/depoimentos\.itens\[0\]\.texto: depoimento menciona resultado \(ganhar\)/);
+  });
+
   it('valida WhatsApp com DDI 55 e DDD', () => {
     const msg = mensagemDeErro(comAlteracao((d) => { d.whatsapp = '99999-9999'; }));
     expect(msg).toContain('whatsapp');
