@@ -11,7 +11,8 @@
     "dev": "astro dev",
     "build": "node scripts/build-cliente.mjs",
     "preview": "astro preview",
-    "check": "astro check && vitest run",
+    "check": "astro check && vitest run && npm run lint-oab",
+    "lint-oab": "node scripts/lint-oab.mjs",
     "test": "vitest",
     "build:todos": "node scripts/build-cliente.mjs --todos",
     "novo-cliente": "node scripts/novo-cliente.mjs"
