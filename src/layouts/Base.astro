@@ -2,16 +2,19 @@
 /**
  * Layout raiz de todo site: metadados, Open Graph, fontes self-hosted com
  * preload, camadas CSS, skip link, o <main> que recebe as seções, rodapé e
- * botão flutuante de WhatsApp. O cabeçalho entra pelo slot homônimo.
+ * botão flutuante de WhatsApp, e o aviso de privacidade quando algum serviço
+ * de terceiros depende de consentimento. O cabeçalho entra pelo slot homônimo.
  */
 import '../styles/base.css';
 import { monogramaSvg } from '../assinatura/monograma';
 import { gerarPaleta, paletaCss } from '../assinatura/paleta';
 import type { ClienteCarregado } from '../lib/cliente';
+import BannerCookies from '../secoes/BannerCookies.astro';
 import Rodape from '../secoes/Rodape.astro';
 import WhatsApp from '../secoes/WhatsApp.astro';
 import { fontFaceCss } from '../lib/fontes';
 import { metadados } from '../lib/metadados';
+import { precisaConsentimento } from '../lib/privacidade';
 import type { DefinicaoTema } from '../temas/tipos';
 
 interface Props {
@@ -75,6 +78,7 @@ const favicon = `data:image/svg+xml,${encodeURIComponent(
   </head>
   <body>
     <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    {precisaConsentimento(cliente) && <BannerCookies />}
     <slot name="cabecalho" />
     <main id="conteudo" tabindex="-1">
       <slot />

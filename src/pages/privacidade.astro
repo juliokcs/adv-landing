@@ -1,0 +1,210 @@
+---
+/**
+ * `/privacidade/`: política de privacidade montada com os dados do cliente
+ * (controlador, contato do encarregado) e com os serviços de terceiros que o
+ * site de fato aciona (`terceiros`, em `src/lib/privacidade.ts`). Quando há
+ * aviso de consentimento, o botão "Rever minha escolha" apaga a escolha
+ * gravada e reabre o aviso.
+ */
+import tema from 'virtual:adv/tema';
+import Base from '../layouts/Base.astro';
+import { carregarCliente } from '../lib/cliente';
+import { linhasEndereco } from '../lib/localizacao';
+import { precisaConsentimento, terceiros } from '../lib/privacidade';
+import Cabecalho from '../secoes/Cabecalho.astro';
+
+const cliente = carregarCliente();
+const servicos = terceiros(cliente);
+const comConsentimento = precisaConsentimento(cliente);
+const formulario = cliente.secoes.includes('contato') && Boolean(cliente.web3forms);
+const endereco = linhasEndereco(cliente.endereco).join(', ');
+---
+<Base
+  cliente={cliente}
+  tema={tema}
+  titulo={`Política de privacidade · ${cliente.nome}`}
+  descricao={`Como ${cliente.nome} trata os dados pessoais de quem visita este site ou entra em contato com o escritório.`}
+>
+  <Cabecalho slot="cabecalho" cliente={cliente} tema={tema} inicio="/" />
+
+  <article class="politica">
+    <header>
+      <p class="politica-voltar"><a href="/">Voltar ao site</a></p>
+      <h1>Política de privacidade</h1>
+      <p class="politica-resumo">
+        Como este site trata dados pessoais, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+      </p>
+    </header>
+
+    <div class="politica-corpo">
+      <h2>Quem é o controlador</h2>
+      <p>
+        {cliente.nome}, OAB/{cliente.oab.uf} {cliente.oab.numero}{cliente.cnpj && `, CNPJ ${cliente.cnpj}`}, com endereço em {endereco},
+        é o controlador dos dados pessoais tratados por meio deste site.
+      </p>
+
+      <h2>Quais dados são tratados e para quê</h2>
+      <ul>
+        {formulario && (
+          <li>
+            <strong>Formulário de contato:</strong> nome, e-mail ou telefone, assunto e mensagem, usados só para responder ao seu
+            contato. Base legal: seu consentimento, dado ao marcar a caixa do formulário, e os procedimentos preliminares a uma
+            eventual contratação, a seu pedido (art. 7º, I e V, da LGPD).
+          </li>
+        )}
+        <li>
+          <strong>Contato por WhatsApp, e-mail ou telefone:</strong> os dados que você decidir enviar, usados para responder e,
+          se houver contratação, para prestar o serviço jurídico (art. 7º, V, da LGPD).
+        </li>
+        <li>
+          <strong>Dados técnicos de acesso:</strong> endereço IP, navegador e páginas visitadas, registrados pela hospedagem para
+          segurança e funcionamento do site, com base no legítimo interesse (art. 7º, IX, da LGPD).
+        </li>
+        {comConsentimento && (
+          <li>
+            <strong>Mapa do endereço:</strong> carregado do Google só com o seu consentimento (art. 7º, I, da LGPD), que pode ser
+            revogado a qualquer momento.
+          </li>
+        )}
+      </ul>
+      <p>
+        O site não usa ferramentas de análise de audiência nem publicidade, e o escritório não vende nem cede dados pessoais.
+        Tudo o que você relata ao escritório está protegido também pelo sigilo profissional da advocacia.
+      </p>
+
+      <h2>Serviços de terceiros</h2>
+      <dl class="politica-terceiros">
+        {servicos.map((t) => (
+          <div>
+            <dt><a href={t.politica}>{t.nome}</a></dt>
+            <dd>{t.finalidade} {t.quando}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h2>Cookies e armazenamento no navegador</h2>
+      <p>
+        O site não grava cookies próprios.{' '}
+        {comConsentimento && (
+          <>
+            A sua escolha sobre o mapa fica guardada no armazenamento local do seu navegador, para que o aviso não apareça a cada
+            visita. Cookies do Google só podem existir depois que o mapa é carregado.
+          </>
+        )}
+      </p>
+      {comConsentimento && (
+        <p>
+          <button type="button" class="botao botao-secundario" data-rever-consentimento hidden>Rever minha escolha sobre o mapa</button>
+        </p>
+      )}
+
+      <h2>Por quanto tempo os dados são mantidos</h2>
+      <p>
+        Mensagens de contato são mantidas pelo tempo necessário para responder. Se houver contratação, os dados seguem os prazos
+        das obrigações legais e profissionais do escritório. Depois disso, são eliminados.
+      </p>
+
+      <h2>Seus direitos</h2>
+      <p>
+        Pelo art. 18 da LGPD, você pode pedir a confirmação de que seus dados são tratados, o acesso a eles, a correção de dados
+        incompletos ou desatualizados, a anonimização, o bloqueio ou a eliminação de dados desnecessários, a portabilidade, a
+        informação sobre com quem eles são compartilhados e a revogação do consentimento. Também pode apresentar reclamação à
+        Autoridade Nacional de Proteção de Dados (ANPD).
+      </p>
+
+      <h2>Encarregado e contato</h2>
+      <p>
+        Pedidos e dúvidas sobre dados pessoais podem ser enviados à pessoa encarregada pelo tratamento de
+        dados, {cliente.nome}, pelo e-mail <a href={`mailto:${cliente.email}`}>{cliente.email}</a>.
+      </p>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { gravarEscolha } from '../movimento/consentimento';
+
+  // Sem JS, o botão fica oculto: não há aviso para reabrir.
+  const botao = document.querySelector<HTMLButtonElement>('[data-rever-consentimento]');
+  if (botao) {
+    botao.hidden = false;
+    botao.addEventListener('click', () => gravarEscolha(undefined));
+  }
+</script>
+
+<style>
+  .politica {
+    inline-size: 100%;
+    max-inline-size: calc(var(--largura-leitura, 68ch) + 2 * var(--margem));
+    margin-inline: auto;
+    padding: clamp(3rem, 8vw, 6rem) var(--margem) clamp(4.5rem, 10vw, 8rem);
+  }
+
+  header {
+    padding-block-end: 2rem;
+    margin-block-end: 2.5rem;
+    border-block-end: var(--fio, 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent));
+  }
+
+  .politica-voltar {
+    margin-block-end: 2rem;
+    font-size: var(--texto-pequeno, 0.875rem);
+  }
+
+  .politica-voltar a {
+    color: var(--cor-texto-suave);
+  }
+
+  h1 {
+    font-size: var(--texto-titulo-2);
+  }
+
+  .politica-resumo {
+    margin-block-start: 1rem;
+    font-size: var(--texto-medio, 1.25rem);
+    color: var(--cor-texto-suave);
+  }
+
+  .politica-corpo {
+    line-height: max(var(--entrelinha), 1.7);
+  }
+
+  .politica-corpo > * + * {
+    margin-block-start: 1.25em;
+  }
+
+  h2 {
+    margin-block-start: 2.25em;
+    font-size: var(--texto-titulo-3);
+  }
+
+  ul {
+    padding-inline-start: 1.25em;
+  }
+
+  li + li {
+    margin-block-start: 0.75em;
+  }
+
+  li::marker {
+    color: var(--cor-destaque);
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  .politica-terceiros {
+    display: grid;
+    gap: 1rem;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+    color: var(--cor-texto-suave);
+  }
+</style>
