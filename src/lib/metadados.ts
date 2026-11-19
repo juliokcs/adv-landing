@@ -8,7 +8,7 @@ export interface Metadados {
   descricao: string;
 }
 
-function resumir(texto: string, limite: number): string {
+export function resumir(texto: string, limite: number): string {
   const limpo = texto.replace(/\s+/g, ' ').trim();
   if (limpo.length <= limite) return limpo;
   const corte = limpo.slice(0, limite).lastIndexOf(' ');

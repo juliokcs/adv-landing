@@ -17,6 +17,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import type { ClienteCarregado } from '../lib/cliente';
+import { pastaArtigos, temArtigos } from '../lib/artigos';
 import { resolverFotos } from '../lib/fotos';
 import { ErroCliente, type Secao } from '../lib/schema';
 
@@ -59,7 +60,11 @@ const importavel = (arquivo: string) => JSON.stringify(arquivo.replaceAll('\\', 
 export function montagem(cliente: ClienteCarregado): Plugin {
   const tema = arquivoTema(cliente.tema);
   const fotos = [...resolverFotos(cliente)];
-  const { resolvidas, faltando } = resolverSecoes(cliente.tema, cliente.secoes);
+  // Seção de artigos sem nenhum `.md` sai da página e, com isso, da navegação.
+  const semArtigos = cliente.secoes.includes('artigos') && !temArtigos(cliente.slug);
+  if (semArtigos) console.warn(`[adv] seção "artigos" ignorada: nenhum .md em ${pastaArtigos(cliente.slug)}`);
+  const secoes = semArtigos ? cliente.secoes.filter((s) => s !== 'artigos') : cliente.secoes;
+  const { resolvidas, faltando } = resolverSecoes(cliente.tema, secoes);
   if (faltando.length) console.warn(`[adv] seções sem componente, ignoradas: ${faltando.join(', ')}`);
 
   return {

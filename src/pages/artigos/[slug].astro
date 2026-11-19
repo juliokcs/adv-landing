@@ -1,0 +1,148 @@
+---
+/**
+ * Página de um artigo: `clientes/<slug>/artigos/<arquivo>.md` vira
+ * `/artigos/<arquivo>/`. Coluna única na medida de leitura do tema, assinatura
+ * com OAB quando o autor é o próprio cliente, e JSON-LD `Article`.
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import tema from 'virtual:adv/tema';
+import Base from '../../layouts/Base.astro';
+import { dataIso, formatarData, schemaArtigo } from '../../lib/artigos';
+import { carregarCliente } from '../../lib/cliente';
+import { LIMITE_DESCRICAO, resumir } from '../../lib/metadados';
+import Cabecalho from '../../secoes/Cabecalho.astro';
+
+export async function getStaticPaths() {
+  const artigos = await getCollection('artigos');
+  return artigos.map((artigo) => ({ params: { slug: artigo.id }, props: { artigo } }));
+}
+
+interface Props {
+  artigo: CollectionEntry<'artigos'>;
+}
+
+const { artigo } = Astro.props;
+const { titulo, resumo, data, atualizado } = artigo.data;
+const cliente = carregarCliente();
+const autor = artigo.data.autor ?? cliente.nome;
+const { Content } = await render(artigo);
+
+const url = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const jsonLd = schemaArtigo({ titulo, resumo, data, atualizado, autor, editor: cliente.nome, url });
+---
+<Base cliente={cliente} tema={tema} titulo={`${titulo} · ${cliente.nome}`} descricao={resumir(resumo, LIMITE_DESCRICAO)}>
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <Cabecalho slot="cabecalho" cliente={cliente} tema={tema} inicio="/" />
+
+  <article class="artigo">
+    <header class="artigo-topo">
+      <p class="artigo-voltar"><a href="/#artigos">Todos os artigos</a></p>
+      <h1>{titulo}</h1>
+      <p class="artigo-resumo">{resumo}</p>
+      <p class="artigo-assinatura">
+        <span>
+          {autor}
+          {!artigo.data.autor && <> · OAB/{cliente.oab.uf} {cliente.oab.numero}</>}
+        </span>
+        <span>
+          <time datetime={dataIso(data)}>{formatarData(data)}</time>
+          {atualizado && <> · atualizado em <time datetime={dataIso(atualizado)}>{formatarData(atualizado)}</time></>}
+        </span>
+      </p>
+    </header>
+
+    <div class="artigo-corpo">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .artigo {
+    inline-size: 100%;
+    max-inline-size: calc(var(--largura-leitura, 68ch) + 2 * var(--margem));
+    margin-inline: auto;
+    padding: clamp(3rem, 8vw, 6rem) var(--margem) clamp(4.5rem, 10vw, 8rem);
+  }
+
+  .artigo-topo {
+    padding-block-end: 2rem;
+    margin-block-end: 2.5rem;
+    border-block-end: var(--fio, 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent));
+  }
+
+  .artigo-voltar {
+    margin-block-end: 2rem;
+    font-size: var(--texto-pequeno, 0.875rem);
+  }
+
+  .artigo-voltar a {
+    color: var(--cor-texto-suave);
+  }
+
+  h1 {
+    font-size: var(--texto-titulo-2);
+  }
+
+  .artigo-resumo {
+    margin-block-start: 1rem;
+    font-size: var(--texto-medio, 1.25rem);
+    color: var(--cor-texto-suave);
+  }
+
+  .artigo-assinatura {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-block-start: 1.5rem;
+    font-size: var(--texto-pequeno, 0.875rem);
+    color: var(--cor-texto-suave);
+  }
+
+  /* Tipografia de leitura para o Markdown renderizado. */
+  .artigo-corpo {
+    font-size: calc(var(--texto-base) * 1.0625);
+    line-height: max(var(--entrelinha), 1.7);
+    hyphens: auto;
+  }
+
+  .artigo-corpo :global(:where(p, ul, ol, blockquote) + *) {
+    margin-block-start: 1.25em;
+  }
+
+  .artigo-corpo :global(h2) {
+    margin-block: 2.25em 0.75em;
+    font-size: var(--texto-titulo-3);
+  }
+
+  .artigo-corpo :global(h3) {
+    margin-block: 1.75em 0.5em;
+    font-size: var(--texto-medio, 1.25rem);
+  }
+
+  .artigo-corpo :global(:where(ul, ol)) {
+    padding-inline-start: 1.25em;
+  }
+
+  .artigo-corpo :global(li + li) {
+    margin-block-start: 0.5em;
+  }
+
+  .artigo-corpo :global(li::marker) {
+    color: var(--cor-destaque);
+  }
+
+  .artigo-corpo :global(blockquote) {
+    padding-inline-start: 1.25em;
+    border-inline-start: 2px solid var(--cor-destaque);
+    font-style: italic;
+  }
+
+  .artigo-corpo :global(a) {
+    text-decoration-thickness: 1px;
+  }
+
+  .artigo-corpo :global(strong) {
+    font-weight: 600;
+  }
+</style>
