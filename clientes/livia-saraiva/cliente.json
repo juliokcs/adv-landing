@@ -1,0 +1,87 @@
+{
+  "tema": "contemporaneo-minimal",
+  "site": "https://liviasaraiva.example",
+  "nome": "Lívia Monteiro Saraiva",
+  "oab": { "numero": "412.876", "uf": "SP" },
+  "bio": "Advogada trabalhista inscrita na OAB/SP desde 2016. Orienta trabalhadores sobre rescisão, jornada e condições de trabalho, e empresas de pequeno porte sobre contratos e rotinas de pessoal. Atende em Campinas e, por videochamada, em qualquer cidade.",
+  "manifesto": "Direito do trabalho explicado sem rodeios.",
+  "areas": [
+    {
+      "titulo": "Direito do Trabalho",
+      "resumo": "Rescisão, verbas rescisórias, jornada, horas extras e vínculo de emprego.",
+      "descricao": "Conferência do termo de rescisão e dos prazos de pagamento, leitura dos controles de ponto e dos acordos de compensação, e avaliação de relações de trabalho sem carteira assinada."
+    },
+    {
+      "titulo": "Saúde Ocupacional",
+      "resumo": "Acidente de trabalho, doença ocupacional, insalubridade e periculosidade.",
+      "descricao": "Orientação sobre a comunicação de acidente (CAT), estabilidade provisória, adicionais e documentos que registram as condições do ambiente de trabalho."
+    },
+    {
+      "titulo": "Consultoria Preventiva a Empresas",
+      "resumo": "Orientação preventiva a empresas de pequeno porte sobre contratação, jornada e desligamento.",
+      "descricao": "Revisão de contratos de trabalho, políticas de jornada e banco de horas, regras de trabalho remoto e procedimentos de desligamento, de acordo com a legislação e a convenção coletiva."
+    }
+  ],
+  "formacao": [
+    { "curso": "Bacharelado em Direito", "instituicao": "Pontifícia Universidade Católica de Campinas", "ano": 2015 },
+    { "curso": "Especialização em Direito e Processo do Trabalho", "instituicao": "Universidade Estadual de Campinas", "ano": 2019 }
+  ],
+  "trajetoria": [
+    { "ano": 2016, "texto": "Inscrição na OAB/SP." },
+    { "ano": 2019, "texto": "Especialização em Direito e Processo do Trabalho." },
+    { "ano": 2021, "texto": "Escritório próprio em Campinas, com atendimento presencial e remoto." }
+  ],
+  "etapas": [
+    { "titulo": "Conversa inicial", "texto": "Você conta como era a rotina de trabalho, e o escritório indica os documentos necessários." },
+    { "titulo": "Análise", "texto": "Contrato, holerites, ponto e rescisão são conferidos com a lei e a convenção coletiva." },
+    { "titulo": "Orientação por escrito", "texto": "Você recebe as alternativas, como acordo ou ação, com prazos, riscos e custos." },
+    { "titulo": "Acompanhamento", "texto": "Cada audiência e movimentação é comunicada, com o que significa e o que vem depois." }
+  ],
+  "diferenciais": [
+    { "titulo": "Linguagem direta", "texto": "Termos técnicos traduzidos para o dia a dia, por escrito e na conversa." },
+    { "titulo": "Atendimento remoto", "texto": "Reuniões por videochamada e documentos enviados em formato digital." }
+  ],
+  "fotos": {
+    "retrato": { "arquivo": "livia-saraiva.jpg", "alt": "Lívia Monteiro Saraiva, de óculos e blazer azul, sorrindo em frente a uma parede de vidro." }
+  },
+  "cores": {},
+  "endereco": {
+    "logradouro": "Avenida Francisco Glicério",
+    "numero": "1046",
+    "complemento": "sala 71",
+    "bairro": "Centro",
+    "cidade": "Campinas",
+    "uf": "SP",
+    "cep": "13012-000"
+  },
+  "horario": "Segunda a sexta, das 8h30 às 17h30",
+  "email": "contato@liviasaraiva.example",
+  "whatsapp": "5519900000000",
+  "mensagemWhatsapp": "Olá, vim pelo site e gostaria de conversar sobre uma questão trabalhista.",
+  "web3forms": "00000000-0000-4000-8000-000000000000",
+  "redes": {
+    "linkedin": "https://www.linkedin.com/in/exemplo",
+    "instagram": "https://www.instagram.com/exemplo"
+  },
+  "depoimentos": { "ativo": false, "itens": [] },
+  "faq": [
+    {
+      "pergunta": "Qual é o prazo para entrar com uma reclamação trabalhista?",
+      "resposta": "A ação pode ser proposta até dois anos após o fim do contrato de trabalho e alcança os direitos dos cinco anos anteriores à data em que for proposta."
+    },
+    {
+      "pergunta": "Quais documentos devo separar para a primeira conversa?",
+      "resposta": "Carteira de trabalho, contrato, holerites, termo de rescisão, extrato do FGTS e, se houver, registros de ponto e mensagens sobre a rotina de trabalho."
+    },
+    {
+      "pergunta": "Sofri um acidente no trajeto para o trabalho. Tenho estabilidade?",
+      "resposta": "Depende do caso. A estabilidade de 12 meses alcança quem se afasta por mais de 15 dias e recebe do INSS o auxílio por incapacidade temporária de natureza acidentária. A análise considera os documentos médicos e a CAT, se houver."
+    },
+    {
+      "pergunta": "O atendimento a empresas também é feito?",
+      "resposta": "Sim. A orientação preventiva inclui revisão de contratos, políticas de jornada e procedimentos de desligamento."
+    }
+  ],
+  "equipe": [],
+  "secoes": ["hero", "sobre", "areas", "como-funciona", "diferenciais", "artigos", "faq", "localizacao", "contato"]
+}
