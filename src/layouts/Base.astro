@@ -15,6 +15,7 @@ import WhatsApp from '../secoes/WhatsApp.astro';
 import { fontFaceCss } from '../lib/fontes';
 import { metadados } from '../lib/metadados';
 import { precisaConsentimento } from '../lib/privacidade';
+import { CAMINHO_OG, TAMANHO_OG } from '../lib/seo';
 import type { DefinicaoTema } from '../temas/tipos';
 
 interface Props {
@@ -33,6 +34,7 @@ const descricao = sobrescritos.descricao ?? padrao.descricao;
 
 // Sem `site` (ex.: `astro check` sem CLIENTE) não há URL absoluta para canonical e OG.
 const canonica = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const imagemOg = Astro.site ? new URL(CAMINHO_OG, Astro.site).href : undefined;
 
 const paleta = gerarPaleta({ nome: cliente.nome, ...cliente.cores }, tema.paleta);
 
@@ -70,10 +72,20 @@ const favicon = `data:image/svg+xml,${encodeURIComponent(
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
     {canonica && <meta property="og:url" content={canonica} />}
-    <meta name="twitter:card" content="summary" />
+    {imagemOg && (
+      <>
+        <meta property="og:image" content={imagemOg} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content={String(TAMANHO_OG.largura)} />
+        <meta property="og:image:height" content={String(TAMANHO_OG.altura)} />
+        <meta property="og:image:alt" content={`${cliente.nome}, OAB/${cliente.oab.uf} ${cliente.oab.numero}`} />
+      </>
+    )}
+    <meta name="twitter:card" content={imagemOg ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={titulo} />
     <meta name="twitter:description" content={descricao} />
 
+    {Astro.site && <link rel="sitemap" href={new URL('/sitemap-index.xml', Astro.site).href} />}
     <slot name="head" />
   </head>
   <body>
