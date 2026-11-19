@@ -4,7 +4,8 @@
  * chegar" e um mapa que só carrega no clique. Até lá, o quadro mostra uma
  * fachada desenhada aqui mesmo (ruas, praça e pino em SVG), sem nenhuma
  * requisição ao Google; o clique é o consentimento (LGPD), e a nota abaixo do
- * quadro diz o que muda depois dele.
+ * quadro diz o que muda depois dele. Quem aceitou no aviso de privacidade
+ * (`BannerCookies.astro`) vê o mapa carregado direto.
  *
  * O controle é um link para o Google Maps: sem JS, ele abre o mapa no site do
  * Google; com JS, o script troca a fachada pelo iframe e passa o foco a ele.
@@ -58,26 +59,42 @@ const urls = urlsMapa(cliente.endereco);
           Mostrar mapa
         </a>
       </div>
-      <figcaption>O mapa vem do Google e só carrega depois do clique; a partir daí, o Google recebe dados da sua navegação.</figcaption>
+      <figcaption>O mapa vem do Google e só carrega depois do clique ou se você aceitar no aviso de privacidade; a partir daí, o Google recebe dados da sua navegação.</figcaption>
     </figure>
   </div>
 </section>
 
 <script>
-  for (const quadro of document.querySelectorAll<HTMLElement>('[data-mapa]')) {
+  import { EVENTO, lerEscolha, type Escolha } from '../movimento/consentimento';
+
+  const quadros = [...document.querySelectorAll<HTMLElement>('[data-mapa]')];
+
+  function carregar(quadro: HTMLElement, focar: boolean) {
+    if (quadro.querySelector('iframe')) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = quadro.dataset.mapa!;
+    iframe.title = quadro.dataset.titulo!;
+    iframe.allowFullscreen = true;
+    quadro.replaceChildren(iframe);
+    if (focar) iframe.focus();
+  }
+
+  for (const quadro of quadros) {
     quadro.querySelector('[data-mapa-carregar]')?.addEventListener('click', (evento) => {
       const e = evento as MouseEvent;
       // Nova aba ou janela: deixa o navegador seguir o link.
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      const iframe = document.createElement('iframe');
-      iframe.src = quadro.dataset.mapa!;
-      iframe.title = quadro.dataset.titulo!;
-      iframe.allowFullscreen = true;
-      quadro.replaceChildren(iframe);
-      iframe.focus();
+      carregar(quadro, true);
     });
   }
+
+  // Quem aceitou no aviso de privacidade vê o mapa sem precisar clicar.
+  const carregarTodos = () => quadros.forEach((quadro) => carregar(quadro, false));
+  if (lerEscolha() === 'aceito') carregarTodos();
+  document.addEventListener(EVENTO, (evento) => {
+    if ((evento as CustomEvent<Escolha | null>).detail === 'aceito') carregarTodos();
+  });
 </script>
 
 <style>

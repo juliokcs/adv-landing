@@ -35,6 +35,13 @@
     font: inherit;
   }
 
+  /* `.botao` vale para <a> e <button>; sem isto, o cinza do navegador vaza no secundário. */
+  button {
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
   p,
   h1,
   h2,
