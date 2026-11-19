@@ -1,0 +1,120 @@
+---
+/**
+ * Seção "Depoimentos": só existe quando o cliente liga `depoimentos.ativo` e
+ * cada item traz `autorizacao` registrada; o schema reprova o build sem isso e
+ * recusa texto que fale de resultado (Provimento 205/2021). A autorização fica
+ * só no `cliente.json`; o site diz apenas que os relatos foram autorizados.
+ *
+ * Cada relato é um `<figure>` com `<blockquote>` e autor no `<figcaption>`. As
+ * aspas grandes são decoração (texto alternativo vazio). Aspas, fonte, fio e
+ * superfície vêm dos tokens `--depoimentos-*` de cada tema.
+ */
+import type { PropsSecao } from '../temas/tipos';
+
+type Props = PropsSecao;
+const { cliente, id } = Astro.props;
+---
+<section id={id} class="depoimentos" aria-labelledby={`${id}-titulo`}>
+  <div class="grade">
+    <div class="depoimentos-cabeca">
+      <h2 id={`${id}-titulo`}>Depoimentos</h2>
+      <p>Relatos publicados com autorização expressa de quem os escreveu.</p>
+    </div>
+    <ul class="depoimentos-lista">
+      {cliente.depoimentos.itens.map((item) => (
+        <li>
+          <figure>
+            <blockquote>
+              <p>{item.texto}</p>
+            </blockquote>
+            <figcaption>{item.autor}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .depoimentos {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  .depoimentos-cabeca {
+    grid-column: 1 / span 5;
+  }
+
+  h2 {
+    font-size: var(--texto-titulo-2);
+  }
+
+  .depoimentos-cabeca p {
+    margin-block-start: 1rem;
+    max-inline-size: 36ch;
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  .depoimentos-lista {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--depoimentos-largura-min, 20rem)), 1fr));
+    gap: var(--depoimentos-vao, clamp(2rem, 4vw, 3rem)) var(--grade-vao);
+    margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    block-size: 100%;
+    margin: 0;
+    padding: var(--depoimentos-respiro, 1.5rem 0 0);
+    border-block-start: var(--depoimentos-traco, 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent));
+    border-radius: var(--depoimentos-raio, 0);
+    background: var(--depoimentos-fundo, transparent);
+  }
+
+  blockquote {
+    flex: 1;
+    margin: 0;
+  }
+
+  /* Aspas de abertura como ornamento; o leitor de tela não as anuncia. */
+  blockquote::before {
+    content: '\201C' / '';
+    display: var(--depoimentos-aspas, block);
+    block-size: 0.55em;
+    font-family: var(--fonte-titulo, inherit);
+    font-size: var(--depoimentos-aspas-tamanho, 4rem);
+    line-height: 1;
+    color: var(--depoimentos-aspas-cor, var(--cor-destaque));
+  }
+
+  blockquote p {
+    max-inline-size: var(--largura-texto);
+    font-family: var(--depoimentos-fonte, inherit);
+    font-size: var(--depoimentos-tamanho, var(--texto-medio));
+    font-style: var(--depoimentos-estilo, normal);
+    font-weight: var(--depoimentos-peso, inherit);
+    line-height: 1.5;
+  }
+
+  figcaption {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+
+  figcaption::before {
+    content: '\2014\00A0' / '';
+  }
+
+  @media (max-width: 56rem) {
+    .depoimentos-cabeca {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
