@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ErroCliente, validarCliente } from './schema';
+import { ErroCliente, MENSAGEM_WHATSAPP, validarCliente } from './schema';
 
 const exemplo = JSON.parse(
   readFileSync(new URL('../../clientes/exemplo/cliente.json', import.meta.url), 'utf8'),
@@ -129,6 +129,13 @@ describe('validarCliente', () => {
   it('valida WhatsApp com DDI 55 e DDD', () => {
     const msg = mensagemDeErro(comAlteracao((d) => { d.whatsapp = '99999-9999'; }));
     expect(msg).toContain('whatsapp');
+  });
+
+  it('usa a mensagem padrão do WhatsApp e limita a personalizada', () => {
+    const semMensagem = comAlteracao((d) => { delete d.mensagemWhatsapp; });
+    expect(validarCliente(semMensagem).mensagemWhatsapp).toBe(MENSAGEM_WHATSAPP);
+    const msg = mensagemDeErro(comAlteracao((d) => { d.mensagemWhatsapp = 'a'.repeat(201); }));
+    expect(msg).toContain('mensagemWhatsapp');
   });
 
   it('valida cor em hexadecimal', () => {

@@ -1,0 +1,96 @@
+---
+/**
+ * Botão flutuante de WhatsApp, em todas as páginas. Usa o `.botao-primario` do
+ * tema, então herda cor, fonte e raio de cada um sem tokens próprios.
+ *
+ * Discreto por construção: com `animation-timeline` ele só aparece depois da
+ * primeira tela (o hero já tem o mesmo convite); sem suporte, fica sempre
+ * visível. Some enquanto o banner de cookies (`[data-consentimento]`, #30)
+ * está aberto, para nunca cobri-lo, e o rodapé reserva espaço embaixo para que
+ * o botão não esconda a última linha da página.
+ */
+import type { ClienteCarregado } from '../lib/cliente';
+import { hrefWhatsapp } from '../lib/contato';
+
+interface Props {
+  cliente: ClienteCarregado;
+}
+
+const { cliente } = Astro.props;
+---
+<a class="whatsapp botao botao-primario" href={hrefWhatsapp(cliente.whatsapp, cliente.mensagemWhatsapp)}>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+  </svg>
+  <span class="sr-only">Conversar pelo </span><span class="whatsapp-rotulo">WhatsApp</span>
+</a>
+
+<style>
+  .whatsapp {
+    position: fixed;
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    z-index: 40;
+    gap: 0.5rem;
+    min-block-size: 3rem;
+    min-inline-size: 3rem;
+    padding: 0.75rem 1.125rem;
+    /* Contorno claro: sobre o rodapé, que tem a mesma cor primária, o botão não some. */
+    border: 1px solid color-mix(in oklab, var(--cor-sobre-primaria) 35%, var(--cor-primaria));
+    box-shadow: 0 0.25rem 1rem color-mix(in oklab, var(--cor-texto) 18%, transparent);
+    --foco-cor: var(--cor-texto);
+  }
+
+  svg {
+    flex: none;
+    inline-size: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Tela estreita: só o ícone, para ocupar o mínimo da leitura. */
+  @media (max-width: 40rem) {
+    .whatsapp {
+      padding: 0.75rem;
+    }
+
+    .whatsapp-rotulo {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Banner de cookies aberto: o botão sai até o visitante decidir. */
+  :global(body:has([data-consentimento]:not([hidden]))) .whatsapp {
+    display: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .whatsapp {
+        animation: whatsapp-aparecer linear both;
+        animation-timeline: scroll(root);
+        animation-range: 60vh 90vh;
+      }
+    }
+  }
+
+  @keyframes whatsapp-aparecer {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    to {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+</style>

@@ -1,13 +1,15 @@
 ---
 /**
  * Layout raiz de todo site: metadados, Open Graph, fontes self-hosted com
- * preload, camadas CSS, skip link e o <main> que recebe as seções.
- * Cabeçalho e rodapé entram pelos slots homônimos.
+ * preload, camadas CSS, skip link, o <main> que recebe as seções, rodapé e
+ * botão flutuante de WhatsApp. O cabeçalho entra pelo slot homônimo.
  */
 import '../styles/base.css';
 import { monogramaSvg } from '../assinatura/monograma';
 import { gerarPaleta, paletaCss } from '../assinatura/paleta';
 import type { ClienteCarregado } from '../lib/cliente';
+import Rodape from '../secoes/Rodape.astro';
+import WhatsApp from '../secoes/WhatsApp.astro';
 import { fontFaceCss } from '../lib/fontes';
 import { metadados } from '../lib/metadados';
 import type { DefinicaoTema } from '../temas/tipos';
@@ -77,6 +79,7 @@ const favicon = `data:image/svg+xml,${encodeURIComponent(
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
-    <slot name="rodape" />
+    <Rodape cliente={cliente} />
+    <WhatsApp cliente={cliente} />
   </body>
 </html>

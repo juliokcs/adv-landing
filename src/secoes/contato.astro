@@ -4,7 +4,7 @@
  * cliente tem chave do Web3Forms, o formulário de `FormularioContato.astro`.
  * Sem chave, a seção fica só com os canais, e a página não carrega JS dela.
  */
-import { formatarWhatsapp, hrefTelefone } from '../lib/contato';
+import { formatarWhatsapp, hrefTelefone, hrefWhatsapp } from '../lib/contato';
 import type { PropsSecao } from '../temas/tipos';
 import FormularioContato from './FormularioContato.astro';
 
@@ -23,7 +23,7 @@ const { cliente, id } = Astro.props;
       <ul class="contato-canais">
         <li>
           <span>WhatsApp</span>
-          <a href={`https://wa.me/${cliente.whatsapp}`}>{formatarWhatsapp(cliente.whatsapp)}</a>
+          <a href={hrefWhatsapp(cliente.whatsapp, cliente.mensagemWhatsapp)}>{formatarWhatsapp(cliente.whatsapp)}</a>
         </li>
         <li>
           <span>E-mail</span>

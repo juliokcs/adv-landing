@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { z } from 'zod';
-import { ErroCliente, SECOES, TEMAS, clienteSchema, validarCampo, validarCliente, type Cliente, type Secao } from './schema.ts';
+import { ErroCliente, MENSAGEM_WHATSAPP, SECOES, TEMAS, clienteSchema, validarCampo, validarCliente, type Cliente, type Secao } from './schema.ts';
 import { slugify } from './slug.ts';
 
 /**
@@ -114,6 +114,10 @@ export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {
     comSchema(campos.whatsapp),
     normalizarWhatsapp,
   );
+  const mensagemWhatsapp = await obrigatorio(
+    { id: 'mensagemWhatsapp', rotulo: 'Mensagem inicial do WhatsApp', padrao: MENSAGEM_WHATSAPP },
+    comSchema(campos.mensagemWhatsapp),
+  );
   const web3forms = await campo(
     { id: 'web3forms', rotulo: 'Access key do Web3Forms (opcional; sem ela, o contato mostra só WhatsApp e e-mail)', opcional: true },
     comSchema(campos.web3forms),
@@ -136,7 +140,7 @@ export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {
       () => undefined,
       (v) => v.split(',').map((s) => s.trim()).filter(Boolean),
     );
-    const dados = { tema, site, nome, oab, cnpj, bio, manifesto, areas, endereco, horario, email, telefone, whatsapp, web3forms, secoes };
+    const dados = { tema, site, nome, oab, cnpj, bio, manifesto, areas, endereco, horario, email, telefone, whatsapp, mensagemWhatsapp, web3forms, secoes };
     try {
       return { slug, cliente: validarCliente(dados) };
     } catch (erro) {
