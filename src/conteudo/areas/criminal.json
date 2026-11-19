@@ -1,0 +1,52 @@
+{
+  "titulo": "Direito Criminal",
+  "chaves": ["crimin", "penal"],
+  "resumo": "Defesa em inquéritos e processos criminais, do primeiro atendimento à fase de recursos.",
+  "descricao": "Acompanhamento em depoimentos e inquéritos policiais, defesa em ações penais, pedidos de liberdade, recursos aos tribunais e atuação na execução da pena.",
+  "servicos": [
+    {
+      "titulo": "Inquérito policial",
+      "resumo": "Acompanhamento em depoimentos e acesso aos autos da investigação.",
+      "descricao": "Presença do advogado em oitivas na delegacia, análise dos elementos colhidos e apresentação de documentos e manifestações durante a investigação."
+    },
+    {
+      "titulo": "Ação penal",
+      "resumo": "Defesa técnica em todas as fases do processo criminal.",
+      "descricao": "Resposta à acusação, produção de provas, participação nas audiências, alegações finais e acompanhamento do julgamento."
+    },
+    {
+      "titulo": "Prisão e medidas cautelares",
+      "resumo": "Audiência de custódia, pedidos de liberdade e habeas corpus.",
+      "descricao": "Atuação imediata após a prisão, análise da legalidade da medida e pedidos de liberdade provisória ou de substituição por medidas alternativas."
+    },
+    {
+      "titulo": "Recursos e execução penal",
+      "resumo": "Recursos aos tribunais e acompanhamento do cumprimento da pena.",
+      "descricao": "Apelação e recursos às instâncias superiores, pedidos de progressão de regime, livramento condicional e demais direitos previstos na Lei de Execução Penal."
+    }
+  ],
+  "etapas": [
+    { "titulo": "Atendimento", "texto": "Você ou um familiar relata a situação, e o escritório indica as providências urgentes, se houver." },
+    { "titulo": "Acesso aos autos", "texto": "O advogado examina o inquérito ou o processo para entender exatamente do que trata a investigação ou a acusação." },
+    { "titulo": "Estratégia de defesa", "texto": "As alternativas são explicadas com clareza, incluindo os riscos e os próximos atos previstos no processo." },
+    { "titulo": "Acompanhamento", "texto": "Cada ato, audiência e decisão é comunicado, com orientação sobre como agir em cada fase." }
+  ],
+  "faq": [
+    {
+      "pergunta": "Fui intimado para depor na delegacia. Preciso de advogado?",
+      "resposta": "A presença de advogado não é obrigatória, mas é recomendada. Ele orienta sobre o direito de permanecer em silêncio e acompanha o depoimento."
+    },
+    {
+      "pergunta": "Um familiar foi preso. O que fazer primeiro?",
+      "resposta": "Procure um advogado o quanto antes. A pessoa presa deve ser apresentada a um juiz em até 24 horas, na audiência de custódia, onde a legalidade da prisão é analisada."
+    },
+    {
+      "pergunta": "O advogado pode ver o inquérito antes do depoimento?",
+      "resposta": "Sim. O Estatuto da Advocacia assegura ao advogado acesso aos elementos de prova já documentados no inquérito."
+    },
+    {
+      "pergunta": "O que eu contar ao advogado pode ser usado contra mim?",
+      "resposta": "Não. A conversa com o advogado está protegida pelo sigilo profissional, que ele é obrigado a respeitar."
+    }
+  ]
+}

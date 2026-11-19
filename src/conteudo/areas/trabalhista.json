@@ -1,0 +1,52 @@
+{
+  "titulo": "Direito do Trabalho",
+  "chaves": ["trabalh", "clt", "rescis", "empregad"],
+  "resumo": "Orientação a trabalhadores e empregadores sobre contratos, jornada, rescisão e verbas trabalhistas.",
+  "descricao": "Análise de contratos e rotinas de trabalho, conferência de verbas rescisórias, acompanhamento de desligamentos e atuação em reclamações perante a Justiça do Trabalho.",
+  "servicos": [
+    {
+      "titulo": "Rescisão e verbas rescisórias",
+      "resumo": "Conferência do cálculo e dos prazos de pagamento no fim do contrato.",
+      "descricao": "Revisão do termo de rescisão, aviso prévio, férias e 13º proporcionais, FGTS e multa rescisória, e orientação sobre o seguro-desemprego."
+    },
+    {
+      "titulo": "Jornada e horas extras",
+      "resumo": "Análise de controle de ponto, banco de horas, intervalos e trabalho noturno.",
+      "descricao": "Leitura dos registros de jornada e dos acordos de compensação, com a apuração das diferenças devidas quando houver."
+    },
+    {
+      "titulo": "Vínculo de emprego",
+      "resumo": "Avaliação de relações de trabalho sem carteira assinada ou contratadas como prestação de serviços.",
+      "descricao": "Exame de como o trabalho era prestado na prática, com subordinação, habitualidade e pagamento, para verificar se a relação configura emprego."
+    },
+    {
+      "titulo": "Saúde e segurança no trabalho",
+      "resumo": "Acidente de trabalho, doença ocupacional, insalubridade e periculosidade.",
+      "descricao": "Orientação sobre a comunicação de acidente (CAT), estabilidade provisória, adicionais e documentos que registram as condições do ambiente de trabalho."
+    }
+  ],
+  "etapas": [
+    { "titulo": "Conversa inicial", "texto": "Você relata como era a rotina de trabalho e o que motivou a procura, e o escritório indica os documentos necessários." },
+    { "titulo": "Análise dos documentos", "texto": "Contrato, holerites, controles de ponto e termo de rescisão são conferidos com a legislação e a convenção coletiva da categoria." },
+    { "titulo": "Orientação por escrito", "texto": "Você recebe as alternativas possíveis, como acordo ou reclamação trabalhista, com prazos, riscos e custos de cada uma." },
+    { "titulo": "Acompanhamento", "texto": "Cada audiência e cada movimentação do processo são comunicadas, com explicação do que significam e do que vem a seguir." }
+  ],
+  "faq": [
+    {
+      "pergunta": "Qual é o prazo para entrar com uma reclamação trabalhista?",
+      "resposta": "A ação pode ser proposta até dois anos após o fim do contrato de trabalho e alcança os direitos dos cinco anos anteriores à data em que for proposta."
+    },
+    {
+      "pergunta": "Quais documentos devo separar para a primeira conversa?",
+      "resposta": "Carteira de trabalho, contrato, holerites, termo de rescisão, extrato do FGTS e, se houver, registros de ponto e mensagens sobre a rotina de trabalho."
+    },
+    {
+      "pergunta": "Preciso ir pessoalmente às audiências?",
+      "resposta": "Em regra, sim: a presença das partes é exigida na audiência. Muitas audiências hoje ocorrem por videochamada, e o escritório informa o formato com antecedência."
+    },
+    {
+      "pergunta": "O empregador também pode receber orientação?",
+      "resposta": "Sim. A orientação preventiva inclui revisão de contratos, políticas de jornada e procedimentos de desligamento, de acordo com a legislação e a convenção coletiva."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "titulo": "Direito de Família e Sucessões",
+  "chaves": ["famili", "sucess", "divorc", "inventari", "heranc", "alimento", "guarda"],
+  "resumo": "Divórcio, guarda, pensão alimentícia, inventário e planejamento sucessório, com atenção ao momento de cada família.",
+  "descricao": "Condução de divórcios e dissoluções de união estável, acordos de guarda e convivência, fixação e revisão de pensão alimentícia, inventários judiciais e em cartório, e testamentos.",
+  "servicos": [
+    {
+      "titulo": "Divórcio e união estável",
+      "resumo": "Divórcio consensual ou litigioso, reconhecimento e dissolução de união estável.",
+      "descricao": "Orientação sobre partilha de bens, regime de bens e uso do nome, com a via em cartório quando há acordo e não há filhos menores ou incapazes."
+    },
+    {
+      "titulo": "Guarda e convivência",
+      "resumo": "Guarda compartilhada ou unilateral e regulamentação do convívio com os filhos.",
+      "descricao": "Elaboração de planos de convivência com calendário, férias e datas especiais, sempre a partir do interesse da criança ou do adolescente."
+    },
+    {
+      "titulo": "Pensão alimentícia",
+      "resumo": "Fixação, revisão e cobrança de alimentos.",
+      "descricao": "Análise das necessidades de quem recebe e das possibilidades de quem paga, e acompanhamento de pedidos de revisão quando a situação de uma das partes muda."
+    },
+    {
+      "titulo": "Inventário e planejamento sucessório",
+      "resumo": "Inventário judicial ou em cartório, testamento e organização do patrimônio familiar.",
+      "descricao": "Levantamento de bens e herdeiros, cálculo do imposto de transmissão (ITCMD) e orientação sobre doação em vida e testamento."
+    }
+  ],
+  "etapas": [
+    { "titulo": "Conversa reservada", "texto": "Você expõe a situação da família com tranquilidade, em reunião presencial ou por videochamada, sob sigilo profissional." },
+    { "titulo": "Mapa da situação", "texto": "O escritório organiza bens, filhos, rendas e documentos, e explica o que a lei prevê para cada ponto." },
+    { "titulo": "Caminhos possíveis", "texto": "São apresentadas as alternativas, do acordo em cartório ou mediação ao processo judicial, com prazos e custos de cada uma." },
+    { "titulo": "Acompanhamento", "texto": "Cada etapa é comunicada por escrito, e as decisões importantes são tomadas com você, no seu tempo." }
+  ],
+  "faq": [
+    {
+      "pergunta": "É possível fazer o divórcio em cartório?",
+      "resposta": "Sim, quando o casal está de acordo sobre todos os pontos, sempre com advogado. Havendo filhos menores ou incapazes, guarda e pensão precisam ser definidas antes na Justiça."
+    },
+    {
+      "pergunta": "Como é definido o valor da pensão alimentícia?",
+      "resposta": "A lei não fixa um percentual. O valor considera as necessidades de quem recebe e a capacidade de quem paga, e pode ser revisto se a situação de uma das partes mudar."
+    },
+    {
+      "pergunta": "Qual é o prazo para abrir o inventário?",
+      "resposta": "O inventário deve ser aberto em até dois meses após o falecimento. O atraso pode gerar multa sobre o imposto de transmissão, conforme a lei de cada estado."
+    },
+    {
+      "pergunta": "As conversas com o escritório são sigilosas?",
+      "resposta": "Sim. Tudo o que é relatado ao advogado está protegido pelo sigilo profissional, e os processos de família tramitam em segredo de justiça."
+    }
+  ]
+}
