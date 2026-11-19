@@ -24,6 +24,12 @@
 
     --grade-colunas: 12;
     --grade-vao: clamp(1rem, 2vw, 1.5rem);
+
+    /* Cabeçalho: sem fio e sem cor (o destaque já está no botão do hero); o nome no peso alto da grotesca. */
+    --cabecalho-monograma: var(--cor-texto);
+    --cabecalho-nome-peso: 700;
+    --cabecalho-nome-tamanho: 1rem;
+    --cabecalho-suave: var(--cor-texto);
   }
 
   h1,

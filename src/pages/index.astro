@@ -1,11 +1,13 @@
 ---
 import tema from 'virtual:adv/tema';
 import Base from '../layouts/Base.astro';
+import Cabecalho from '../secoes/Cabecalho.astro';
 import Montador from '../secoes/Montador.astro';
 import { carregarCliente } from '../lib/cliente';
 
 const cliente = carregarCliente();
 ---
 <Base cliente={cliente} tema={tema}>
+  <Cabecalho slot="cabecalho" cliente={cliente} tema={tema} />
   <Montador cliente={cliente} tema={tema} />
 </Base>

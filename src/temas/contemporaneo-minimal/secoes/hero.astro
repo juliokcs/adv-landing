@@ -20,10 +20,7 @@ const contato = cliente.secoes.includes('contato')
 ---
 <section id={id} class="hero" aria-labelledby={`${id}-titulo`}>
   <div class="grade hero-grade">
-    <p class="hero-identidade">
-      <span class="hero-nome">{cliente.nome}</span>
-      <span>OAB/{oab.uf} {oab.numero}</span>
-    </p>
+    <p class="hero-identidade">OAB/{oab.uf} {oab.numero}</p>
 
     <h1 id={`${id}-titulo`} class="hero-tese" data-tese>
       {palavras.map((p, i) => (
@@ -54,7 +51,8 @@ const contato = cliente.secoes.includes('contato')
 <style>
   .hero {
     display: grid;
-    min-block-size: 100svh;
+    /* A tela cheia descontada do cabeçalho fixo. */
+    min-block-size: calc(100svh - var(--altura-cabecalho));
     padding-block: clamp(1.5rem, 4vh, 2.5rem) clamp(3rem, 10vh, 7rem);
   }
 
@@ -65,17 +63,9 @@ const contato = cliente.secoes.includes('contato')
 
   .hero-identidade {
     grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25rem 2rem;
+    justify-self: end;
     font-size: var(--texto-pequeno);
     color: var(--cor-texto-suave);
-  }
-
-  .hero-nome {
-    color: var(--cor-texto);
-    font-weight: 600;
   }
 
   .hero-tese {
@@ -130,10 +120,6 @@ const contato = cliente.secoes.includes('contato')
   }
 
   @media (max-width: 30rem) {
-    .hero-identidade {
-      flex-direction: column;
-    }
-
     .hero-acoes .botao-primario {
       flex: 1 1 100%;
     }
