@@ -37,6 +37,7 @@
     --sobre-marcador-tamanho: 0.375rem;
     --sobre-ano-estilo: italic;
     --sobre-numero-cor: var(--cor-destaque);
+    --sobre-foto-filtro: grayscale(1) contrast(1.05);
 
     /* Áreas: fio fino no topo de cada área, ícone dourado em traço leve, sem caixa. */
     --areas-icone-traco: 1.25;

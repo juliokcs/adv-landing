@@ -37,6 +37,9 @@
     --sobre-traco: 2px solid color-mix(in oklab, var(--cor-destaque) 30%, transparent);
     --sobre-marcador-tamanho: 0.875rem;
     --sobre-numero-cor: var(--cor-destaque);
+    --sobre-foto-proporcao: 4 / 3;
+    --sobre-foto-raio: var(--raio);
+    --sobre-foto-foco: 50% 50%;
 
     /* Áreas: cartões macios na superfície, cantos do tema e ícone maior no destaque. */
     --areas-fundo: var(--cor-superficie);

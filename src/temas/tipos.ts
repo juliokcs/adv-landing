@@ -25,6 +25,8 @@ export interface DefinicaoTema {
   paleta: TokensPaleta;
   monograma: EstiloMonograma;
   padrao: FamiliaPadrao;
+  /** O hero do tema já mostra `fotos.retrato`; a seção Sobre usa então a foto do escritório. */
+  retratoNoHero?: boolean;
 }
 
 /** Props que toda seção recebe do montador. */

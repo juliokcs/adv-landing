@@ -19,6 +19,7 @@ const tema: DefinicaoTema = {
   },
   monograma: 'entrelacado',
   padrao: 'ondas',
+  retratoNoHero: true,
 };
 
 export default tema;
