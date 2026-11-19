@@ -58,6 +58,10 @@
     --equipe-foto-proporcao: 1;
     --equipe-foto-filtro: grayscale(1);
     --equipe-largura-min: 14rem;
+
+    /* Perguntas: fio preto e marca preta; o destaque fica no botão. */
+    --faq-traco: 1px solid var(--cor-texto);
+    --faq-marca-cor: var(--cor-texto);
   }
 
   h1,
