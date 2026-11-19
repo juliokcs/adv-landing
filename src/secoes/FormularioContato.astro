@@ -1,0 +1,283 @@
+---
+/**
+ * Formulário da seção "Contato": nome, contato (e-mail ou telefone), assunto
+ * (áreas do cliente + "Outro assunto"), mensagem e consentimento obrigatório
+ * com link para a política de privacidade.
+ *
+ * Sem JS, faz POST direto ao Web3Forms, o navegador valida pelos atributos e
+ * o visitante volta para `/mensagem-enviada/`. Com JS,
+ * `src/movimento/formulario.ts` valida no próprio campo e envia por `fetch`,
+ * com estados de envio, sucesso e erro (que aponta WhatsApp e e-mail).
+ * O honeypot `botcheck` é o do Web3Forms. Fundo, borda e cantos dos campos
+ * vêm dos tokens `--contato-campo-*` de cada tema.
+ */
+import type { ClienteCarregado } from '../lib/cliente';
+import { CAMINHO_ENVIADO, CAMINHO_PRIVACIDADE, ENDPOINT_WEB3FORMS } from '../lib/contato';
+import { PADRAO_CONTATO } from '../movimento/formulario';
+
+interface Props {
+  cliente: ClienteCarregado;
+  /** `id` da seção; prefixa os ids dos campos. */
+  id: string;
+  chave: string;
+}
+
+const { cliente, id, chave } = Astro.props;
+const redirecionar = Astro.site ? new URL(CAMINHO_ENVIADO, Astro.site).href : undefined;
+const campo = (nome: string) => `${id}-${nome}`;
+const erro = (nome: string) => `${id}-${nome}-erro`;
+---
+<form method="post" action={ENDPOINT_WEB3FORMS} data-formulario data-sucesso={campo('sucesso')}>
+  <input type="hidden" name="access_key" value={chave} />
+  <input type="hidden" name="subject" value={`Mensagem pelo site · ${cliente.nome}`} />
+  <input type="hidden" name="from_name" value={`Site · ${cliente.nome}`} />
+  {redirecionar && <input type="hidden" name="redirect" value={redirecionar} />}
+  <input type="checkbox" name="botcheck" class="isca" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="campo">
+    <label for={campo('nome')}>Nome</label>
+    <input
+      id={campo('nome')} name="nome" type="text" autocomplete="name" required maxlength="120"
+      aria-describedby={erro('nome')} data-campo
+    />
+    <p class="erro" id={erro('nome')} hidden></p>
+  </div>
+
+  <div class="campo">
+    <label for={campo('contato')}>E-mail ou telefone</label>
+    <input
+      id={campo('contato')} name="contato" type="text" autocomplete="email" required maxlength="120"
+      pattern={PADRAO_CONTATO} aria-describedby={erro('contato')} data-campo
+    />
+    <p class="erro" id={erro('contato')} hidden></p>
+  </div>
+
+  <div class="campo">
+    <label for={campo('assunto')}>Assunto</label>
+    <span class="selecao">
+      <select id={campo('assunto')} name="assunto" required aria-describedby={erro('assunto')} data-campo>
+        <option value="">Selecione</option>
+        {cliente.areas.map((area) => <option>{area.titulo}</option>)}
+        <option>Outro assunto</option>
+      </select>
+    </span>
+    <p class="erro" id={erro('assunto')} hidden></p>
+  </div>
+
+  <div class="campo">
+    <label for={campo('mensagem')}>Mensagem</label>
+    <textarea
+      id={campo('mensagem')} name="mensagem" rows="5" required maxlength="3000"
+      aria-describedby={`${campo('mensagem')}-dica ${erro('mensagem')}`} data-campo></textarea>
+    <p class="dica" id={`${campo('mensagem')}-dica`}>
+      Não inclua documentos nem dados sensíveis; se forem necessários, o escritório pedirá depois.
+    </p>
+    <p class="erro" id={erro('mensagem')} hidden></p>
+  </div>
+
+  <div class="campo consentimento">
+    <input
+      id={campo('consentimento')} name="consentimento" type="checkbox" value="sim" required
+      aria-describedby={erro('consentimento')} data-campo
+    />
+    <label for={campo('consentimento')}>
+      Concordo com o uso destes dados para o retorno do contato, conforme a{' '}
+      <a href={CAMINHO_PRIVACIDADE}>política de privacidade</a>.
+    </label>
+    <p class="erro" id={erro('consentimento')} hidden></p>
+  </div>
+
+  <div class="acoes">
+    <button class="botao botao-primario enviar" type="submit">Enviar mensagem</button>
+    <p class="estado" role="status" data-estado></p>
+  </div>
+
+  <div class="aviso falha" role="alert" tabindex="-1" data-falha hidden>
+    Não foi possível enviar agora. Tente de novo em instantes ou fale pelo{' '}
+    <a href={`https://wa.me/${cliente.whatsapp}`}>WhatsApp</a> ou por <a href={`mailto:${cliente.email}`}>e-mail</a>.
+  </div>
+</form>
+
+<div class="aviso sucesso" id={campo('sucesso')} tabindex="-1" hidden>
+  <h3>Mensagem enviada</h3>
+  <p>Obrigado pelo contato. O escritório responde pelo e-mail ou telefone informado.</p>
+</div>
+
+<script>
+  import { iniciarFormulario } from '../movimento/formulario';
+
+  document.querySelectorAll<HTMLFormElement>('form[data-formulario]').forEach(iniciarFormulario);
+</script>
+
+<style>
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  form[hidden],
+  .aviso[hidden] {
+    display: none;
+  }
+
+  .isca {
+    display: none;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding: var(--contato-campo-respiro, 0.75rem 1rem);
+    border: solid var(--contato-campo-borda-cor, color-mix(in oklab, var(--cor-texto) 60%, transparent));
+    border-width: var(--contato-campo-borda-largura, 1px);
+    border-radius: var(--contato-campo-raio, 0);
+    background: var(--contato-campo-fundo, var(--cor-fundo));
+    color: var(--cor-texto);
+    transition: border-color var(--duracao) ease-out;
+  }
+
+  input:not([type='checkbox']):hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--cor-texto);
+  }
+
+  /* Erro vence o hover: a borda e o fio inferior ficam na cor de erro. */
+  input:not([type='checkbox'])[aria-invalid='true'],
+  select[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: var(--cor-erro);
+    box-shadow: inset 0 -2px 0 var(--cor-erro);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .selecao {
+    position: relative;
+    display: block;
+  }
+
+  select {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+  }
+
+  .selecao::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 1rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-block-end: 1.5px solid currentColor;
+    border-inline-end: 1.5px solid currentColor;
+    translate: 0 -70%;
+    rotate: 45deg;
+    pointer-events: none;
+  }
+
+  .dica,
+  .erro,
+  .estado {
+    font-size: var(--texto-pequeno);
+  }
+
+  .dica,
+  .estado {
+    color: var(--cor-texto-suave);
+  }
+
+  .erro {
+    color: var(--cor-erro);
+    font-weight: 600;
+  }
+
+  .consentimento {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    align-items: start;
+  }
+
+  .consentimento input {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-block-start: 0.2em;
+    accent-color: var(--cor-primaria);
+  }
+
+  .consentimento input[aria-invalid='true'] {
+    outline: 2px solid var(--cor-erro);
+    outline-offset: 2px;
+  }
+
+  .consentimento label {
+    font-weight: 400;
+  }
+
+  .consentimento .erro {
+    grid-column: 2;
+    margin-block-start: 0.5rem;
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  /* Base do botão como <button>; borda e cor do tema vêm por cima (camada `tema`). */
+  @layer base {
+    .enviar {
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  .enviar[aria-disabled='true'] {
+    cursor: progress;
+    opacity: 0.7;
+  }
+
+  .aviso {
+    padding: 1.25rem 1.5rem;
+    border-inline-start: 3px solid var(--cor-erro);
+    border-radius: var(--contato-campo-raio, 0);
+    background: var(--cor-superficie);
+  }
+
+  .sucesso {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-inline-start-color: var(--cor-destaque);
+  }
+
+  .sucesso h3 {
+    font-size: var(--texto-titulo-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    input,
+    select,
+    textarea {
+      transition: none;
+    }
+  }
+</style>

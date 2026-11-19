@@ -107,6 +107,8 @@ export const clienteSchema = z
     whatsapp: z
       .string()
       .regex(/^55\d{10,11}$/, 'WhatsApp inválido; use só dígitos com DDI e DDD, como 5511912345678'),
+    // Access key do Web3Forms (uma por cliente). Sem ela, a seção "contato" mostra só WhatsApp, e-mail e telefone.
+    web3forms: z.guid('chave do Web3Forms inválida; copie a "access key" do painel do Web3Forms').optional(),
     redes: z
       .strictObject({
         instagram: url.optional(),

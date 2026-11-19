@@ -1,0 +1,119 @@
+---
+/**
+ * Seção "Contato": canais diretos (WhatsApp, e-mail, telefone) e, quando o
+ * cliente tem chave do Web3Forms, o formulário de `FormularioContato.astro`.
+ * Sem chave, a seção fica só com os canais, e a página não carrega JS dela.
+ */
+import { formatarWhatsapp, hrefTelefone } from '../lib/contato';
+import type { PropsSecao } from '../temas/tipos';
+import FormularioContato from './FormularioContato.astro';
+
+type Props = PropsSecao;
+const { cliente, id } = Astro.props;
+---
+<section id={id} class="contato" aria-labelledby={`${id}-titulo`} data-com-formulario={cliente.web3forms ? '' : undefined}>
+  <div class="grade">
+    <div class="contato-texto">
+      <h2 id={`${id}-titulo`}>Contato</h2>
+      <p class="contato-intro">
+        {cliente.web3forms
+          ? 'Descreva a situação em poucas linhas. O escritório responde pelo e-mail ou telefone informado para agendar uma conversa.'
+          : 'Para agendar uma conversa, fale com o escritório por um dos canais abaixo.'}
+      </p>
+      <ul class="contato-canais">
+        <li>
+          <span>WhatsApp</span>
+          <a href={`https://wa.me/${cliente.whatsapp}`}>{formatarWhatsapp(cliente.whatsapp)}</a>
+        </li>
+        <li>
+          <span>E-mail</span>
+          <a href={`mailto:${cliente.email}`}>{cliente.email}</a>
+        </li>
+        {cliente.telefone && (
+          <li>
+            <span>Telefone</span>
+            <a href={hrefTelefone(cliente.telefone)}>{cliente.telefone}</a>
+          </li>
+        )}
+      </ul>
+    </div>
+
+    {cliente.web3forms && (
+      <div class="contato-formulario">
+        <FormularioContato cliente={cliente} id={id} chave={cliente.web3forms} />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .contato {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  .grade {
+    align-items: start;
+  }
+
+  .contato-texto {
+    grid-column: 1 / span 7;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  [data-com-formulario] .contato-texto {
+    grid-column: 1 / span 5;
+  }
+
+  h2 {
+    font-size: var(--texto-titulo-2);
+  }
+
+  .contato-intro {
+    max-inline-size: 40ch;
+    font-size: var(--texto-medio);
+    line-height: 1.5;
+  }
+
+  .contato-canais {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .contato-canais li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .contato-canais span {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+
+  .contato-canais a {
+    overflow-wrap: anywhere;
+  }
+
+  .contato-formulario {
+    grid-column: 7 / -1;
+  }
+
+  @media (max-width: 56rem) {
+    .contato-texto,
+    [data-com-formulario] .contato-texto,
+    .contato-formulario {
+      grid-column: 1 / -1;
+    }
+
+    .contato-formulario {
+      margin-block-start: 3rem;
+    }
+  }
+</style>

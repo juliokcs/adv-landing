@@ -66,6 +66,11 @@
     --localizacao-traco: 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent);
     --localizacao-rua: color-mix(in oklab, var(--cor-texto) 12%, transparent);
     --localizacao-praca: color-mix(in oklab, var(--cor-destaque) 22%, transparent);
+
+    /* Contato: campo de caderno, só o fio de baixo, sobre o papel. */
+    --contato-campo-fundo: transparent;
+    --contato-campo-borda-largura: 0 0 1px;
+    --contato-campo-respiro: 0.625rem 0;
   }
 
   h1,

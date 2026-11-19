@@ -1,0 +1,51 @@
+---
+/**
+ * `/mensagem-enviada/`: destino do formulário de contato quando o envio é
+ * feito sem JS (campo `redirect` do Web3Forms). Só existe se a seção
+ * "contato" está ligada e o cliente tem chave; fica fora da indexação.
+ */
+import tema from 'virtual:adv/tema';
+import Base from '../layouts/Base.astro';
+import { carregarCliente } from '../lib/cliente';
+import { CAMINHO_ENVIADO } from '../lib/contato';
+import Cabecalho from '../secoes/Cabecalho.astro';
+
+export function getStaticPaths() {
+  const cliente = carregarCliente();
+  const ativo = cliente.secoes.includes('contato') && Boolean(cliente.web3forms);
+  return ativo ? [{ params: { confirmacao: CAMINHO_ENVIADO.replaceAll('/', '') } }] : [];
+}
+
+const cliente = carregarCliente();
+---
+<Base cliente={cliente} tema={tema} titulo={`Mensagem enviada · ${cliente.nome}`}>
+  <meta slot="head" name="robots" content="noindex" />
+  <Cabecalho slot="cabecalho" cliente={cliente} tema={tema} inicio="/" />
+
+  <section class="confirmacao" aria-labelledby="confirmacao-titulo">
+    <h1 id="confirmacao-titulo">Mensagem enviada</h1>
+    <p>Obrigado pelo contato. O escritório responde pelo e-mail ou telefone informado.</p>
+    <p><a href="/">Voltar ao site</a></p>
+  </section>
+</Base>
+
+<style>
+  .confirmacao {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    inline-size: 100%;
+    max-inline-size: calc(var(--largura-texto) + 2 * var(--margem));
+    margin-inline: auto;
+    padding: clamp(4.5rem, 12vw, 9rem) var(--margem);
+  }
+
+  h1 {
+    font-size: var(--texto-titulo-2);
+  }
+
+  p:first-of-type {
+    font-size: var(--texto-medio);
+    color: var(--cor-texto-suave);
+  }
+</style>
