@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { termosDeResultado } from './depoimentos';
 
 /**
  * Schema do `clientes/<slug>/cliente.json`. Todo campo do briefing passa por aqui;
@@ -113,10 +114,11 @@ export const clienteSchema = z
       })
       .default({}),
     // Desligado por padrão: o Provimento 205/2021 restringe menção a clientes (ver docs/decisoes.md).
+    // `autorizacao` registra como e quando o autor autorizou a publicação; não aparece no site.
     depoimentos: z
       .strictObject({
         ativo: z.boolean().default(false),
-        itens: z.array(z.strictObject({ texto, autor: texto })).default([]),
+        itens: z.array(z.strictObject({ texto, autor: texto, autorizacao: texto.optional() })).default([]),
       })
       .default({ ativo: false, itens: [] }),
     faq: z.array(z.strictObject({ pergunta: texto, resposta: texto })).default([]),
@@ -166,6 +168,25 @@ export const clienteSchema = z
         code: 'custom',
         path: ['secoes'],
         message: 'a seção "depoimentos" exige depoimentos.ativo = true, só com autorização expressa e texto revisado (OAB)',
+      });
+    }
+    if (c.depoimentos.ativo) {
+      c.depoimentos.itens.forEach((item, i) => {
+        if (!item.autorizacao) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['depoimentos', 'itens', i, 'autorizacao'],
+            message: 'depoimento sem autorização registrada; informe como e quando o autor autorizou a publicação',
+          });
+        }
+        const termos = termosDeResultado(item.texto);
+        if (termos.length) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['depoimentos', 'itens', i, 'texto'],
+            message: `depoimento menciona resultado (${termos.join(', ')}), vedado pelo Provimento 205/2021`,
+          });
+        }
       });
     }
   });

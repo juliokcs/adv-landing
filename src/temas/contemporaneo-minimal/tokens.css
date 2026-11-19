@@ -62,6 +62,11 @@
     /* Perguntas: fio preto e marca preta; o destaque fica no botão. */
     --faq-traco: 1px solid var(--cor-texto);
     --faq-marca-cor: var(--cor-texto);
+
+    /* Depoimentos: sem aspas nem cor; o texto em peso médio sobre fio preto faz a citação. */
+    --depoimentos-traco: 2px solid var(--cor-texto);
+    --depoimentos-aspas: none;
+    --depoimentos-peso: 500;
   }
 
   h1,
