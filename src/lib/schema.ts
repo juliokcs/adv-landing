@@ -84,7 +84,8 @@ export const clienteSchema = z
       .array(z.strictObject({ curso: texto, instituicao: texto, ano: z.int().min(1950).max(2100).optional() }))
       .default([]),
     trajetoria: z.array(z.strictObject({ ano: z.int().min(1950).max(2100), texto })).default([]),
-    etapas: z.array(blocoTexto).default([]),
+    // De 3 a 5 passos quando "como-funciona" está ligada; o mínimo é checado abaixo.
+    etapas: z.array(blocoTexto).max(5).default([]),
     diferenciais: z.array(blocoTexto).default([]),
     fotos: z.strictObject({ retrato: foto.optional(), escritorio: foto.optional() }).default({}),
     cores: z.strictObject({ primaria: cor.optional(), destaque: cor.optional() }).default({}),
@@ -149,6 +150,9 @@ export const clienteSchema = z
       if (campo && !valor?.length) {
         ctx.addIssue({ code: 'custom', path: ['secoes'], message: `a seção "${secao}" está ativa, mas "${campo}" está vazio` });
       }
+    }
+    if (vistas.has('como-funciona') && c.etapas.length > 0 && c.etapas.length < 3) {
+      ctx.addIssue({ code: 'custom', path: ['etapas'], message: 'a seção "como-funciona" precisa de 3 a 5 etapas' });
     }
     if (vistas.has('depoimentos') && !c.depoimentos.ativo) {
       ctx.addIssue({

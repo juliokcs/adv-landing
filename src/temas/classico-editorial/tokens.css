@@ -41,6 +41,12 @@
     /* Áreas: fio fino no topo de cada área, ícone dourado em traço leve, sem caixa. */
     --areas-icone-traco: 1.25;
     --areas-largura-min: 19rem;
+
+    /* Etapas e diferenciais: algarismos romanos em itálico dourado sobre o fio, como capítulos. */
+    --etapas-contagem: upper-roman;
+    --etapas-numero-estilo: italic;
+    --etapas-traco: var(--fio);
+    --diferenciais-traco: var(--fio);
   }
 
   h1,
