@@ -8,7 +8,8 @@
 import Padrao from '../../../assinatura/Padrao.astro';
 import Movimento from '../../../movimento/Movimento.astro';
 import type { PropsSecao } from '../../tipos';
-import { numerosTrajetoria, socios } from '../numeros';
+import { socios } from '../../../lib/equipe';
+import { numerosTrajetoria } from '../numeros';
 
 type Props = PropsSecao;
 const { cliente, tema, id } = Astro.props;

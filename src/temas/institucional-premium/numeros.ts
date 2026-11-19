@@ -1,3 +1,4 @@
+import { socios } from '../../lib/equipe';
 import type { Cliente } from '../../lib/schema';
 import { tempoDeTrajetoria } from '../../lib/trajetoria';
 
@@ -5,11 +6,6 @@ export interface Numero {
   valor: number;
   rotulo: string;
 }
-
-/** Cargo de sócio ("Sócia fundadora", "Advogado sócio"), sem confundir com "Associado". */
-const SOCIO = /(^|\s)s[óo]ci[oa]/i;
-
-export const socios = (cliente: Pick<Cliente, 'equipe'>) => cliente.equipe.filter((p) => SOCIO.test(p.cargo));
 
 const plural = (n: number, um: string, varios: string) => (n === 1 ? um : varios);
 
