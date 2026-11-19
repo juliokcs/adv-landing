@@ -67,6 +67,11 @@
     --depoimentos-traco: 2px solid var(--cor-texto);
     --depoimentos-aspas: none;
     --depoimentos-peso: 500;
+
+    /* Localização: planta monocromática; o pino fica na tinta, já que o destaque é só do botão. */
+    --localizacao-rua: color-mix(in oklab, var(--cor-texto) 10%, transparent);
+    --localizacao-praca: color-mix(in oklab, var(--cor-texto) 6%, transparent);
+    --localizacao-pino: var(--cor-texto);
   }
 
   h1,
