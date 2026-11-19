@@ -1,6 +1,8 @@
 // @ts-check
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import { carregarCliente } from './src/lib/cliente.ts';
+import { CAMINHO_ENVIADO } from './src/lib/contato.ts';
 import { montagem } from './src/temas/index.ts';
 
 // Um build por cliente: `CLIENTE=<slug>` define a URL do site, a pasta de saída,
@@ -13,5 +15,7 @@ export default defineConfig({
   trailingSlash: 'ignore',
   site: cliente?.site,
   outDir: slug ? `./dist/${slug}` : './dist',
+  // Sitemap só com `site`; a página de confirmação do formulário é `noindex` e fica de fora.
+  integrations: cliente ? [sitemap({ filter: (pagina) => !pagina.endsWith(CAMINHO_ENVIADO) })] : [],
   vite: { plugins: cliente ? [montagem(cliente)] : [] },
 });

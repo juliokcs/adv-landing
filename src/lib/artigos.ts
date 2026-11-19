@@ -1,6 +1,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { RAIZ_CLIENTES } from './cliente';
+import { jsonLd } from './seo';
 
 /** Artigos do cliente: um `.md` por artigo, com o nome do arquivo como slug da URL. */
 export function pastaArtigos(slug: string, raiz = RAIZ_CLIENTES): string {
@@ -57,6 +58,5 @@ export function schemaArtigo(a: DadosSchemaArtigo): string {
     publisher: { '@type': 'Organization', name: a.editor },
     ...(a.url && { mainEntityOfPage: a.url, url: a.url }),
   };
-  // `<` escapado: um título com "</script>" não pode fechar a tag.
-  return JSON.stringify(schema).replaceAll('<', '\\u003c');
+  return jsonLd(schema);
 }

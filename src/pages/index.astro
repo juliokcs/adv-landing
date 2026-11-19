@@ -4,10 +4,12 @@ import Base from '../layouts/Base.astro';
 import Cabecalho from '../secoes/Cabecalho.astro';
 import Montador from '../secoes/Montador.astro';
 import { carregarCliente } from '../lib/cliente';
+import { dadosEstruturados, jsonLd } from '../lib/seo';
 
 const cliente = carregarCliente();
 ---
 <Base cliente={cliente} tema={tema}>
+  {Astro.site && <script slot="head" type="application/ld+json" set:html={jsonLd(dadosEstruturados(cliente, Astro.site))} />}
   <Cabecalho slot="cabecalho" cliente={cliente} tema={tema} />
   <Montador cliente={cliente} tema={tema} />
 </Base>
