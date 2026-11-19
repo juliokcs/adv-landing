@@ -12,7 +12,7 @@
  * vêm dos tokens `--contato-campo-*` de cada tema.
  */
 import type { ClienteCarregado } from '../lib/cliente';
-import { CAMINHO_ENVIADO, CAMINHO_PRIVACIDADE, ENDPOINT_WEB3FORMS } from '../lib/contato';
+import { CAMINHO_ENVIADO, CAMINHO_PRIVACIDADE, ENDPOINT_WEB3FORMS, hrefWhatsapp } from '../lib/contato';
 import { PADRAO_CONTATO } from '../movimento/formulario';
 
 interface Props {
@@ -94,7 +94,7 @@ const erro = (nome: string) => `${id}-${nome}-erro`;
 
   <div class="aviso falha" role="alert" tabindex="-1" data-falha hidden>
     Não foi possível enviar agora. Tente de novo em instantes ou fale pelo{' '}
-    <a href={`https://wa.me/${cliente.whatsapp}`}>WhatsApp</a> ou por <a href={`mailto:${cliente.email}`}>e-mail</a>.
+    <a href={hrefWhatsapp(cliente.whatsapp, cliente.mensagemWhatsapp)}>WhatsApp</a> ou por <a href={`mailto:${cliente.email}`}>e-mail</a>.
   </div>
 </form>
 

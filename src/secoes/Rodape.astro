@@ -1,0 +1,120 @@
+---
+/**
+ * Rodapé fixo de todo site: nome, OAB/UF (obrigatório pelo Provimento
+ * 205/2021), CNPJ quando houver, endereço, e-mail, redes e política de
+ * privacidade. Mesma estrutura nos quatro temas; o visual vem dos tokens
+ * `--rodape-*` (padrão: fundo na cor primária).
+ */
+import type { ClienteCarregado } from '../lib/cliente';
+import { CAMINHO_PRIVACIDADE } from '../lib/contato';
+
+interface Props {
+  cliente: ClienteCarregado;
+}
+
+const { cliente } = Astro.props;
+const { endereco } = cliente;
+
+const NOMES_REDES = { instagram: 'Instagram', linkedin: 'LinkedIn', facebook: 'Facebook', youtube: 'YouTube' } as const;
+const redes = (Object.keys(NOMES_REDES) as (keyof typeof NOMES_REDES)[])
+  .filter((rede) => cliente.redes[rede])
+  .map((rede) => ({ nome: NOMES_REDES[rede], url: cliente.redes[rede]! }));
+
+const linhaEndereco = [
+  `${endereco.logradouro}, ${endereco.numero}${endereco.complemento ? `, ${endereco.complemento}` : ''}`,
+  endereco.bairro,
+  `${endereco.cidade}/${endereco.uf}`,
+].join(' · ');
+---
+<footer class="rodape">
+  <div class="rodape-conteudo">
+    <div class="rodape-identidade">
+      <p class="rodape-nome">{cliente.nome}</p>
+      <p>
+        OAB/{cliente.oab.uf} {cliente.oab.numero}
+        {cliente.cnpj && <> · CNPJ {cliente.cnpj}</>}
+      </p>
+      <address>
+        {linhaEndereco}<br />
+        <a href={`mailto:${cliente.email}`}>{cliente.email}</a>
+      </address>
+    </div>
+
+    <nav class="rodape-links" aria-label="Rodapé">
+      <ul>
+        {redes.map((r) => <li><a href={r.url}>{r.nome}</a></li>)}
+        <li><a href={CAMINHO_PRIVACIDADE}>Política de privacidade</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <p class="rodape-final">© {new Date().getFullYear()} {cliente.nome}</p>
+</footer>
+
+<style>
+  .rodape {
+    /* Embaixo, espaço para o botão flutuante não cobrir a última linha. */
+    padding: clamp(3rem, 6vw, 4.5rem) var(--margem) 5.5rem;
+    border-block-start: var(--rodape-fio, 0);
+    background: var(--rodape-fundo, var(--cor-primaria));
+    color: var(--rodape-texto, var(--cor-sobre-primaria));
+    font-size: var(--texto-pequeno, 0.9375rem);
+    --foco-cor: currentColor;
+  }
+
+  .rodape-conteudo,
+  .rodape-final {
+    max-inline-size: var(--largura-max);
+    margin-inline: auto;
+  }
+
+  .rodape-conteudo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2rem 4rem;
+  }
+
+  .rodape-identidade {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    color: var(--rodape-suave, color-mix(in oklab, var(--cor-sobre-primaria) 78%, var(--cor-primaria)));
+  }
+
+  .rodape-nome {
+    color: var(--rodape-texto, var(--cor-sobre-primaria));
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-medio, 1.25rem);
+    line-height: 1.3;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  address a {
+    overflow-wrap: anywhere;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Área de toque de 44px sem mudar o ritmo do texto. */
+  .rodape-links a {
+    display: inline-block;
+    padding-block: 0.625rem;
+  }
+
+  .rodape-final {
+    margin-block-start: 2.5rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+    color: var(--rodape-suave, color-mix(in oklab, var(--cor-sobre-primaria) 78%, var(--cor-primaria)));
+  }
+</style>

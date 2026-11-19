@@ -48,6 +48,9 @@ export function cnpjValido(cnpj: string): boolean {
   return digito(12) === valores[12] && digito(13) === valores[13];
 }
 
+/** Mensagem inicial do WhatsApp quando o cliente não define outra: sóbria, sem pedir nada além da conversa. */
+export const MENSAGEM_WHATSAPP = 'Olá, vim pelo site e gostaria de agendar uma conversa com o escritório.';
+
 const texto = z.string().trim().min(1);
 const cor = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'cor inválida; use hexadecimal como #1a2b3c');
 const url = z.url({ protocol: /^https?$/ });
@@ -107,6 +110,8 @@ export const clienteSchema = z
     whatsapp: z
       .string()
       .regex(/^55\d{10,11}$/, 'WhatsApp inválido; use só dígitos com DDI e DDD, como 5511912345678'),
+    // Texto que já vem escrito na conversa aberta pelos links de WhatsApp do site.
+    mensagemWhatsapp: texto.max(200, 'mensagem do WhatsApp longa demais; use até 200 caracteres').default(MENSAGEM_WHATSAPP),
     // Access key do Web3Forms (uma por cliente). Sem ela, a seção "contato" mostra só WhatsApp, e-mail e telefone.
     web3forms: z.guid('chave do Web3Forms inválida; copie a "access key" do painel do Web3Forms').optional(),
     redes: z
