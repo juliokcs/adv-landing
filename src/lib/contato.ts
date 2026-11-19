@@ -20,6 +20,11 @@ export function formatarWhatsapp(numero: string): string {
   return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`;
 }
 
+/** Link `wa.me` com a mensagem inicial já escrita na conversa. */
+export function hrefWhatsapp(numero: string, mensagem: string): string {
+  return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+}
+
 /** `tel:` só com dígitos e o `+` inicial. */
 export function hrefTelefone(telefone: string): string {
   return `tel:${telefone.trim().replace(/(?!^\+)[^\d]/g, '')}`;

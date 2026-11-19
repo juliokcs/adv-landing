@@ -7,6 +7,7 @@
  */
 import Monograma from '../../../assinatura/Monograma.astro';
 import Padrao from '../../../assinatura/Padrao.astro';
+import { hrefWhatsapp } from '../../../lib/contato';
 import type { PropsSecao } from '../../tipos';
 
 type Props = PropsSecao;
@@ -32,7 +33,7 @@ const contato = cliente.secoes.includes('contato')
         {cliente.manifesto ? `Atuação em ${areas}, em ${endereco.cidade}.` : `Escritório em ${endereco.cidade}.`}
       </p>
       <div class="hero-acoes">
-        <a class="botao botao-primario" href={`https://wa.me/${cliente.whatsapp}`}>Conversar pelo WhatsApp</a>
+        <a class="botao botao-primario" href={hrefWhatsapp(cliente.whatsapp, cliente.mensagemWhatsapp)}>Conversar pelo WhatsApp</a>
         <a class="botao botao-secundario" href={contato.href}>{contato.texto}</a>
       </div>
     </div>
