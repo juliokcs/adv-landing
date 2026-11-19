@@ -1,0 +1,111 @@
+---
+/**
+ * Aviso de privacidade (LGPD) para conteúdo de terceiros. Só é renderizado
+ * quando algum serviço depende de consentimento (`precisaConsentimento`);
+ * hoje, o mapa do Google na seção "Endereço".
+ *
+ * Nasce com `hidden` e só o script o mostra, quando ainda não há escolha
+ * gravada: sem JS, nada de terceiros carrega e o aviso não teria função.
+ * "Aceitar" e "Recusar" usam a mesma classe de botão (mesmo peso visual).
+ * A escolha fica no `localStorage` (`src/movimento/consentimento.ts`), e a
+ * política de privacidade permite revê-la, o que reabre este aviso.
+ * `data-consentimento` é o contrato com o WhatsApp flutuante, que sai de cena
+ * enquanto o aviso está aberto.
+ */
+import { CAMINHO_PRIVACIDADE } from '../lib/contato';
+---
+<section class="banner-cookies" aria-labelledby="consentimento-titulo" data-consentimento hidden>
+  <h2 id="consentimento-titulo">Privacidade</h2>
+  <p>
+    O mapa com o endereço do escritório vem do Google, que pode gravar cookies e receber dados da sua navegação.
+    Ele só carrega se você aceitar; recusar não muda o restante do site.{' '}
+    <a href={CAMINHO_PRIVACIDADE}>Política de privacidade</a>
+  </p>
+  <div class="banner-acoes">
+    <button type="button" class="botao botao-secundario" data-escolha="aceito">Aceitar</button>
+    <button type="button" class="botao botao-secundario" data-escolha="recusado">Recusar</button>
+  </div>
+</section>
+
+<script>
+  import { EVENTO, gravarEscolha, lerEscolha, type Escolha } from '../movimento/consentimento';
+
+  const banner = document.querySelector<HTMLElement>('[data-consentimento]');
+  if (banner) {
+    banner.hidden = lerEscolha() !== undefined;
+    for (const botao of banner.querySelectorAll<HTMLButtonElement>('[data-escolha]')) {
+      botao.addEventListener('click', () => gravarEscolha(botao.dataset.escolha as Escolha));
+    }
+    // Escolha feita (aqui ou em outra parte da página) fecha o aviso; escolha apagada o reabre.
+    document.addEventListener(EVENTO, (evento) => {
+      const reabrir = (evento as CustomEvent<Escolha | null>).detail === null;
+      banner.hidden = !reabrir;
+      if (reabrir) banner.querySelector('button')?.focus();
+    });
+  }
+</script>
+
+<style>
+  .banner-cookies {
+    position: fixed;
+    z-index: 20;
+    inset-inline: var(--margem);
+    inset-block-end: 1rem;
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    max-inline-size: 44rem;
+    margin-inline: auto;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid color-mix(in oklab, var(--cor-texto) 18%, transparent);
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    box-shadow: 0 0.75rem 2rem -1rem color-mix(in oklab, var(--cor-texto) 35%, transparent);
+  }
+
+  .banner-cookies[hidden] {
+    display: none;
+  }
+
+  h2 {
+    font-size: var(--texto-medio, 1.25rem);
+  }
+
+  p {
+    font-size: var(--texto-pequeno, 0.875rem);
+    line-height: 1.55;
+    color: var(--cor-texto-suave);
+  }
+
+  p a {
+    color: var(--cor-texto);
+  }
+
+  .banner-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .banner-acoes .botao {
+    flex: 1 1 8rem;
+  }
+
+  @media (min-width: 40rem) {
+    .banner-cookies {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+
+    h2 {
+      grid-column: 1 / -1;
+    }
+
+    .banner-acoes {
+      flex-direction: column;
+    }
+
+    .banner-acoes .botao {
+      flex: none;
+    }
+  }
+</style>
