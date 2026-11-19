@@ -31,6 +31,8 @@ export type NomeIcone = keyof typeof ICONES;
  */
 const PALAVRAS: [NomeIcone, RegExp][] = [
   ['sacola', /consumidor/],
+  // Antes da casa: "Inventário e Testamento" ao lado de "Direito de Família" não repete o ícone.
+  ['documento', /testament/],
   ['casa', /famil|sucess|divorc|alimentos|heranca|inventario/],
   ['maleta', /trabalh/],
   ['guarda-chuva', /previd|aposentad|inss|seguridade/],
