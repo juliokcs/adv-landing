@@ -55,6 +55,8 @@
     --cor-sobre-destaque: #fbfaf8;
     --cor-primaria: #1f2a37;
     --cor-sobre-primaria: #fbfaf8;
+    /* Fora da paleta: vermelho fixo, AA sobre os fundos claros dos quatro temas. */
+    --cor-erro: #a3261c;
 
     --fonte-titulo: Georgia, 'Times New Roman', serif;
     --fonte-texto: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

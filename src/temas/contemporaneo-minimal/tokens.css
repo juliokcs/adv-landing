@@ -72,6 +72,9 @@
     --localizacao-rua: color-mix(in oklab, var(--cor-texto) 10%, transparent);
     --localizacao-praca: color-mix(in oklab, var(--cor-texto) 6%, transparent);
     --localizacao-pino: var(--cor-texto);
+
+    /* Contato: caixa de fio preto, sem cantos; o destaque segue só no botão. */
+    --contato-campo-borda-cor: var(--cor-texto);
   }
 
   h1,
