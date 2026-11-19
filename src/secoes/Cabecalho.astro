@@ -1,0 +1,263 @@
+---
+/**
+ * Cabeçalho fixo de todo site: monograma e nome à esquerda, âncoras das seções
+ * renderizadas à direita. Em telas estreitas as âncoras vão para um <dialog>
+ * modal, que o navegador abre sem JS (`command="show-modal"`) e que já prende o
+ * foco, fecha com Esc e devolve o foco ao botão; o script só mantém
+ * `aria-expanded`, fecha ao escolher um link e cobre navegador sem `command`.
+ *
+ * A estrutura é a mesma nos quatro temas; o visual vem dos tokens
+ * `--cabecalho-*` do `tokens.css` de cada tema, então tema não usado não emite CSS.
+ */
+import secoes from 'virtual:adv/secoes';
+import Monograma from '../assinatura/Monograma.astro';
+import type { ClienteCarregado } from '../lib/cliente';
+import { linksNavegacao } from '../lib/navegacao';
+import type { DefinicaoTema } from '../temas/tipos';
+
+interface Props {
+  cliente: ClienteCarregado;
+  tema: DefinicaoTema;
+}
+
+const { cliente, tema } = Astro.props;
+const links = linksNavegacao(secoes.map(([secao]) => secao));
+---
+<header class="cabecalho">
+  <div class="cabecalho-barra">
+    <a class="cabecalho-marca" href="#conteudo">
+      <span class="cabecalho-monograma"><Monograma nome={cliente.nome} estilo={tema.monograma} /></span>
+      <span class="cabecalho-nome">{cliente.nome}</span>
+    </a>
+
+    {links.length > 0 && (
+      <>
+        <nav class="cabecalho-nav" aria-label="Seções">
+          <ul>
+            {links.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+          </ul>
+        </nav>
+
+        <button
+          class="cabecalho-abrir"
+          type="button"
+          commandfor="menu-secoes"
+          command="show-modal"
+          aria-controls="menu-secoes"
+          aria-expanded="false"
+          data-menu-abrir
+        >
+          <span class="cabecalho-icone" aria-hidden="true"></span>
+          Menu
+        </button>
+
+        <dialog id="menu-secoes" class="cabecalho-menu" aria-label="Menu" data-menu>
+          <div class="cabecalho-menu-topo">
+            <span class="cabecalho-nome">{cliente.nome}</span>
+            <button class="cabecalho-fechar" type="button" commandfor="menu-secoes" command="close" data-menu-fechar>
+              Fechar
+            </button>
+          </div>
+          <nav aria-label="Seções">
+            <ul>
+              {links.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}
+            </ul>
+          </nav>
+        </dialog>
+      </>
+    )}
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const abrir = document.querySelector<HTMLButtonElement>('[data-menu-abrir]');
+
+  if (menu && abrir) {
+    // Invoker commands (`command`/`commandfor`) abrem e fecham sem JS; aqui só o que falta.
+    const semCommand = !('command' in HTMLButtonElement.prototype);
+
+    abrir.addEventListener('click', () => {
+      if (semCommand) menu.showModal();
+      abrir.setAttribute('aria-expanded', 'true');
+    });
+    if (semCommand) menu.querySelector('[data-menu-fechar]')?.addEventListener('click', () => menu.close());
+
+    menu.addEventListener('close', () => abrir.setAttribute('aria-expanded', 'false'));
+    // Fecha antes da navegação: a âncora rola a página já sem o menu por cima.
+    menu.addEventListener('click', (evento) => {
+      if ((evento.target as Element).closest('a')) menu.close();
+    });
+    // Tela que alarga com o menu aberto: a navegação inline volta e o modal não pode ficar prendendo a página.
+    matchMedia('(min-width: 68rem)').addEventListener('change', (e) => {
+      if (e.matches) menu.close();
+    });
+  }
+</script>
+
+<style>
+  .cabecalho {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    background: var(--cabecalho-fundo, var(--cor-fundo));
+    color: var(--cabecalho-texto, var(--cor-texto));
+    border-block-end: var(--cabecalho-fio, 1px solid transparent);
+    --foco-cor: currentColor;
+  }
+
+  .cabecalho-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    block-size: var(--altura-cabecalho);
+    max-inline-size: var(--largura-max);
+    margin-inline: auto;
+    padding-inline: var(--margem);
+  }
+
+  .cabecalho-marca {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-inline-size: 0;
+    text-decoration: none;
+  }
+
+  .cabecalho-monograma {
+    flex: none;
+    inline-size: 2.25rem;
+    color: var(--cabecalho-monograma, var(--cor-destaque));
+  }
+
+  .cabecalho-nome {
+    overflow: hidden;
+    font-family: var(--cabecalho-nome-fonte, var(--fonte-titulo));
+    font-size: var(--cabecalho-nome-tamanho, 1.125rem);
+    font-style: var(--cabecalho-nome-estilo, normal);
+    font-weight: var(--cabecalho-nome-peso, 500);
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  /* O último link encosta na margem pelo texto, não pela área de toque. */
+  .cabecalho-nav ul {
+    display: flex;
+    gap: 0.25rem;
+    margin-inline-end: -0.75rem;
+  }
+
+  nav a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--cabecalho-link-raio, 0);
+    color: var(--cabecalho-suave, var(--cor-texto-suave));
+    font-size: var(--texto-pequeno, 0.9375rem);
+    text-decoration-line: none;
+    text-decoration-thickness: 1px;
+    transition:
+      background-color var(--duracao) ease-out,
+      color var(--duracao) ease-out;
+  }
+
+  nav a:hover {
+    background: var(--cabecalho-link-fundo, transparent);
+    color: inherit;
+    text-decoration-line: var(--cabecalho-link-sublinhado, underline);
+  }
+
+  .cabecalho-abrir,
+  .cabecalho-fechar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid currentColor;
+    border-radius: var(--cabecalho-link-raio, 0);
+    background: none;
+    color: inherit;
+    font-size: var(--texto-pequeno, 0.9375rem);
+    cursor: pointer;
+  }
+
+  /* Duas linhas: o ícone de menu sem SVG nem fonte de ícones. */
+  .cabecalho-icone {
+    inline-size: 1.125rem;
+    block-size: 0.5rem;
+    border-block: 2px solid currentColor;
+  }
+
+  /* --- Menu em tela estreita ------------------------------------------------ */
+
+  .cabecalho-menu {
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+    padding: 0 var(--margem) 2rem;
+    border: 0;
+    background: var(--cabecalho-fundo, var(--cor-fundo));
+    color: var(--cabecalho-texto, var(--cor-texto));
+    --foco-cor: currentColor;
+  }
+
+  .cabecalho-menu::backdrop {
+    background: transparent;
+  }
+
+  .cabecalho-menu-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    block-size: var(--altura-cabecalho);
+    margin-block-end: 1.5rem;
+    border-block-end: var(--cabecalho-fio, 1px solid transparent);
+  }
+
+  .cabecalho-menu nav a {
+    padding-block: 0.75rem;
+    padding-inline: 0;
+    color: inherit;
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-titulo-3, 1.5rem);
+    line-height: 1.2;
+  }
+
+  :global(html:has(.cabecalho-menu[open])) {
+    overflow: hidden;
+  }
+
+  /* Abre descendo um pouco; movimento reduzido zera a transição (base.css). */
+  .cabecalho-menu[open] {
+    transition:
+      opacity var(--duracao) ease-out,
+      translate var(--duracao) ease-out;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .cabecalho-abrir {
+      display: none;
+    }
+  }
+
+  @media (max-width: 67.99rem) {
+    .cabecalho-nav {
+      display: none;
+    }
+  }
+</style>

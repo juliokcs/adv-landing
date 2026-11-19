@@ -50,7 +50,8 @@ const contato = cliente.secoes.includes('contato')
     position: relative;
     isolation: isolate;
     display: grid;
-    min-block-size: 100svh;
+    /* A tela cheia descontada do cabeçalho fixo. */
+    min-block-size: calc(100svh - var(--altura-cabecalho));
     padding-block: clamp(3rem, 8vh, 6rem) clamp(1.5rem, 4vh, 2.5rem);
     color: var(--cor-texto);
   }

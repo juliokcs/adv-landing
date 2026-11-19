@@ -26,6 +26,12 @@
     --raio-botao: 0.875rem;
     --grade-colunas: 12;
     --grade-vao: clamp(1rem, 2vw, 2rem);
+
+    /* Cabeçalho: links em pílula que ganham a superfície, sem sublinhado nem fio. */
+    --cabecalho-link-raio: 999px;
+    --cabecalho-link-fundo: var(--cor-superficie);
+    --cabecalho-link-sublinhado: none;
+    --cabecalho-nome-tamanho: 1.25rem;
   }
 
   h1,
