@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { termosDeResultado } from './lint-oab';
+import { termosDeResultado } from './lint-oab.ts';
 
 /**
  * Schema do `clientes/<slug>/cliente.json`. Todo campo do briefing passa por aqui;
@@ -65,7 +65,9 @@ const foto = z.strictObject({
   alt: texto,
 });
 
-const blocoTexto = z.strictObject({ titulo: texto, texto: texto });
+export const blocoTexto = z.strictObject({ titulo: texto, texto: texto });
+export const itemArea = z.strictObject({ titulo: texto, resumo: texto, descricao: texto.optional() });
+export const itemFaq = z.strictObject({ pergunta: texto, resposta: texto });
 
 export const clienteSchema = z
   .strictObject({
@@ -83,7 +85,7 @@ export const clienteSchema = z
       .optional(),
     bio: texto,
     manifesto: texto.optional(),
-    areas: z.array(z.strictObject({ titulo: texto, resumo: texto, descricao: texto.optional() })).min(1),
+    areas: z.array(itemArea).min(1),
     formacao: z
       .array(z.strictObject({ curso: texto, instituicao: texto, ano: z.int().min(1950).max(2100).optional() }))
       .default([]),
@@ -130,7 +132,7 @@ export const clienteSchema = z
         itens: z.array(z.strictObject({ texto, autor: texto, autorizacao: texto.optional() })).default([]),
       })
       .default({ ativo: false, itens: [] }),
-    faq: z.array(z.strictObject({ pergunta: texto, resposta: texto })).default([]),
+    faq: z.array(itemFaq).default([]),
     equipe: z
       .array(
         z.strictObject({

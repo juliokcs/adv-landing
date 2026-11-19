@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { z } from 'zod';
 import { ErroCliente, MENSAGEM_WHATSAPP, SECOES, TEMAS, clienteSchema, validarCampo, validarCliente, type Cliente, type Secao } from './schema.ts';
+import { carregarBiblioteca, encontrarArea, type AreaModelo } from './biblioteca.ts';
 import { slugify } from './slug.ts';
 
 /**
@@ -28,9 +29,9 @@ export function normalizarWhatsapp(entrada: string): string {
   return digitos.length === 10 || digitos.length === 11 ? `55${digitos}` : digitos;
 }
 
-type Opcoes = { raiz: string; avisar?: (mensagem: string) => void };
+type Opcoes = { raiz: string; avisar?: (mensagem: string) => void; biblioteca?: AreaModelo[] };
 
-export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {} }: Opcoes) {
+export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {}, biblioteca = carregarBiblioteca() }: Opcoes) {
   /**
    * Pergunta até a resposta, já convertida, passar em `validar`.
    * Resposta vazia usa o padrão (ou `undefined` se opcional).
@@ -85,15 +86,43 @@ export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {
     (v) => (v.length ? undefined : 'informe ao menos uma área'),
     (v) => v.split(',').map((t) => t.trim()).filter(Boolean),
   );
-  const areas = [];
-  for (const [i, titulo] of titulos.entries()) {
-    const resumo = await obrigatorio({
-      id: `areas[${i}].resumo`,
-      rotulo: `Resumo de "${titulo}" (uma frase)`,
-      padrao: `Orientação e acompanhamento em ${titulo}.`,
-    });
-    areas.push({ titulo, resumo });
+  // Textos-base de src/conteudo/areas/ para as áreas reconhecidas; o cliente revisa no cliente.json.
+  const modelos = titulos.map((titulo) => encontrarArea(titulo, biblioteca));
+  const reconhecidos = [...new Set(modelos.filter((m) => m !== undefined))];
+  const unico = titulos.length === 1 ? modelos[0] : undefined;
+  const detalhar =
+    unico &&
+    (await obrigatorio(
+      {
+        id: 'servicos',
+        rotulo: `Mostrar "${titulos[0]}" dividida em serviços (${unico.servicos.map((s) => s.titulo).join('; ')})? (s/n)`,
+        padrao: 's',
+      },
+      (v) => (v === 's' || v === 'n' ? undefined : 'responda s ou n'),
+      (v) => v.toLowerCase(),
+    )) === 's';
+
+  const areas: Cliente['areas'] = [];
+  if (detalhar) areas.push(...unico.servicos);
+  else {
+    for (const [i, titulo] of titulos.entries()) {
+      const modelo = modelos[i];
+      const resumo = await obrigatorio({
+        id: `areas[${i}].resumo`,
+        rotulo: `Resumo de "${titulo}" (uma frase)`,
+        padrao: modelo?.resumo ?? `Orientação e acompanhamento em ${titulo}.`,
+      });
+      const descricao = await campo({
+        id: `areas[${i}].descricao`,
+        rotulo: `O que "${titulo}" inclui (opcional)`,
+        padrao: modelo?.descricao,
+        opcional: true,
+      });
+      areas.push({ titulo, resumo, descricao });
+    }
   }
+  const etapas = reconhecidos[0]?.etapas ?? [];
+  const faq = reconhecidos.flatMap((m) => m.faq);
 
   const e = campos.endereco.shape;
   const endereco = {
@@ -127,20 +156,29 @@ export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {
     {
       id: 'bio',
       rotulo: 'Bio curta (tom informativo, sem promessas)',
-      padrao: `Advocacia em ${titulos.join(', ')} em ${endereco.cidade}/${endereco.uf}.`,
+      padrao: `Advocacia em ${detalhar ? unico.titulo : titulos.join(', ')} em ${endereco.cidade}/${endereco.uf}.`,
     },
     comSchema(campos.bio),
   );
   const manifesto = await campo({ id: 'manifesto', rotulo: 'Manifesto em uma frase (opcional)', opcional: true });
 
-  const padraoSecoes: Secao[] = ['hero', ...(manifesto ? (['manifesto'] as const) : []), 'sobre', 'areas', 'localizacao', 'contato'];
+  const padraoSecoes: Secao[] = [
+    'hero',
+    ...(manifesto ? (['manifesto'] as const) : []),
+    'sobre',
+    'areas',
+    ...(etapas.length ? (['como-funciona'] as const) : []),
+    ...(faq.length ? (['faq'] as const) : []),
+    'localizacao',
+    'contato',
+  ];
   for (;;) {
     const secoes = await obrigatorio<string[]>(
       { id: 'secoes', rotulo: `Seções, em ordem (disponíveis: ${SECOES.join(', ')})`, padrao: padraoSecoes.join(', ') },
       () => undefined,
       (v) => v.split(',').map((s) => s.trim()).filter(Boolean),
     );
-    const dados = { tema, site, nome, oab, cnpj, bio, manifesto, areas, endereco, horario, email, telefone, whatsapp, mensagemWhatsapp, web3forms, secoes };
+    const dados = { tema, site, nome, oab, cnpj, bio, manifesto, areas, etapas, faq, endereco, horario, email, telefone, whatsapp, mensagemWhatsapp, web3forms, secoes };
     try {
       return { slug, cliente: validarCliente(dados) };
     } catch (erro) {

@@ -1,0 +1,52 @@
+{
+  "titulo": "Direito Previdenciário",
+  "chaves": ["previdenc", "aposentad", "inss", "beneficio"],
+  "resumo": "Aposentadorias, benefícios por incapacidade, pensão por morte e revisão de benefícios do INSS.",
+  "descricao": "Planejamento previdenciário, conferência do tempo de contribuição, pedidos administrativos ao INSS, recursos e ações judiciais sobre benefícios negados, suspensos ou calculados de forma incorreta.",
+  "servicos": [
+    {
+      "titulo": "Planejamento de aposentadoria",
+      "resumo": "Levantamento do tempo de contribuição e das regras de transição aplicáveis.",
+      "descricao": "Conferência do CNIS, identificação de períodos que faltam no cadastro e comparação entre as regras disponíveis para indicar quando e como pedir a aposentadoria."
+    },
+    {
+      "titulo": "Benefícios por incapacidade",
+      "resumo": "Auxílio por incapacidade temporária e aposentadoria por incapacidade permanente.",
+      "descricao": "Orientação sobre perícia médica, documentos de saúde e recursos quando o benefício é negado ou encerrado."
+    },
+    {
+      "titulo": "Pensão por morte e BPC",
+      "resumo": "Pensão a dependentes e Benefício de Prestação Continuada (LOAS).",
+      "descricao": "Análise da qualidade de dependente, da condição de segurado e, no BPC, dos requisitos de renda familiar e de deficiência ou idade."
+    },
+    {
+      "titulo": "Revisão de benefícios",
+      "resumo": "Conferência do cálculo de benefícios já concedidos.",
+      "descricao": "Verificação dos salários de contribuição e dos períodos considerados pelo INSS, observado o prazo de dez anos para pedir a revisão."
+    }
+  ],
+  "etapas": [
+    { "titulo": "Conversa inicial", "texto": "Você conta sua história de trabalho e contribuição, e o escritório indica os documentos necessários." },
+    { "titulo": "Levantamento", "texto": "O CNIS, as carteiras de trabalho e os documentos de saúde ou de dependência são conferidos período a período." },
+    { "titulo": "Pedido ao INSS", "texto": "O requerimento é feito pelo Meu INSS com a documentação organizada, e você recebe o protocolo para acompanhar." },
+    { "titulo": "Recurso ou ação", "texto": "Se o pedido for negado, o escritório explica os motivos e as alternativas, administrativas ou judiciais." }
+  ],
+  "faq": [
+    {
+      "pergunta": "O que é o CNIS e por que ele importa?",
+      "resposta": "É o cadastro do INSS com seus vínculos e contribuições. Períodos ausentes ou incorretos no CNIS afetam o direito e o valor do benefício, e podem ser corrigidos com documentos."
+    },
+    {
+      "pergunta": "Meu benefício foi negado. Ainda é possível fazer algo?",
+      "resposta": "Sim. É possível recorrer ao próprio INSS ou ir à Justiça Federal. O primeiro passo é entender o motivo da negativa na carta de indeferimento."
+    },
+    {
+      "pergunta": "Quais documentos devo levar?",
+      "resposta": "Documento de identidade, carteiras de trabalho, carnês de contribuição, extrato do CNIS e, conforme o caso, laudos médicos ou certidões de casamento, nascimento e óbito."
+    },
+    {
+      "pergunta": "O atendimento pode ser feito à distância?",
+      "resposta": "Sim. Quase todos os documentos pode ser enviada em formato digital, e as reuniões podem ocorrer por videochamada."
+    }
+  ]
+}
