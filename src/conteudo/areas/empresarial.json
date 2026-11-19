@@ -1,0 +1,52 @@
+{
+  "titulo": "Direito Empresarial",
+  "chaves": ["empresa", "societar", "comercial", "contrato"],
+  "resumo": "Constituição de sociedades, acordos de sócios, contratos e organização jurídica do dia a dia da empresa.",
+  "descricao": "Assessoria na escolha do tipo societário, redação de contrato social e acordo de sócios, revisão de contratos com clientes e fornecedores, e acompanhamento de alterações na junta comercial.",
+  "servicos": [
+    {
+      "titulo": "Constituição e alteração de sociedades",
+      "resumo": "Escolha do tipo societário, contrato social e registros na junta comercial.",
+      "descricao": "Comparação entre os tipos de sociedade, redação do contrato social e acompanhamento de entrada e saída de sócios, aumento de capital e mudança de sede."
+    },
+    {
+      "titulo": "Acordo de sócios",
+      "resumo": "Regras claras para decisões, entrada e saída de sócios e sucessão na empresa.",
+      "descricao": "Definição de quóruns, direito de preferência, critérios de avaliação de quotas e procedimentos para retirada, falecimento ou divergência entre sócios."
+    },
+    {
+      "titulo": "Contratos empresariais",
+      "resumo": "Elaboração e revisão de contratos com clientes, fornecedores e parceiros.",
+      "descricao": "Análise de cláusulas, riscos e obrigações antes da assinatura, modelos padronizados para operações recorrentes e acompanhamento da execução."
+    },
+    {
+      "titulo": "Reorganização e encerramento",
+      "resumo": "Transformação, incorporação, cisão e encerramento regular de empresas.",
+      "descricao": "Planejamento das etapas societárias e documentais, com atenção às obrigações fiscais, trabalhistas e contratuais pendentes."
+    }
+  ],
+  "etapas": [
+    { "titulo": "Diagnóstico", "texto": "Uma reunião para entender o negócio, os sócios e as decisões que estão em jogo." },
+    { "titulo": "Proposta de trabalho", "texto": "Escopo, prazos e forma de cobrança dos honorários são apresentados por escrito antes do início." },
+    { "titulo": "Execução", "texto": "Os documentos são redigidos e revisados com você, com explicação de cada cláusula relevante." },
+    { "titulo": "Registro e arquivo", "texto": "O escritório acompanha os registros necessários e entrega as versões finais organizadas para consulta." }
+  ],
+  "faq": [
+    {
+      "pergunta": "Qual tipo de sociedade é adequado para o meu negócio?",
+      "resposta": "Depende do número de sócios, da atividade, do regime tributário e de como as decisões serão tomadas. A escolha é feita depois de analisar esses pontos com você e com o contador da empresa."
+    },
+    {
+      "pergunta": "Por que fazer um acordo de sócios se já existe contrato social?",
+      "resposta": "O contrato social é público e trata do básico. O acordo de sócios detalha regras de convivência, como saída de sócio, venda de quotas e solução de impasses, e pode ser mantido reservado."
+    },
+    {
+      "pergunta": "O escritório trabalha em conjunto com o contador da empresa?",
+      "resposta": "Sim. Alterações societárias e contratos têm efeitos fiscais, e a troca de informações com a contabilidade evita retrabalho e inconsistências."
+    },
+    {
+      "pergunta": "É possível contratar assessoria contínua em vez de serviços avulsos?",
+      "resposta": "Sim. A assessoria contínua cobre consultas do dia a dia e revisão de contratos, com escopo e honorários definidos em contrato escrito."
+    }
+  ]
+}

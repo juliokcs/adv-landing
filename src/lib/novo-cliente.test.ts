@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { carregarBiblioteca } from './biblioteca';
 import { carregarCliente } from './cliente';
 import { entrevistar, normalizarWhatsapp, salvarCliente, type Pergunta } from './novo-cliente';
 import { ErroCliente } from './schema';
@@ -59,7 +60,7 @@ describe('entrevistar', () => {
     expect(cliente.areas.map((a) => a.titulo)).toEqual(['Direito de Família', 'Direito Previdenciário']);
     expect(cliente.areas.every((a) => a.resumo.length > 0)).toBe(true);
     expect(cliente.bio).toContain('Curitiba/PR');
-    expect(cliente.secoes).toEqual(['hero', 'sobre', 'areas', 'localizacao', 'contato']);
+    expect(cliente.secoes).toEqual(['hero', 'sobre', 'areas', 'como-funciona', 'faq', 'localizacao', 'contato']);
     expect(cliente.depoimentos.ativo).toBe(false);
     expect(cliente.cnpj).toBeUndefined();
   });
@@ -67,7 +68,39 @@ describe('entrevistar', () => {
   it('inclui o manifesto nas seções padrão quando informado', async () => {
     const { perguntar } = roteiro({ ...BASICO, manifesto: 'Orientação jurídica clara.' });
     const { cliente } = await entrevistar(perguntar, { raiz: raizVazia() });
-    expect(cliente.secoes).toEqual(['hero', 'manifesto', 'sobre', 'areas', 'localizacao', 'contato']);
+    expect(cliente.secoes).toEqual(['hero', 'manifesto', 'sobre', 'areas', 'como-funciona', 'faq', 'localizacao', 'contato']);
+  });
+
+  it('parte da biblioteca para resumo, descrição, etapas e FAQ das áreas reconhecidas', async () => {
+    const { perguntar } = roteiro(BASICO);
+    const { cliente } = await entrevistar(perguntar, { raiz: raizVazia() });
+    const area = (id: string) => carregarBiblioteca().find((a) => a.id === id)!;
+    const [familia, previdenciario] = [area('familia'), area('previdenciario')];
+    expect(cliente.areas[0]).toEqual({ titulo: 'Direito de Família', resumo: familia.resumo, descricao: familia.descricao });
+    expect(cliente.etapas).toEqual(familia.etapas);
+    expect(cliente.faq).toEqual([...familia.faq, ...previdenciario.faq]);
+  });
+
+  it('divide uma área única nos serviços da biblioteca quando aceito', async () => {
+    const { perguntar } = roteiro({ ...BASICO, areas: 'Trabalhista' });
+    const { cliente } = await entrevistar(perguntar, { raiz: raizVazia() });
+    const trabalhista = carregarBiblioteca().find((a) => a.id === 'trabalhista')!;
+    expect(cliente.areas).toEqual(trabalhista.servicos);
+    expect(cliente.bio).toBe('Advocacia em Direito do Trabalho em Curitiba/PR.');
+  });
+
+  it('mantém a área única como está quando o cliente recusa os serviços', async () => {
+    const { perguntar } = roteiro({ ...BASICO, areas: 'Trabalhista', servicos: 'n' });
+    const { cliente } = await entrevistar(perguntar, { raiz: raizVazia() });
+    expect(cliente.areas.map((a) => a.titulo)).toEqual(['Trabalhista']);
+  });
+
+  it('usa o padrão genérico e não cria etapas nem FAQ para área fora da biblioteca', async () => {
+    const { perguntar } = roteiro({ ...BASICO, areas: 'Direito Tributário' });
+    const { cliente } = await entrevistar(perguntar, { raiz: raizVazia() });
+    expect(cliente.areas).toEqual([{ titulo: 'Direito Tributário', resumo: 'Orientação e acompanhamento em Direito Tributário.' }]);
+    expect(cliente.etapas).toEqual([]);
+    expect(cliente.secoes).toEqual(['hero', 'sobre', 'areas', 'localizacao', 'contato']);
   });
 
   it('aceita o tema pelo número da lista', async () => {
@@ -101,10 +134,10 @@ describe('entrevistar', () => {
   });
 
   it('repete as seções quando uma seção ligada não tem conteúdo', async () => {
-    const { perguntar, avisos, avisar } = roteiro({ ...BASICO, secoes: ['hero, sobre, faq', 'hero, sobre, contato'] });
+    const { perguntar, avisos, avisar } = roteiro({ ...BASICO, secoes: ['hero, sobre, diferenciais', 'hero, sobre, contato'] });
     const { cliente } = await entrevistar(perguntar, { raiz: raizVazia(), avisar });
     expect(cliente.secoes).toEqual(['hero', 'sobre', 'contato']);
-    expect(avisos.some((a) => a.includes('"faq"'))).toBe(true);
+    expect(avisos.some((a) => a.includes('"diferenciais"'))).toBe(true);
   });
 });
 
