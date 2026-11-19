@@ -7,21 +7,39 @@
  *
  * A estrutura é a mesma nos quatro temas; traço, marcador e tipografia da
  * linha do tempo vêm dos tokens `--sobre-*` do `tokens.css` de cada tema.
+ *
+ * Com foto no `cliente.json`, ela abre a coluna da biografia: o retrato, ou a
+ * foto do escritório quando o hero do tema já mostra o retrato.
  */
+import { Picture } from 'astro:assets';
+import fotos from 'virtual:adv/fotos';
 import Movimento from '../movimento/Movimento.astro';
 import { tempoDeTrajetoria } from '../lib/trajetoria';
 import type { PropsSecao } from '../temas/tipos';
 
 type Props = PropsSecao;
-const { cliente, id } = Astro.props;
+const { cliente, tema, id } = Astro.props;
 const { trajetoria, formacao } = cliente;
 
 const marcos = trajetoria.toSorted((a, b) => a.ano - b.ano);
 const tempo = tempoDeTrajetoria(trajetoria);
+const foto = (!tema.retratoNoHero && cliente.fotos.retrato) || cliente.fotos.escritorio;
+const imagem = foto && fotos[foto.arquivo];
 ---
 <section id={id} class="sobre" aria-labelledby={`${id}-titulo`}>
   <div class="grade sobre-grade">
     <div class="sobre-texto">
+      {imagem && foto && (
+        <div class="sobre-foto">
+          <Picture
+            src={imagem}
+            alt={foto.alt}
+            formats={['avif', 'webp']}
+            widths={[320, 480, 640, 800]}
+            sizes="(max-width: 56rem) min(90vw, 26rem), 30vw"
+          />
+        </div>
+      )}
       <h2 id={`${id}-titulo`}>Sobre</h2>
       <p class="sobre-bio">{cliente.bio}</p>
 
@@ -87,6 +105,21 @@ const tempo = tempoDeTrajetoria(trajetoria);
 
   .sobre-percurso {
     grid-column: 7 / -1;
+  }
+
+  .sobre-foto {
+    max-inline-size: 26rem;
+    margin-block-end: clamp(2rem, 5vw, 3rem);
+  }
+
+  .sobre-foto :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: var(--sobre-foto-proporcao, 4 / 5);
+    border-radius: var(--sobre-foto-raio, 0);
+    object-fit: cover;
+    object-position: var(--sobre-foto-foco, 50% 25%);
+    filter: var(--sobre-foto-filtro, none);
   }
 
   h2 {
