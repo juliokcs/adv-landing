@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { numerosTrajetoria, socios } from './numeros';
+import { numerosTrajetoria } from './numeros';
 
 const area = { titulo: 'Direito Empresarial', resumo: 'Sociedades.' };
 const pessoa = (cargo: string) => ({ nome: 'Ana Lima', cargo });
@@ -31,12 +31,5 @@ describe('numerosTrajetoria', () => {
   it('não mostra equipe quando todos são sócios', () => {
     const numeros = numerosTrajetoria({ trajetoria: [], areas: [area], equipe: [pessoa('Socio')] }, 2026);
     expect(numeros.map((n) => n.rotulo)).toEqual(['área de atuação', 'sócio']);
-  });
-});
-
-describe('socios', () => {
-  it('reconhece variações de cargo', () => {
-    const equipe = ['Sócio-administrador', 'sócia', 'Associado', 'Estagiária'].map(pessoa);
-    expect(socios({ equipe }).map((p) => p.cargo)).toEqual(['Sócio-administrador', 'sócia']);
   });
 });

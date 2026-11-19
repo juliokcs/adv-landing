@@ -121,7 +121,18 @@ export const clienteSchema = z
       .default({ ativo: false, itens: [] }),
     faq: z.array(z.strictObject({ pergunta: texto, resposta: texto })).default([]),
     equipe: z
-      .array(z.strictObject({ nome: texto, cargo: texto, oab: oab.optional(), bio: texto.optional(), foto: foto.optional() }))
+      .array(
+        z.strictObject({
+          nome: texto,
+          cargo: texto,
+          oab: oab.optional(),
+          // Uma linha, como "Mestre em Direito Civil (USP)".
+          formacao: texto.optional(),
+          areas: z.array(texto).optional(),
+          bio: texto.optional(),
+          foto: foto.optional(),
+        }),
+      )
       .default([]),
     artigos: z
       .array(z.strictObject({ titulo: texto, resumo: texto, url: url.optional(), data: z.iso.date().optional() }))

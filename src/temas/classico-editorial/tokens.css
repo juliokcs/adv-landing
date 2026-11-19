@@ -47,6 +47,9 @@
     --etapas-numero-estilo: italic;
     --etapas-traco: var(--fio);
     --diferenciais-traco: var(--fio);
+
+    /* Equipe: retrato de livro, sem cantos nem filtro, em colunas largas. */
+    --equipe-largura-min: 16rem;
   }
 
   h1,
