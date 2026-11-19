@@ -12,6 +12,7 @@ describe('iconeDaArea', () => {
   it('dá preferência ao tema mais específico', () => {
     expect(iconeDaArea('Direito do Consumidor para empresas')).toBe('sacola');
     expect(iconeDaArea('Contratos imobiliários')).toBe('chave');
+    expect(iconeDaArea('Inventário e Testamento')).toBe('documento');
   });
 
   it('usa a balança quando nenhuma palavra é reconhecida', () => {

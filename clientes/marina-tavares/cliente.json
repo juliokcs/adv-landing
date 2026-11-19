@@ -1,0 +1,94 @@
+{
+  "tema": "humano-proximo",
+  "site": "https://marinatavares.example",
+  "nome": "Marina Duarte Tavares",
+  "oab": { "numero": "187.452", "uf": "MG" },
+  "bio": "Advogada inscrita na OAB/MG desde 2013. Atua em direito de família, sucessões e direito previdenciário, áreas em que as decisões costumam vir em momentos delicados: uma separação, a perda de alguém próximo, o pedido de aposentadoria. Atende em Belo Horizonte e, por videochamada, em qualquer cidade.",
+  "manifesto": "Ouvir com calma antes de orientar.",
+  "areas": [
+    {
+      "titulo": "Direito de Família",
+      "resumo": "Divórcio, guarda, convivência, pensão alimentícia e união estável.",
+      "descricao": "Divórcio consensual ou litigioso, em cartório quando a lei permite, acordos de guarda e convivência, fixação e revisão de pensão alimentícia, e reconhecimento ou dissolução de união estável."
+    },
+    {
+      "titulo": "Inventário e Testamento",
+      "resumo": "Partilha de bens, testamento, doações em vida e planejamento sucessório.",
+      "descricao": "Inventário judicial ou em cartório, levantamento de bens e dívidas, cálculo do imposto de transmissão (ITCMD), elaboração de testamento e orientação sobre doações em vida."
+    },
+    {
+      "titulo": "Direito Previdenciário",
+      "resumo": "Aposentadorias, pensão por morte, auxílios por incapacidade e benefício assistencial (BPC).",
+      "descricao": "Conferência do CNIS e dos períodos de contribuição, pedido de benefício no INSS, recurso administrativo contra indeferimento, ação judicial quando necessária e revisão de benefícios já concedidos."
+    }
+  ],
+  "formacao": [
+    { "curso": "Bacharelado em Direito", "instituicao": "Universidade Federal de Minas Gerais", "ano": 2012 },
+    { "curso": "Especialização em Direito de Família e Sucessões", "instituicao": "Pontifícia Universidade Católica de Minas Gerais", "ano": 2015 },
+    { "curso": "Especialização em Direito Previdenciário", "instituicao": "Universidade FUMEC", "ano": 2019 }
+  ],
+  "trajetoria": [
+    { "ano": 2013, "texto": "Inscrição na OAB/MG e início da atuação em direito de família." },
+    { "ano": 2015, "texto": "Especialização em Direito de Família e Sucessões." },
+    { "ano": 2018, "texto": "Escritório próprio no bairro de Lourdes, em Belo Horizonte." },
+    { "ano": 2019, "texto": "Especialização em Direito Previdenciário e início do atendimento nessa área." }
+  ],
+  "etapas": [
+    { "titulo": "Primeira conversa", "texto": "Você conta o que está acontecendo, no seu tempo, e o escritório indica os documentos que ajudam a entender a situação." },
+    { "titulo": "Leitura dos documentos", "texto": "Certidões, extratos do INSS, escrituras ou decisões anteriores são lidos antes de qualquer orientação." },
+    { "titulo": "Orientação por escrito", "texto": "Você recebe as alternativas, como acordo, cartório ou ação judicial, com prazos, custos e o que cada uma exige de você." },
+    { "titulo": "Acompanhamento", "texto": "Cada movimentação é explicada em linguagem simples, com o que significa e qual é o próximo passo." }
+  ],
+  "diferenciais": [
+    { "titulo": "Tempo para ouvir", "texto": "A primeira conversa tem horário marcado e duração sem pressa, no escritório ou por videochamada." },
+    { "titulo": "Linguagem simples", "texto": "Termos jurídicos e regras do INSS traduzidos para o dia a dia, por escrito e na conversa." },
+    { "titulo": "Atendimento remoto", "texto": "Reuniões por videochamada e documentos enviados em formato digital, para quem não pode se deslocar." }
+  ],
+  "fotos": {
+    "retrato": { "arquivo": "marina-tavares.jpg", "alt": "Marina Duarte Tavares, de cabelo cacheado, casaco listrado e colar dourado, sorrindo em frente a uma parede de vidro." },
+    "escritorio": { "arquivo": "escritorio.jpg", "alt": "Sala clara do escritório, com cadeira amarela, vasos de plantas e janelas de madeira." }
+  },
+  "cores": {},
+  "endereco": {
+    "logradouro": "Rua dos Timbiras",
+    "numero": "1532",
+    "complemento": "sala 804",
+    "bairro": "Lourdes",
+    "cidade": "Belo Horizonte",
+    "uf": "MG",
+    "cep": "30140-061"
+  },
+  "horario": "Segunda a sexta, das 9h às 18h",
+  "email": "contato@marinatavares.example",
+  "whatsapp": "5531900000000",
+  "mensagemWhatsapp": "Olá, vim pelo site e gostaria de agendar uma conversa com a Dra. Marina.",
+  "web3forms": "00000000-0000-4000-8000-000000000000",
+  "redes": {
+    "instagram": "https://www.instagram.com/exemplo"
+  },
+  "depoimentos": { "ativo": false, "itens": [] },
+  "faq": [
+    {
+      "pergunta": "O divórcio pode ser feito em cartório?",
+      "resposta": "Pode, quando o casal está de acordo sobre o divórcio e a partilha. A escritura exige a assistência de advogado. Se houver filhos menores ou incapazes, as questões de guarda, convivência e pensão precisam estar resolvidas antes na Justiça."
+    },
+    {
+      "pergunta": "Qual é o prazo para abrir o inventário?",
+      "resposta": "O Código de Processo Civil prevê a abertura em até dois meses após o falecimento. O atraso não impede o inventário, mas pode gerar multa sobre o imposto de transmissão (ITCMD), conforme a lei de cada estado."
+    },
+    {
+      "pergunta": "O INSS negou meu pedido. O que posso fazer?",
+      "resposta": "Você pode apresentar recurso administrativo em até 30 dias a partir da ciência da decisão, pelo Meu INSS ou pelo telefone 135. Também é possível buscar o benefício na Justiça. A escolha depende do motivo do indeferimento e dos documentos disponíveis."
+    },
+    {
+      "pergunta": "Quais documentos devo separar para a primeira conversa?",
+      "resposta": "Documento de identidade e CPF e, conforme o assunto, certidões de casamento, nascimento ou óbito, escrituras de imóveis, decisões judiciais anteriores e o extrato do CNIS, que pode ser emitido pelo Meu INSS."
+    },
+    {
+      "pergunta": "A pensão alimentícia pode ser revista?",
+      "resposta": "Sim. Se mudar a situação financeira de quem paga ou a necessidade de quem recebe, é possível pedir a revisão do valor, por acordo ou na Justiça."
+    }
+  ],
+  "equipe": [],
+  "secoes": ["hero", "sobre", "areas", "como-funciona", "diferenciais", "artigos", "faq", "localizacao", "contato"]
+}
