@@ -114,6 +114,10 @@ export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {
     comSchema(campos.whatsapp),
     normalizarWhatsapp,
   );
+  const web3forms = await campo(
+    { id: 'web3forms', rotulo: 'Access key do Web3Forms (opcional; sem ela, o contato mostra só WhatsApp e e-mail)', opcional: true },
+    comSchema(campos.web3forms),
+  );
 
   const bio = await obrigatorio(
     {
@@ -132,7 +136,7 @@ export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {
       () => undefined,
       (v) => v.split(',').map((s) => s.trim()).filter(Boolean),
     );
-    const dados = { tema, site, nome, oab, cnpj, bio, manifesto, areas, endereco, horario, email, telefone, whatsapp, secoes };
+    const dados = { tema, site, nome, oab, cnpj, bio, manifesto, areas, endereco, horario, email, telefone, whatsapp, web3forms, secoes };
     try {
       return { slug, cliente: validarCliente(dados) };
     } catch (erro) {

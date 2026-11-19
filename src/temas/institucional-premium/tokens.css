@@ -78,6 +78,9 @@
     --localizacao-rua: color-mix(in oklab, var(--cor-sobre-primaria) 16%, transparent);
     --localizacao-praca: color-mix(in oklab, var(--cor-sobre-primaria) 8%, transparent);
     --localizacao-pino: var(--cor-sobre-primaria);
+
+    /* Contato: campo claro com fio frio e canto discreto, sem ornamento. */
+    --contato-campo-raio: 2px;
   }
 
   h1,

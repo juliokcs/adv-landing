@@ -83,6 +83,10 @@
     --localizacao-raio: var(--raio);
     --localizacao-rua: color-mix(in oklab, var(--cor-destaque) 22%, transparent);
     --localizacao-praca: color-mix(in oklab, var(--cor-destaque) 14%, transparent);
+
+    /* Contato: campo na superfície quente, cantos do tema. */
+    --contato-campo-fundo: var(--cor-superficie);
+    --contato-campo-raio: var(--raio-botao);
   }
 
   h1,
