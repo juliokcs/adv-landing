@@ -37,6 +37,8 @@
     --sobre-marcador-cor: var(--cor-texto);
     --sobre-ano-peso: 700;
     --sobre-numero-peso: 800;
+    --sobre-foto-proporcao: 1;
+    --sobre-foto-filtro: grayscale(1);
 
     /* Áreas: régua preta grossa no topo, ícone em preto e traço pesado; o destaque fica no botão. */
     --areas-topo: 2px solid var(--cor-texto);
