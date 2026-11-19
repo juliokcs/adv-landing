@@ -73,11 +73,12 @@ Lista de referência para o lint automático (#28). Os padrões valem para texto
 | Clientes e casos | `nossos clientes (incluem\|como)`, `atendemos (empresas\|clientes) como`, `\+ ?\d+ clientes`, `mais de \d+ (clientes\|casos\|processos)`, `caso real`, `cliente nosso` | CED, art. 42, IV; Provimento 205, art. 6º |
 | Ostentação e prêmios | `premiado`, `eleito (o\|um dos)`, `ranking`, `estrutura de luxo` | Provimento 205, art. 5º, § 1º, e art. 6º |
 
-Notas para o lint:
+Notas para o lint (`src/lib/lint-oab.ts`, rodado por `npm run lint-oab` e dentro de `npm run check`):
 
-- Palavras como "garantia", "êxito", "resultado" e "vitória" têm uso legítimo em artigo técnico ("garantia fundamental", "recurso provido com êxito parcial", "resultado do julgamento do tema 1.046"). O lint as reporta em todo texto e o autor justifica a exceção, campo a campo, em vez de o lint tentar adivinhar o contexto.
-- "Especialista" sozinho não é vedado, mas exige título (art. 3º, III). O lint pode emitir aviso, não erro, e a checagem do título é humana.
-- `src/lib/depoimentos.ts` já tem a lista de termos de resultado usada nos depoimentos. O lint da #28 deve absorvê-la para que exista uma lista só.
+- Cada regra tem um nível. **Erro** é expressão de propaganda sem uso legítimo no site ("consulta gratuita", "garantimos", "não perca") e falha o check. **Aviso** é termo que também aparece em texto técnico ("garantia fundamental", "justiça gratuita", "ação de indenização", "recurso provido com êxito parcial"): o lint mostra o trecho e a revisão humana decide, em vez de o lint tentar adivinhar o contexto.
+- Aviso sobre o mesmo trecho de um erro não se repete.
+- "Especialista" sozinho não é vedado, mas exige título (art. 3º, III). O lint emite aviso, e a checagem do título é humana.
+- Depoimento é mais estrito: o schema reprova o build se o texto tiver qualquer termo da categoria "resultado", seja erro ou aviso.
 
 ## Pode e não pode
 
@@ -101,5 +102,5 @@ Notas para o lint:
 ## Como usar no projeto
 
 1. Ao escrever copy de exemplo ou revisar o `cliente.json` de um cliente, percorra as caixas de "Obrigações" e "Vedações".
-2. Rode `npm run check`. Quando a #28 estiver pronta, o lint aponta arquivo, campo e trecho de cada termo da tabela.
+2. Rode `npm run check`. O lint aponta arquivo, campo e trecho de cada termo da tabela; erros (✗) reprovam, avisos (!) pedem revisão.
 3. O que o lint não decide (título de especialista, origem de prêmio, autorização de depoimento) é conferido à mão antes da publicação.
