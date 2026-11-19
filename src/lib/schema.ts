@@ -99,6 +99,8 @@ export const clienteSchema = z
       uf: z.enum(UFS),
       cep: z.string().regex(/^\d{5}-?\d{3}$/, 'CEP inválido; use 00000-000'),
     }),
+    // Uma linha, como "Segunda a sexta, das 9h às 18h".
+    horario: texto.optional(),
     // Função em vez de texto fixo: ausência cai no mapa padrão ("campo obrigatório").
     email: z.email({ error: (issue) => (issue.code === 'invalid_format' ? 'e-mail inválido' : undefined) }),
     telefone: z.string().regex(/^\+?[\d\s()-]{10,}$/, 'telefone inválido').optional(),

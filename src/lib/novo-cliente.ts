@@ -105,6 +105,7 @@ export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {
     uf: await obrigatorio({ id: 'endereco.uf', rotulo: 'UF', padrao: oab.uf }, comSchema(e.uf), maiuscula),
     cep: await obrigatorio({ id: 'endereco.cep', rotulo: 'CEP' }, comSchema(e.cep)),
   };
+  const horario = await campo({ id: 'horario', rotulo: 'Horário de atendimento, em uma linha (opcional)', opcional: true });
 
   const email = await obrigatorio({ id: 'email', rotulo: 'E-mail de contato' }, comSchema(campos.email));
   const telefone = await campo({ id: 'telefone', rotulo: 'Telefone fixo (opcional)', opcional: true }, comSchema(campos.telefone));
@@ -131,7 +132,7 @@ export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {
       () => undefined,
       (v) => v.split(',').map((s) => s.trim()).filter(Boolean),
     );
-    const dados = { tema, site, nome, oab, cnpj, bio, manifesto, areas, endereco, email, telefone, whatsapp, secoes };
+    const dados = { tema, site, nome, oab, cnpj, bio, manifesto, areas, endereco, horario, email, telefone, whatsapp, secoes };
     try {
       return { slug, cliente: validarCliente(dados) };
     } catch (erro) {

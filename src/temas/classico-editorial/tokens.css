@@ -60,6 +60,12 @@
     --depoimentos-tamanho: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
     --depoimentos-estilo: italic;
     --depoimentos-aspas-tamanho: 5rem;
+
+    /* Localização: planta em fio fino sobre o papel, como gravura, e praça no dourado. */
+    --localizacao-fundo: var(--cor-fundo);
+    --localizacao-traco: 1px solid color-mix(in oklab, var(--cor-texto) 20%, transparent);
+    --localizacao-rua: color-mix(in oklab, var(--cor-texto) 12%, transparent);
+    --localizacao-praca: color-mix(in oklab, var(--cor-destaque) 22%, transparent);
   }
 
   h1,

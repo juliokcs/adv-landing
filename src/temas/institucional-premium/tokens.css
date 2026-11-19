@@ -72,6 +72,12 @@
     --depoimentos-traco: 2px solid var(--cor-primaria);
     --depoimentos-aspas-cor: var(--cor-primaria);
     --depoimentos-aspas-tamanho: 3rem;
+
+    /* Localização: planta clara sobre o azul-noite do hero. */
+    --localizacao-fundo: var(--cor-primaria);
+    --localizacao-rua: color-mix(in oklab, var(--cor-sobre-primaria) 16%, transparent);
+    --localizacao-praca: color-mix(in oklab, var(--cor-sobre-primaria) 8%, transparent);
+    --localizacao-pino: var(--cor-sobre-primaria);
   }
 
   h1,

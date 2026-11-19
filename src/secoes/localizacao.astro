@@ -1,0 +1,240 @@
+---
+/**
+ * Seção "Endereço": endereço em `<address>`, horário (se houver), link "Como
+ * chegar" e um mapa que só carrega no clique. Até lá, o quadro mostra uma
+ * fachada desenhada aqui mesmo (ruas, praça e pino em SVG), sem nenhuma
+ * requisição ao Google; o clique é o consentimento (LGPD), e a nota abaixo do
+ * quadro diz o que muda depois dele.
+ *
+ * O controle é um link para o Google Maps: sem JS, ele abre o mapa no site do
+ * Google; com JS, o script troca a fachada pelo iframe e passa o foco a ele.
+ * Ctrl/Cmd-clique continua abrindo em nova aba. Fundo, ruas, praça, pino,
+ * cantos e fio vêm dos tokens `--localizacao-*` de cada tema.
+ */
+import { linhasEndereco, urlsMapa } from '../lib/localizacao';
+import type { PropsSecao } from '../temas/tipos';
+
+type Props = PropsSecao;
+const { cliente, id } = Astro.props;
+const linhas = linhasEndereco(cliente.endereco);
+const urls = urlsMapa(cliente.endereco);
+---
+<section id={id} class="localizacao" aria-labelledby={`${id}-titulo`}>
+  <div class="grade">
+    <div class="localizacao-texto">
+      <h2 id={`${id}-titulo`}>Endereço</h2>
+      <address>
+        {linhas.map((linha) => <span>{linha}</span>)}
+      </address>
+      {cliente.horario && (
+        <p class="localizacao-horario">
+          <span>Horário de atendimento</span>
+          {cliente.horario}
+        </p>
+      )}
+      <a class="botao botao-secundario" href={urls.comoChegar}>Como chegar</a>
+    </div>
+
+    <figure class="localizacao-mapa">
+      <div class="localizacao-quadro" data-mapa={urls.embutido} data-titulo={`Mapa: ${linhas[0]}, ${linhas[1]}`}>
+        <svg class="localizacao-fachada" viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <rect class="praca" x="246" y="146" width="58" height="48" rx="4" />
+          <g class="ruas">
+            <path d="M0 50H480M0 130H480M0 214H480M0 300H480M60 0V360M230 0V360M320 0V360M410 0V360" />
+          </g>
+          <g class="avenidas">
+            <path d="M0 262L480 70M140 0L118 360" />
+          </g>
+          <g class="pino">
+            <circle class="pino-halo" cx="230" cy="130" r="24" />
+            <circle class="pino-centro" cx="230" cy="130" r="9" />
+          </g>
+        </svg>
+        <a class="localizacao-carregar" href={urls.abrir} data-mapa-carregar>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+            <circle cx="12" cy="10" r="2.25" />
+          </svg>
+          Mostrar mapa
+        </a>
+      </div>
+      <figcaption>O mapa vem do Google e só carrega depois do clique; a partir daí, o Google recebe dados da sua navegação.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  for (const quadro of document.querySelectorAll<HTMLElement>('[data-mapa]')) {
+    quadro.querySelector('[data-mapa-carregar]')?.addEventListener('click', (evento) => {
+      const e = evento as MouseEvent;
+      // Nova aba ou janela: deixa o navegador seguir o link.
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const iframe = document.createElement('iframe');
+      iframe.src = quadro.dataset.mapa!;
+      iframe.title = quadro.dataset.titulo!;
+      iframe.allowFullscreen = true;
+      quadro.replaceChildren(iframe);
+      iframe.focus();
+    });
+  }
+</script>
+
+<style>
+  .localizacao {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  .grade {
+    align-items: start;
+  }
+
+  .localizacao-texto {
+    grid-column: 1 / span 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  h2 {
+    font-size: var(--texto-titulo-2);
+  }
+
+  address {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--texto-medio);
+    font-style: normal;
+    line-height: 1.5;
+  }
+
+  address span:last-child {
+    color: var(--cor-texto-suave);
+  }
+
+  .localizacao-horario {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-inline-size: 36ch;
+  }
+
+  .localizacao-horario span {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+
+  .localizacao-texto .botao {
+    margin-block-start: 0.5rem;
+  }
+
+  .localizacao-mapa {
+    grid-column: 7 / -1;
+    margin: 0;
+  }
+
+  .localizacao-quadro {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: var(--localizacao-traco, 0);
+    border-radius: var(--localizacao-raio, 0);
+    background: var(--localizacao-fundo, var(--cor-superficie));
+  }
+
+  .localizacao-fachada,
+  .localizacao-quadro :global(iframe) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+
+  .praca {
+    fill: var(--localizacao-praca, color-mix(in oklab, var(--cor-destaque) 14%, transparent));
+  }
+
+  .ruas,
+  .avenidas {
+    fill: none;
+    stroke: var(--localizacao-rua, color-mix(in oklab, var(--cor-texto) 14%, transparent));
+    stroke-linecap: square;
+  }
+
+  .ruas {
+    stroke-width: 3;
+  }
+
+  .avenidas {
+    stroke-width: 9;
+  }
+
+  .pino {
+    fill: var(--localizacao-pino, var(--cor-destaque));
+  }
+
+  .pino-halo {
+    opacity: 0.2;
+  }
+
+  .pino-centro {
+    stroke: var(--localizacao-fundo, var(--cor-superficie));
+    stroke-width: 3;
+  }
+
+  .localizacao-carregar {
+    position: absolute;
+    inset-block-end: 1rem;
+    inset-inline-start: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid color-mix(in oklab, var(--cor-texto) 25%, transparent);
+    border-radius: var(--raio-botao, 0);
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--duracao) ease-out;
+  }
+
+  .localizacao-carregar:hover {
+    border-color: var(--cor-texto);
+  }
+
+  .localizacao-carregar svg {
+    inline-size: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+  }
+
+  figcaption {
+    margin-block-start: 0.75rem;
+    max-inline-size: var(--largura-texto);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  @media (max-width: 56rem) {
+    .localizacao-texto,
+    .localizacao-mapa {
+      grid-column: 1 / -1;
+    }
+
+    .localizacao-mapa {
+      margin-block-start: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .localizacao-carregar {
+      transition: none;
+    }
+  }
+</style>
