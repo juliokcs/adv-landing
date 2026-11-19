@@ -45,6 +45,20 @@
     --areas-respiro: clamp(1.5rem, 3vw, 2rem);
     --areas-vao: 1.25rem;
     --areas-icone-tamanho: 2.5rem;
+
+    /* Etapas e diferenciais: número num círculo do destaque, sem fio; diferenciais sobre a superfície. */
+    --etapas-numero-caixa: 3rem;
+    --etapas-numero-raio: 50%;
+    --etapas-numero-fundo: var(--cor-destaque);
+    --etapas-numero-cor: var(--cor-sobre-destaque);
+    --etapas-numero-tamanho: 1.375rem;
+    --etapas-numero-peso: 500;
+    --etapas-traco: 0;
+    --diferenciais-fundo: var(--cor-superficie);
+    --diferenciais-traco: 0;
+    --diferenciais-marcador-largura: 2rem;
+    --diferenciais-marcador-altura: 4px;
+    --diferenciais-marcador-raio: 999px;
   }
 
   h1,

@@ -44,6 +44,15 @@
     --areas-icone-ativo: var(--cor-texto);
     --areas-icone-traco: 2;
     --areas-largura-min: 20rem;
+
+    /* Etapas e diferenciais: número de cartaz em preto e régua grossa; nenhum marcador de cor. */
+    --etapas-contagem: decimal-leading-zero;
+    --etapas-numero-cor: var(--cor-texto);
+    --etapas-numero-peso: 800;
+    --etapas-numero-tamanho: var(--texto-display);
+    --etapas-traco: 2px solid var(--cor-texto);
+    --diferenciais-traco: 1px solid var(--cor-texto);
+    --diferenciais-marcador-largura: 0;
   }
 
   h1,
