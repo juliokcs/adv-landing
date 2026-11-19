@@ -78,6 +78,11 @@
     --depoimentos-respiro: clamp(1.5rem, 3vw, 2rem);
     --depoimentos-vao: 1.25rem;
     --depoimentos-aspas-tamanho: 5rem;
+
+    /* Localização: quadro macio na superfície, ruas e praça no destaque esmaecido. */
+    --localizacao-raio: var(--raio);
+    --localizacao-rua: color-mix(in oklab, var(--cor-destaque) 22%, transparent);
+    --localizacao-praca: color-mix(in oklab, var(--cor-destaque) 14%, transparent);
   }
 
   h1,
