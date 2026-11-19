@@ -91,6 +91,15 @@ describe('validarCliente', () => {
     expect(msg).toMatch(/secoes: a seção "faq" está ativa, mas "faq" está vazio/);
   });
 
+  it('exige de 3 a 5 etapas', () => {
+    const duas = comAlteracao((d) => { d.etapas = d.etapas.slice(0, 2); });
+    expect(mensagemDeErro(duas)).toMatch(/etapas: a seção "como-funciona" precisa de 3 a 5 etapas/);
+    const seis = comAlteracao((d) => { d.etapas = Array(6).fill(d.etapas[0]); });
+    expect(mensagemDeErro(seis)).toMatch(/etapas: máximo de 5 itens/);
+    const desligada = comAlteracao((d) => { d.etapas = d.etapas.slice(0, 2); d.secoes = ['hero']; });
+    expect(() => validarCliente(desligada)).not.toThrow();
+  });
+
   it('só permite a seção de depoimentos com depoimentos.ativo = true', () => {
     const msg = mensagemDeErro(comAlteracao((d) => { d.secoes.push('depoimentos'); }));
     expect(msg).toMatch(/depoimentos\.ativo/);

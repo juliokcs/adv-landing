@@ -47,6 +47,15 @@
     --areas-topo: 2px solid var(--cor-primaria);
     --areas-respiro: 1.75rem 0 0;
     --areas-largura-min: 16rem;
+
+    /* Etapas e diferenciais: número leve e tabular da faixa do hero, régua azul-noite e fio da grade. */
+    --etapas-contagem: decimal-leading-zero;
+    --etapas-numero-cor: var(--cor-texto);
+    --etapas-numero-tamanho: var(--texto-numero);
+    --etapas-numero-peso: 300;
+    --etapas-traco: 2px solid var(--cor-primaria);
+    --diferenciais-traco: var(--fio);
+    --diferenciais-marcador-cor: var(--cor-primaria);
   }
 
   h1,
