@@ -4,10 +4,10 @@
 //   npm run screenshots -- <slug> ...  só os clientes indicados
 // Saída: docs/screenshots/<slug>-desktop.png e <slug>-mobile.png.
 import { spawnSync } from 'node:child_process';
-import { createReadStream, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
-import { createServer } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { chromium } from 'playwright';
+import { servir } from './servidor-estatico.mjs';
 
 const RAIZ = 'clientes';
 const SAIDA = 'docs/screenshots';
@@ -17,53 +17,11 @@ const TELAS = [
   { nome: 'mobile', viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 ];
 
-const TIPOS = {
-  '.html': 'text/html; charset=utf-8',
-  '.css': 'text/css',
-  '.js': 'text/javascript',
-  '.mjs': 'text/javascript',
-  '.json': 'application/json',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.avif': 'image/avif',
-  '.ico': 'image/x-icon',
-  '.woff2': 'font/woff2',
-  '.woff': 'font/woff',
-  '.xml': 'application/xml',
-  '.txt': 'text/plain; charset=utf-8',
-  '.webmanifest': 'application/manifest+json',
-};
-
 function todosOsClientes() {
   return readdirSync(RAIZ, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(RAIZ, d.name, 'cliente.json')))
     .map((d) => d.name)
     .sort();
-}
-
-/** Servidor estático mínimo para dist/<slug>/, em porta livre. */
-function servir(pasta) {
-  const base = resolve(pasta);
-  const servidor = createServer((req, res) => {
-    const caminho = decodeURIComponent(new URL(req.url, 'http://x').pathname);
-    let arquivo = normalize(join(base, caminho));
-    if (!arquivo.startsWith(base)) {
-      res.writeHead(403).end();
-      return;
-    }
-    if (existsSync(arquivo) && statSync(arquivo).isDirectory()) arquivo = join(arquivo, 'index.html');
-    else if (!existsSync(arquivo) && existsSync(`${arquivo}.html`)) arquivo = `${arquivo}.html`;
-    if (!existsSync(arquivo)) {
-      res.writeHead(404).end();
-      return;
-    }
-    res.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] ?? 'application/octet-stream' });
-    createReadStream(arquivo).pipe(res);
-  });
-  return new Promise((ok) => servidor.listen(0, '127.0.0.1', () => ok(servidor)));
 }
 
 /**

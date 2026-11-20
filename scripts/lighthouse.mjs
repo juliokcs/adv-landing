@@ -10,8 +10,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { DEMOS } from './demos.mjs';
 
-const DEMOS = ['helena-prado', 'livia-saraiva', 'bastos-arruda-lemos', 'marina-tavares'];
 const LHCI = fileURLToPath(new URL('../node_modules/@lhci/cli/src/cli.js', import.meta.url));
 const CATEGORIAS = ['performance', 'accessibility', 'best-practices', 'seo'];
 
