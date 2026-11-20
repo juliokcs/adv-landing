@@ -139,9 +139,13 @@ const links = linksNavegacao(secoes.map(([secao]) => secao));
     font-size: var(--cabecalho-nome-tamanho, 1.125rem);
     font-style: var(--cabecalho-nome-estilo, normal);
     font-weight: var(--cabecalho-nome-peso, 500);
-    line-height: 1.2;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.15;
+    text-wrap: balance;
+    /* Nome longo em tela estreita quebra em duas linhas em vez de ser cortado. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   ul {
