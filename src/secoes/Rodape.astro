@@ -62,9 +62,10 @@ const linhaEndereco = [
     --foco-cor: currentColor;
   }
 
+  /* `--largura-max` inclui a margem, como no cabeçalho e na grade das seções. */
   .rodape-conteudo,
   .rodape-final {
-    max-inline-size: var(--largura-max);
+    max-inline-size: calc(var(--largura-max) - 2 * var(--margem));
     margin-inline: auto;
   }
 
