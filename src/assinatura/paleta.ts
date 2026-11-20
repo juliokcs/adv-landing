@@ -7,7 +7,7 @@
  * (3:1). A correção mexe só na luminosidade, então o matiz da marca se mantém.
  */
 
-import { hashNome } from './semente';
+import { escolher, hashNome } from './semente';
 
 /** Contraste mínimo do WCAG 2 (AA) para texto normal e para texto grande. */
 export const AA_TEXTO = 4.5;
@@ -29,8 +29,10 @@ export interface TokensPaleta {
   /**
    * Luminosidade e croma do destaque quando o matiz vem do nome. Com `matiz`,
    * o nome escolhe dentro dessa faixa (em graus) em vez do círculo inteiro.
+   * Com `tintas`, o nome escolhe uma delas (matiz em graus) e a desloca até
+   * ±6°: famílias de cor bem separadas, em vez de tons vizinhos de uma faixa.
    */
-  destaque: { l: number; c: number; matiz?: [number, number] };
+  destaque: { l: number; c: number; matiz?: [number, number]; tintas?: readonly number[] };
   /** Luminosidade e croma da primária quando o cliente não informa a cor. */
   primaria: { l: number; c: number };
 }
@@ -160,11 +162,21 @@ function matizNaFaixa(nome: string, [de, ate]: [number, number] = [0, 360]): num
   return de + (matizDoNome(nome) / 360) * (ate - de);
 }
 
+/** Uma das `tintas`, deslocada até ±6° por outra faixa de bits do hash. */
+function matizDaTinta(nome: string, tintas: readonly number[]): number {
+  const h = hashNome(nome);
+  return (escolher(tintas, h, 3) + ((h >>> 20) % 13) - 6 + 360) % 360;
+}
+
+function matizDerivado(nome: string, destaque: TokensPaleta['destaque']): number {
+  return destaque.tintas?.length ? matizDaTinta(nome, destaque.tintas) : matizNaFaixa(nome, destaque.matiz);
+}
+
 export function gerarPaleta(cores: CoresCliente, tokens: TokensPaleta): Paleta {
   const fundo = tokens.fundo.toLowerCase();
   const destaqueBase = cores.destaque
     ? hexParaOklch(cores.destaque.toLowerCase())
-    : { l: tokens.destaque.l, c: tokens.destaque.c, h: matizNaFaixa(cores.nome, tokens.destaque.matiz) };
+    : { l: tokens.destaque.l, c: tokens.destaque.c, h: matizDerivado(cores.nome, tokens.destaque) };
 
   // Superfície: um passo do fundo em direção ao texto, levemente tingida pelo matiz.
   const fundoOk = hexParaOklch(fundo);

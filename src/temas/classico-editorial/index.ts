@@ -10,10 +10,11 @@ const tema: DefinicaoTema = {
     { familia: 'Newsreader Variable', url: newsreaderLatin, peso: '200 800', preload: true },
   ],
   paleta: {
-    // Papel creme e tinta; o destaque é um dourado cujo tom exato vem do nome.
+    // Papel creme e tinta; o nome escolhe a tinta do destaque entre as de
+    // gráfica de livro: bordô, ouro, verde-garrafa e azul-tinta.
     fundo: '#f8f4ea',
     texto: '#1b1a1f',
-    destaque: { l: 0.6, c: 0.1, matiz: [70, 95] },
+    destaque: { l: 0.6, c: 0.1, tintas: [22, 82, 158, 255] },
     primaria: { l: 0.24, c: 0.03 },
   },
   monograma: 'entrelacado',
