@@ -17,7 +17,8 @@
     "build:todos": "node scripts/build-cliente.mjs --todos",
     "novo-cliente": "node scripts/novo-cliente.mjs",
     "screenshots": "node scripts/screenshots.mjs",
-    "lighthouse": "node scripts/lighthouse.mjs"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "a11y": "playwright test"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -35,7 +36,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.0",
     "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.1",
     "@types/fontkit": "^2.0.9",
     "@types/node": "^22.20.5",
     "playwright": "^1.65.1",

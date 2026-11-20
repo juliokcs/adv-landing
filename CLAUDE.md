@@ -20,6 +20,7 @@ docs/                          # decisoes, checklist-oab, skills-usadas, screens
 ## Comandos
 - `CLIENTE=<slug> npm run dev` · `npm run build -- <slug>` → `dist/<slug>/` · `npm run build:todos`
 - `npm run check` (astro check + testes + lint OAB)
+- `npm run a11y` (builda as 4 demos e roda `tests/a11y.spec.ts`: axe-core, teclado, movimento reduzido; `SEM_BUILD=1` reaproveita o `dist/`)
 - `npm run novo-cliente` (perguntas de briefing → `clientes/<slug>/cliente.json` validado)
 
 ## Convenções
