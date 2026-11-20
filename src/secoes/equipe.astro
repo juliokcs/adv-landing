@@ -5,9 +5,9 @@
  * cargo (`src/lib/equipe.ts`), o mesmo critério da linha de sócios do
  * Institucional. A OAB/UF aparece em todo integrante inscrito.
  *
- * A estrutura é a mesma nos quatro temas; foto, largura dos cartões e o
- * destaque dos sócios vêm dos tokens `--equipe-*` do `tokens.css` de cada
- * tema. O Institucional usa o destaque: sócio em cartão largo, foto ao lado.
+ * Foto e largura dos cartões vêm dos tokens `--equipe-*` do `tokens.css` de
+ * cada tema. O Institucional tem variante própria (`src/temas/
+ * institucional-premium/secoes/equipe.astro`).
  */
 import { gruposEquipe } from '../lib/equipe';
 import type { PropsSecao } from '../temas/tipos';
@@ -17,8 +17,8 @@ type Props = PropsSecao;
 const { cliente, tema, id } = Astro.props;
 const { socios, demais } = gruposEquipe(cliente.equipe);
 const grupos = [
-  { pessoas: socios, socio: true, rotulo: socios.length === 1 ? 'Sócio' : 'Sócios' },
-  { pessoas: demais, socio: false, rotulo: 'Advogados e equipe' },
+  { pessoas: socios, rotulo: socios.length === 1 ? 'Sócio' : 'Sócios' },
+  { pessoas: demais, rotulo: 'Advogados e equipe' },
 ].filter((g) => g.pessoas.length > 0);
 ---
 <section id={id} class="equipe" aria-labelledby={`${id}-titulo`}>
@@ -26,10 +26,10 @@ const grupos = [
     <h2 id={`${id}-titulo`}>Equipe</h2>
     {grupos.map((g) => (
       <ul
-        class:list={['equipe-lista', { 'equipe-socios': g.socio }]}
+        class="equipe-lista"
         aria-label={grupos.length > 1 ? g.rotulo : undefined}
       >
-        {g.pessoas.map((pessoa) => <MembroEquipe pessoa={pessoa} socio={g.socio} tema={tema} />)}
+        {g.pessoas.map((pessoa) => <MembroEquipe pessoa={pessoa} tema={tema} />)}
       </ul>
     ))}
   </div>
@@ -53,12 +53,5 @@ const grupos = [
     margin-block-start: clamp(2rem, 5vw, 3.5rem);
     padding: 0;
     list-style: none;
-  }
-
-  .equipe-socios {
-    grid-template-columns: repeat(
-      auto-fill,
-      minmax(min(100%, var(--equipe-socio-largura-min, var(--equipe-largura-min, 15rem))), 1fr)
-    );
   }
 </style>

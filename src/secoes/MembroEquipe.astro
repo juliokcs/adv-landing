@@ -3,9 +3,6 @@
  * Um integrante da equipe, para a seção "Equipe". Foto em AVIF/WebP pelo
  * `astro:assets` (ou o monograma das iniciais, se não houver foto), nome,
  * cargo, OAB/UF quando inscrito, formação, áreas e bio.
- *
- * O `<li>` é contêiner de consulta: o cartão de sócio que o tema deixa em duas
- * colunas (foto ao lado do texto) volta a empilhar quando fica estreito.
  */
 import { Picture } from 'astro:assets';
 import fotos from 'virtual:adv/fotos';
@@ -15,17 +12,16 @@ import type { DefinicaoTema } from '../temas/tipos';
 
 interface Props {
   pessoa: Cliente['equipe'][number];
-  socio: boolean;
   tema: DefinicaoTema;
 }
 
-const { pessoa, socio, tema } = Astro.props;
+const { pessoa, tema } = Astro.props;
 const imagem = pessoa.foto && fotos[pessoa.foto.arquivo];
 const areas = pessoa.areas?.length
   ? new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(pessoa.areas)
   : undefined;
 ---
-<li class:list={['membro', { 'membro-socio': socio }]}>
+<li class="membro">
   <div class="membro-corpo">
     <div class="membro-foto">
       {imagem && pessoa.foto ? (
@@ -55,29 +51,10 @@ const areas = pessoa.areas?.length
 </li>
 
 <style>
-  .membro {
-    container-type: inline-size;
-  }
-
   .membro-corpo {
     display: grid;
     gap: 1.25rem;
     align-content: start;
-  }
-
-  /* Destaque do sócio: o tema pode pôr foto e texto lado a lado. */
-  .membro-socio .membro-corpo {
-    grid-template-columns: var(--equipe-socio-colunas, 1fr);
-    column-gap: clamp(1.25rem, 3vw, 2rem);
-    padding: var(--equipe-socio-respiro, 0);
-    border-block-start: var(--equipe-socio-topo, 0);
-    background: var(--equipe-socio-fundo, transparent);
-  }
-
-  @container (max-width: 30rem) {
-    .membro-socio .membro-corpo {
-      grid-template-columns: 1fr;
-    }
   }
 
   .membro-foto :global(img),

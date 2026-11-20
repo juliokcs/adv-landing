@@ -1,0 +1,306 @@
+---
+/**
+ * Equipe do Institucional Premium: uma faixa azul-noite no meio da página,
+ * como o quadro societário de um relatório anual. Os sócios lado a lado na
+ * grade (três colunas cada), com retrato, OAB e área; os demais integrantes
+ * numa tabela de números tabulares (nome, cargo, atuação e OAB).
+ *
+ * Quem é sócio sai do cargo (`src/lib/equipe.ts`), o mesmo critério da linha
+ * de sócios do hero. A faixa repete o campo de cor do hero e quebra a sequência
+ * de seções em papel.
+ */
+import { Picture } from 'astro:assets';
+import fotos from 'virtual:adv/fotos';
+import Monograma from '../../../assinatura/Monograma.astro';
+import { gruposEquipe } from '../../../lib/equipe';
+import type { PropsSecao } from '../../tipos';
+
+type Props = PropsSecao;
+const { cliente, tema, id } = Astro.props;
+const { socios, demais } = gruposEquipe(cliente.equipe);
+const lista = (itens: string[] | undefined) =>
+  itens?.length ? new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(itens) : undefined;
+---
+<section id={id} class="equipe" aria-labelledby={`${id}-titulo`}>
+  <div class="grade">
+    <h2 id={`${id}-titulo`}>Equipe</h2>
+
+    {socios.length > 0 && (
+      <>
+        <p class="rotulo equipe-rotulo" id={`${id}-socios`}>{socios.length === 1 ? 'Sócio' : 'Sócios'}</p>
+        <ul class="socios" aria-labelledby={`${id}-socios`}>
+          {socios.map((p) => {
+            const imagem = p.foto && fotos[p.foto.arquivo];
+            const areas = lista(p.areas);
+            return (
+              <li class="socio">
+                <div class="socio-foto">
+                  {imagem && p.foto ? (
+                    <Picture
+                      src={imagem}
+                      alt={p.foto.alt}
+                      formats={['avif', 'webp']}
+                      widths={[240, 360, 480, 640]}
+                      sizes="(max-width: 40rem) 6rem, (max-width: 56rem) 45vw, 18rem"
+                    />
+                  ) : (
+                    <div class="socio-sem-foto">
+                      <Monograma nome={p.nome} estilo={tema.monograma} />
+                    </div>
+                  )}
+                </div>
+                <h3>{p.nome}</h3>
+                <p class="socio-cargo">{p.cargo}</p>
+                {p.oab && <p class="socio-oab">OAB/{p.oab.uf} {p.oab.numero}</p>}
+                {areas && <p class="socio-areas">{areas}</p>}
+                {p.formacao && <p class="socio-detalhe">{p.formacao}</p>}
+                {p.bio && <p class="socio-detalhe">{p.bio}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    )}
+
+    {demais.length > 0 && (
+      <table class="equipe-tabela" role="table">
+        <caption class="rotulo equipe-rotulo">Advogados e equipe</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Nome</th>
+            <th role="columnheader" scope="col">Cargo</th>
+            <th role="columnheader" scope="col">Atuação</th>
+            <th role="columnheader" scope="col">OAB</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {demais.map((p) => (
+            <tr role="row">
+              <th role="rowheader" scope="row">{p.nome}</th>
+              <td role="cell" class="tabela-cargo">{p.cargo}</td>
+              <td role="cell" class="tabela-areas">{lista(p.areas) ?? '—'}</td>
+              <td role="cell" class="tabela-oab">{p.oab ? `${p.oab.uf} ${p.oab.numero}` : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </div>
+</section>
+
+<style>
+  /* O campo azul-noite do hero; texto e fios claros, como lá. */
+  .equipe {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+    --suave: color-mix(in oklab, var(--cor-sobre-primaria) 74%, var(--cor-primaria));
+    --foco-cor: var(--cor-sobre-primaria);
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    font-size: var(--texto-titulo-2);
+  }
+
+  .equipe-rotulo {
+    grid-column: 1 / -1;
+    margin-block-start: clamp(2.5rem, 6vw, 4rem);
+    padding-block-end: 1rem;
+    border-block-end: var(--fio);
+    color: var(--suave);
+    text-align: start;
+  }
+
+  /* --- Sócios: três colunas da grade cada ---------------------------------- */
+
+  .socios {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: clamp(2.5rem, 5vw, 3.5rem);
+    margin-block-start: 2rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .socio {
+    grid-column: span 3;
+  }
+
+  .socio-foto :global(img),
+  .socio-sem-foto {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .socio-sem-foto {
+    display: grid;
+    place-items: center;
+    background: color-mix(in oklab, var(--cor-sobre-primaria) 8%, transparent);
+  }
+
+  .socio-sem-foto :global(.monograma) {
+    inline-size: 40%;
+  }
+
+  h3 {
+    margin-block-start: 1.25rem;
+    font-size: var(--texto-titulo-3);
+  }
+
+  .socio-cargo,
+  .socio-detalhe {
+    color: var(--suave);
+  }
+
+  .socio-cargo {
+    margin-block-start: 0.25rem;
+  }
+
+  .socio-oab,
+  .socio-areas {
+    font-size: var(--texto-pequeno);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .socio-oab {
+    margin-block-start: 1rem;
+    padding-block-start: 0.75rem;
+    border-block-start: var(--fio);
+    font-weight: 600;
+  }
+
+  .socio-areas {
+    margin-block-start: 0.25rem;
+  }
+
+  .socio-detalhe {
+    margin-block-start: 0.75rem;
+    font-size: var(--texto-pequeno);
+  }
+
+  /* --- Demais: tabela tabular ------------------------------------------------ */
+
+  .equipe-tabela {
+    grid-column: 1 / -1;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .equipe-tabela caption {
+    caption-side: top;
+  }
+
+  thead th {
+    padding-block: 1rem 0.75rem;
+    font-size: var(--texto-rotulo);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--suave);
+    text-align: start;
+  }
+
+  tbody tr {
+    border-block-start: var(--fio);
+  }
+
+  tbody th,
+  tbody td {
+    padding-block: 1rem;
+    padding-inline-end: var(--grade-vao);
+    text-align: start;
+    vertical-align: baseline;
+  }
+
+  tbody th {
+    font-weight: 500;
+  }
+
+  .tabela-cargo,
+  .tabela-areas {
+    color: var(--suave);
+  }
+
+  thead th:last-child,
+  tbody .tabela-oab {
+    padding-inline-end: 0;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 56rem) {
+    .socio {
+      grid-column: span 6;
+    }
+  }
+
+  /* Estreito: cada linha vira um bloco (nome e OAB, depois cargo e atuação). */
+  @media (max-width: 40rem) {
+    /* Retrato em miniatura ao lado do nome: quatro fotos em largura total alongariam demais. */
+    .socio {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 6rem minmax(0, 1fr);
+      column-gap: 1.25rem;
+      align-content: start;
+    }
+
+    .socio > * {
+      grid-column: 2;
+    }
+
+    .socio > .socio-foto {
+      grid-column: 1;
+      grid-row: 1 / span 6;
+    }
+
+    h3 {
+      margin-block-start: 0;
+    }
+
+    .equipe-tabela,
+    .equipe-tabela tbody {
+      display: block;
+    }
+
+    .equipe-tabela caption {
+      display: block;
+    }
+
+    thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.25rem 1rem;
+      padding-block: 1rem;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0;
+    }
+
+    .tabela-oab {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .tabela-cargo,
+    .tabela-areas {
+      grid-column: 1 / -1;
+      font-size: var(--texto-pequeno);
+    }
+  }
+</style>

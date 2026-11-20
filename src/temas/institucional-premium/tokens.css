@@ -4,6 +4,7 @@
  * Azul-noite como campo de cor no hero; no resto, papel frio e tinta azulada.
  * Grade de 12 colunas rígida: todo bloco começa e termina numa coluna, com fios finos marcando as divisões.
  * Um gesto: os números da trajetória contam até o valor e a linha de sócios se estende sob a tese.
+ * Equipe tem variante própria (secoes/equipe.astro): faixa azul-noite, sócios na grade e tabela tabular.
  */
 
 @layer tema {
@@ -56,13 +57,6 @@
     --etapas-traco: 2px solid var(--cor-primaria);
     --diferenciais-traco: var(--fio);
     --diferenciais-marcador-cor: var(--cor-primaria);
-
-    /* Equipe: sócios em cartão largo com régua azul-noite, foto ao lado do texto; demais em grade compacta. */
-    --equipe-socio-largura-min: 34rem;
-    --equipe-socio-colunas: minmax(0, 2fr) minmax(0, 3fr);
-    --equipe-socio-topo: 2px solid var(--cor-primaria);
-    --equipe-socio-respiro: 1.5rem 0 0;
-    --equipe-largura-min: 13rem;
 
     /* Perguntas: fio da grade e marca azul-noite. */
     --faq-traco: var(--fio);
