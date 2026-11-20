@@ -2,8 +2,9 @@
 /**
  * Seção "Diferenciais": fatos sobre a forma de trabalho (canais, prazos de
  * retorno, atendimento remoto), sem superlativo nem comparação com outros
- * escritórios. O título fica na coluna da esquerda e os itens, em duas colunas
- * à direita; abaixo de 56rem, tudo empilha.
+ * escritórios. O título fica na coluna da esquerda e os itens, numa lista de
+ * uma coluna à direita, para que nenhuma quantidade de itens deixe célula vazia
+ * na grade; abaixo de 56rem, tudo empilha.
  *
  * A estrutura é a mesma nos quatro temas; fio, marcador e superfície vêm dos
  * tokens `--diferenciais-*` do `tokens.css` de cada tema.
@@ -41,8 +42,7 @@ const { cliente, id } = Astro.props;
   .diferenciais-lista {
     grid-column: 7 / -1;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: clamp(1.75rem, 4vw, 2.5rem) var(--grade-vao);
+    gap: clamp(1.75rem, 4vw, 2.5rem);
     padding: 0;
     list-style: none;
   }
