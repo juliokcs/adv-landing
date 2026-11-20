@@ -21,8 +21,6 @@ const contato = cliente.secoes.includes('contato')
 ---
 <section id={id} class="hero" aria-labelledby={`${id}-titulo`}>
   <div class="grade hero-grade">
-    <p class="hero-identidade">OAB/{oab.uf} {oab.numero}</p>
-
     <h1 id={`${id}-titulo`} class="hero-tese" data-tese>
       {palavras.map((p, i) => (
         <>
@@ -40,6 +38,7 @@ const contato = cliente.secoes.includes('contato')
         <a class="botao botao-primario" href={hrefWhatsapp(cliente.whatsapp, cliente.mensagemWhatsapp)}>Conversar pelo WhatsApp</a>
         <a class="botao botao-secundario" href={contato.href}>{contato.texto}</a>
       </div>
+      <p class="hero-identidade">{cliente.nome} · OAB/{oab.uf} {oab.numero}</p>
     </div>
   </div>
 </section>
@@ -58,13 +57,13 @@ const contato = cliente.secoes.includes('contato')
   }
 
   .hero-grade {
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: 1fr auto;
     row-gap: clamp(2rem, 5vh, 3.5rem);
   }
 
+  /* Nome e OAB fecham o bloco de apoio, junto das ações, e não soltos num canto. */
   .hero-identidade {
-    grid-column: 1 / -1;
-    justify-self: end;
+    margin-block-start: clamp(2rem, 5vh, 3rem);
     font-size: var(--texto-pequeno);
     color: var(--cor-texto-suave);
   }
