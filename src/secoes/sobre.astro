@@ -8,8 +8,9 @@
  * A estrutura é a mesma nos quatro temas; traço, marcador e tipografia da
  * linha do tempo vêm dos tokens `--sobre-*` do `tokens.css` de cada tema.
  *
- * Com foto no `cliente.json`, ela abre a coluna da biografia: o retrato, ou a
- * foto do escritório quando o hero do tema já mostra o retrato.
+ * Com foto no `cliente.json`, ela vem logo abaixo do título, antes da
+ * biografia: o retrato, ou a foto do escritório quando o hero do tema já
+ * mostra o retrato. O título abre a coluna para alinhar com "Trajetória".
  */
 import { Picture } from 'astro:assets';
 import fotos from 'virtual:adv/fotos';
@@ -29,6 +30,7 @@ const imagem = foto && fotos[foto.arquivo];
 <section id={id} class="sobre" aria-labelledby={`${id}-titulo`}>
   <div class="grade sobre-grade">
     <div class="sobre-texto">
+      <h2 id={`${id}-titulo`}>Sobre</h2>
       {imagem && foto && (
         <div class="sobre-foto">
           <Picture
@@ -40,7 +42,6 @@ const imagem = foto && fotos[foto.arquivo];
           />
         </div>
       )}
-      <h2 id={`${id}-titulo`}>Sobre</h2>
       <p class="sobre-bio">{cliente.bio}</p>
 
       {tempo && (
@@ -109,7 +110,7 @@ const imagem = foto && fotos[foto.arquivo];
 
   .sobre-foto {
     max-inline-size: 26rem;
-    margin-block-end: clamp(2rem, 5vw, 3rem);
+    margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
   }
 
   .sobre-foto :global(img) {
