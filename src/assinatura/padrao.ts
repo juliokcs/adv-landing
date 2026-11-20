@@ -36,14 +36,25 @@ export function gerarPadrao(nome: string, familia: FamiliaPadrao): Padrao {
   const h = hashNome(nome);
 
   if (familia === 'filetes') {
-    // Pautas horizontais, como régua de página editorial; simples ou duplas.
+    // Fios de página editorial: pauta horizontal, colunas de texto ou hachura
+    // de gravura; simples ou duplos (a hachura é sempre simples).
     const passo = escolher([20, 28, 36], h, 0);
     const duplo = escolher([false, true], h, 1);
-    const largura = 40;
-    const y = passo / 2;
-    let d = `M-1 ${y}H${largura + 1}`;
-    if (duplo) d += `M-1 ${y + 3}H${largura + 1}`;
-    return { familia, largura, altura: passo, d, espessura: escolher([0.75, 1], h, 2) };
+    const espessura = escolher([0.75, 1], h, 2);
+    const orientacao = escolher(['pauta', 'coluna', 'hachura'] as const, h, 4);
+    const meio = passo / 2;
+    if (orientacao === 'hachura') {
+      // Diagonais a 45° (x + y = 0, passo, 2·passo); as dos cantos emendam os ladrilhos.
+      const d = [0, passo, 2 * passo].map((c) => `M${c + 1} -1L-1 ${c + 1}`).join('');
+      return { familia, largura: passo, altura: passo, d, espessura };
+    }
+    const comprimento = 40;
+    let d = `M-1 ${meio}H${comprimento + 1}`;
+    if (duplo) d += `M-1 ${meio + 3}H${comprimento + 1}`;
+    if (orientacao === 'pauta') return { familia, largura: comprimento, altura: passo, d, espessura };
+    d = `M${meio} -1V${comprimento + 1}`;
+    if (duplo) d += `M${meio + 3} -1V${comprimento + 1}`;
+    return { familia, largura: passo, altura: comprimento, d, espessura };
   }
 
   if (familia === 'grade') {

@@ -1,14 +1,15 @@
 ---
 /**
- * Hero do Clássico Editorial: abertura de revista. O monograma ocupa a coluna
- * de margem e se desenha traço a traço (só CSS, zero JS); a tese em display
- * serifado ocupa as colunas de texto, e o colofão fecha a página com nome e
- * OAB, obrigatórios pelo Provimento 205/2021.
+ * Hero do Clássico Editorial: abertura de revista. O monograma se desenha
+ * traço a traço (só CSS, zero JS) ao lado ou acima da tese em display
+ * serifado, conforme a composição que o nome escolhe (`composicao.ts`), e o
+ * colofão fecha a página com nome e OAB, obrigatórios pelo Provimento 205/2021.
  */
 import Monograma from '../../../assinatura/Monograma.astro';
 import Padrao from '../../../assinatura/Padrao.astro';
 import { hrefWhatsapp } from '../../../lib/contato';
 import type { PropsSecao } from '../../tipos';
+import { composicaoDoHero } from '../composicao';
 
 type Props = PropsSecao;
 const { cliente, tema, id } = Astro.props;
@@ -20,7 +21,7 @@ const contato = cliente.secoes.includes('contato')
   ? { href: '#contato', texto: 'Enviar uma mensagem' }
   : { href: `mailto:${cliente.email}`, texto: 'Escrever um e-mail' };
 ---
-<section id={id} class="hero" aria-labelledby={`${id}-titulo`}>
+<section id={id} class="hero" data-composicao={composicaoDoHero(cliente.nome)} aria-labelledby={`${id}-titulo`}>
   <Padrao nome={cliente.nome} familia={tema.padrao} />
   <div class="grade hero-grade">
     <div class="hero-monograma">
@@ -101,6 +102,44 @@ const contato = cliente.secoes.includes('contato')
     margin-block-start: 2.5rem;
   }
 
+  /* Espelho: tese nas colunas da esquerda, monograma na margem da direita. */
+  [data-composicao='espelho'] .hero-texto {
+    grid-row: 1;
+    grid-column: 1 / span 7;
+  }
+
+  [data-composicao='espelho'] .hero-monograma {
+    grid-row: 1;
+    grid-column: 9 / -1;
+    justify-self: end;
+  }
+
+  /* Frontispício: monograma pequeno ao alto e tese centrada, como folha de rosto. */
+  [data-composicao='frontispicio'] .hero-grade {
+    grid-template-rows: auto 1fr auto;
+  }
+
+  [data-composicao='frontispicio'] .hero-monograma {
+    grid-column: 1 / -1;
+    justify-self: center;
+    align-self: end;
+    max-inline-size: 9rem;
+  }
+
+  [data-composicao='frontispicio'] .hero-texto {
+    grid-column: 2 / -2;
+    align-self: start;
+    text-align: center;
+  }
+
+  [data-composicao='frontispicio'] :is(h1, .hero-areas) {
+    margin-inline: auto;
+  }
+
+  [data-composicao='frontispicio'] .hero-acoes {
+    justify-content: center;
+  }
+
   .hero-colofao {
     grid-column: 1 / -1;
     display: grid;
@@ -136,6 +175,18 @@ const contato = cliente.secoes.includes('contato')
     .hero-texto {
       grid-column: 1 / -1;
       align-self: start;
+    }
+
+    /* No estreito as três empilham monograma e tese; a composição só alinha. */
+    [data-composicao] .hero-monograma {
+      grid-row: auto;
+      grid-column: 1 / -1;
+      max-inline-size: 8.5rem;
+    }
+
+    [data-composicao] .hero-texto {
+      grid-row: auto;
+      grid-column: 1 / -1;
     }
 
     .hero-colofao {
