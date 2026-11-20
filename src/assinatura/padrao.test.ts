@@ -21,6 +21,16 @@ describe('gerarPadrao', () => {
     }
   });
 
+  it('filetes variam a orientação com o nome: pauta, coluna ou hachura', () => {
+    const formas = new Set(
+      [...NOMES, 'Helena Vasconcelos Prado', 'Rui Barros', 'Ana Souza'].map((n) => {
+        const { d } = gerarPadrao(n, 'filetes');
+        return d.includes('L') ? 'hachura' : d.includes('V') ? 'coluna' : 'pauta';
+      }),
+    );
+    expect(formas.size).toBe(3);
+  });
+
   it('as famílias diferem entre si para o mesmo nome', () => {
     expect(new Set(FAMILIAS_PADRAO.map((f) => padraoSvg('Marina Teles', f))).size).toBe(4);
   });

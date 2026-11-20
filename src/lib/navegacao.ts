@@ -16,7 +16,7 @@ const ROTULOS = {
   sobre: 'Sobre',
   areas: 'Atuação',
   'como-funciona': 'Como funciona',
-  diferenciais: 'Diferenciais',
+  diferenciais: 'Forma de trabalho',
   equipe: 'Equipe',
   artigos: 'Artigos',
   faq: 'Dúvidas',

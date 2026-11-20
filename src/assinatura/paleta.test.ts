@@ -132,6 +132,19 @@ describe('gerarPaleta', () => {
     expect(new Set(matizes.map(Math.round)).size).toBeGreaterThan(1);
   });
 
+  it('com tintas, o destaque fica a até 6° de uma delas e nomes diferentes caem em tintas diferentes', () => {
+    const tintas = [22, 82, 158, 255];
+    const tokens = { ...TEMAS.claro!, destaque: { l: 0.6, c: 0.1, tintas } };
+    const nomes = ['Marina Teles', 'João Pedro Lima', 'Ana Souza', 'Carlos Eduardo Ramos', 'Helena Prado', 'Rui Barros'];
+    const escolhidas = nomes.map((nome) => {
+      const h = hexParaOklch(gerarPaleta({ nome }, tokens)['--cor-destaque']).h;
+      const tinta = tintas.find((t) => Math.abs(((h - t + 540) % 360) - 180) <= 7);
+      expect(tinta, `matiz ${h} de ${nome}`).toBeDefined();
+      return tinta;
+    });
+    expect(new Set(escolhidas).size).toBeGreaterThan(1);
+  });
+
   it('fundo do tema é preservado; texto fraco do tema é corrigido', () => {
     const p = gerarPaleta({ nome: 'Marina Teles' }, TEMAS.fraco!);
     expect(p['--cor-fundo']).toBe('#ffffff');

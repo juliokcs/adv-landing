@@ -1,0 +1,85 @@
+{
+  "tema": "classico-editorial",
+  "site": "https://tomasreis.example",
+  "nome": "Tomás Bittencourt Reis",
+  "oab": { "numero": "41.207", "uf": "PE" },
+  "bio": "Advogado inscrito na OAB/PE desde 2012. Atua em direito imobiliário e em inventários e sucessões, assuntos que costumam chegar juntos: o imóvel herdado que precisa ser regularizado, a partilha entre irmãos, a compra de um bem ainda em nome de quem já faleceu.",
+  "manifesto": "Cada imóvel tem uma história registrada; o trabalho começa por lê-la inteira.",
+  "areas": [
+    {
+      "titulo": "Direito Imobiliário",
+      "resumo": "Compra e venda, regularização de matrícula, usucapião e contratos de locação.",
+      "descricao": "Análise da matrícula e das certidões antes da compra, redação e revisão de contratos de compra e venda e de locação, regularização de imóveis sem escritura e pedidos de usucapião, judiciais ou em cartório."
+    },
+    {
+      "titulo": "Inventário e Sucessões",
+      "resumo": "Inventários em cartório ou na Justiça, partilha de bens e planejamento sucessório.",
+      "descricao": "Levantamento dos bens e das dívidas, cálculo do imposto de transmissão, inventário extrajudicial quando todos os herdeiros estão de acordo, inventário judicial quando não estão, e testamentos e doações em vida."
+    }
+  ],
+  "formacao": [
+    { "curso": "Bacharelado em Direito", "instituicao": "Universidade Federal de Pernambuco", "ano": 2011 },
+    { "curso": "Especialização em Direito Notarial e Registral", "instituicao": "Universidade Católica de Pernambuco", "ano": 2015 }
+  ],
+  "trajetoria": [
+    { "ano": 2012, "texto": "Inscrição na OAB/PE." },
+    { "ano": 2015, "texto": "Especialização em Direito Notarial e Registral." },
+    { "ano": 2019, "texto": "Abertura do escritório no bairro da Boa Vista, no Recife." }
+  ],
+  "etapas": [
+    { "titulo": "Primeiro contato", "texto": "Você conta qual é o imóvel ou o inventário em questão, e o escritório indica quais documentos trazer para a primeira reunião." },
+    { "titulo": "Levantamento", "texto": "Matrícula, certidões e documentos pessoais são reunidos e conferidos, para saber exatamente em que situação o bem está." },
+    { "titulo": "Caminho e custos", "texto": "As alternativas são apresentadas por escrito, com os prazos, os impostos e as taxas de cartório de cada uma." },
+    { "titulo": "Registro", "texto": "O escritório acompanha cada ato até o registro final na matrícula ou a homologação da partilha." }
+  ],
+  "diferenciais": [
+    { "titulo": "Conferência das certidões", "texto": "Antes de qualquer assinatura, a matrícula e as certidões do imóvel e das partes são lidas e explicadas." },
+    { "titulo": "Herdeiros informados", "texto": "Em inventários, todos os herdeiros recebem as mesmas informações, por escrito, a cada etapa." },
+    { "titulo": "Atendimento presencial e remoto", "texto": "Reuniões no escritório, no Recife, ou por videochamada, para herdeiros que moram em outras cidades." },
+    { "titulo": "Sigilo profissional", "texto": "Questões de família e de patrimônio ficam protegidas pelo sigilo previsto no Estatuto da Advocacia." }
+  ],
+  "fotos": {},
+  "cores": {},
+  "endereco": {
+    "logradouro": "Rua da Aurora",
+    "numero": "325",
+    "complemento": "sala 708",
+    "bairro": "Boa Vista",
+    "cidade": "Recife",
+    "uf": "PE",
+    "cep": "50050-000"
+  },
+  "horario": "Segunda a sexta, das 8h30 às 17h30, com hora marcada",
+  "email": "contato@tomasreis.example",
+  "telefone": "(81) 3000-0000",
+  "whatsapp": "5581900000000",
+  "web3forms": "00000000-0000-4000-8000-000000000000",
+  "redes": {
+    "linkedin": "https://www.linkedin.com/in/exemplo"
+  },
+  "depoimentos": { "ativo": false, "itens": [] },
+  "faq": [
+    {
+      "pergunta": "Todo inventário precisa passar pela Justiça?",
+      "resposta": "Não. Quando todos os herdeiros são maiores, capazes e estão de acordo com a partilha, o inventário pode ser feito em cartório, por escritura pública, com a assistência de advogado."
+    },
+    {
+      "pergunta": "Existe prazo para abrir o inventário?",
+      "resposta": "Sim. A lei prevê a abertura em até dois meses do falecimento. Fora desse prazo, a legislação estadual costuma aplicar multa sobre o imposto de transmissão."
+    },
+    {
+      "pergunta": "Posso vender um imóvel que ainda está no nome de quem faleceu?",
+      "resposta": "A venda definitiva depende do inventário. Em alguns casos, é possível pedir autorização para vender no curso do inventário, o que precisa ser avaliado conforme a situação."
+    },
+    {
+      "pergunta": "O que é a matrícula do imóvel?",
+      "resposta": "É o registro do imóvel no cartório de registro de imóveis. Ela mostra quem é o proprietário, as vendas anteriores e eventuais ônus, como hipoteca ou penhora."
+    },
+    {
+      "pergunta": "O atendimento pode ser feito à distância?",
+      "resposta": "Sim. Reuniões podem ocorrer por videochamada, e documentos podem ser enviados em formato digital."
+    }
+  ],
+  "equipe": [],
+  "secoes": ["hero", "manifesto", "sobre", "areas", "como-funciona", "diferenciais", "artigos", "faq", "localizacao", "contato"]
+}
