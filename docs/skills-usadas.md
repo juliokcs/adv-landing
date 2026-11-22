@@ -2,7 +2,7 @@
 
 Levantamento feito em 2026-11-18. Fontes: usuário (`~/.claude/skills`), plugins (`superpowers`, `frontend-design`, `claude-seo`, `marketing-skills`, `anthropic-skills`) e nativas do Claude Code. Skill própria do projeto: `nova-landing-advogado` (`.claude/skills/`), que leva um briefing em texto ou planilha até o site buildado, com lint OAB e screenshots.
 
-Legenda: ✅ usar · ➖ opcional/pontual · ❌ não se aplica
+Legenda: ✅ usar · ➖ opcional/pontual · ❌ não se aplica. As tabelas abaixo são o plano de 2026-11-18; o uso real está em [Fechamento](#fechamento-2026-11-22).
 
 ## Design e frontend
 | Skill | Uso | Etapa / motivo |
@@ -79,3 +79,46 @@ Legenda: ✅ usar · ➖ opcional/pontual · ❌ não se aplica
 | loop, schedule | Nenhuma tarefa recorrente. |
 | init | O `CLAUDE.md` é escrito à mão, curto, por exigência do briefing. |
 | plugin-authoring, deep-research, google-workspace, import-memory, morning | Não relacionadas. |
+
+## Fechamento (2026-11-22)
+
+### Uso real
+
+Levantado nas transcrições das sessões do Claude Code deste repositório: cada chamada de skill atribuída à issue em andamento. Sessões cujas transcrições não existem mais ficam de fora, então uma skill pode ter sido usada em mais issues do que as listadas.
+
+| Skill | Usada em | Observação |
+|---|---|---|
+| frontend-design | #5, #11, #16, #18, #41, #95 | Monograma, contrato de tema, cabeçalho, Áreas, prova de unicidade e composições próprias de Clássico e Minimal. |
+| design-taste-frontend | #12, #37 | Direção do Clássico Editorial e revisão de diretor de arte. |
+| ui-ux-pro-max | #9 | Presets de movimento. |
+| superpowers:test-driven-development | #5, #10, #11, #28 | Monograma, `novo-cliente`, registro de temas e lint OAB. |
+| playwright-cli | #30, #36 | Banner LGPD e script de screenshots. |
+| claude-in-chrome | #32, #35 | Revisão no navegador das demos 1 e 4. |
+| anthropic-skills:xlsx | #46 | Planilha de briefing. |
+| anthropic-skills:docx | #47, #110 | Guia de Marca e item de tema exclusivo na proposta (validação XSD). |
+| superpowers:writing-skills | #49 | Skill `nova-landing-advogado`. |
+| superpowers:using-superpowers, caveman | Toda sessão | Carregadas pelo hook de início de sessão, não pela ferramenta de skills. |
+
+Planejadas e não invocadas como skill (o trabalho foi feito, sem carregar a skill):
+
+- **claude-seo:seo-schema, seo-local, seo-sitemap, seo-technical, seo-performance, seo-images** (#31, #42): JSON-LD, sitemap e robots seguiram a documentação do schema.org e do Astro; o Lighthouse CI (`npm run lighthouse`) mede o resultado, hoje 99–100 nas quatro categorias.
+- **web-design-guidelines** (#37–#40, #43): a auditoria AA virou teste automatizado (`npm run a11y`, axe-core, teclado e movimento reduzido).
+- **marketing-skills:copywriting, copy-editing, content-humanizer, form-cro, brand-guidelines, pricing-strategy** (#25, #27, #29, #32–#35, #47, #48, #110): a copy foi escrita e revisada contra o `docs/checklist-oab.md` e o lint OAB, que é o filtro que importa para advocacia.
+- **anthropic-skills:pdf** (#47): o PDF do Guia sai do renderizador próprio em `scripts/documentos/`.
+- **anthropic-skills:skill-creator** (#49): substituída por `superpowers:writing-skills`, que cobre o mesmo processo.
+- **superpowers:brainstorming, verification-before-completion, systematic-debugging, finishing-a-development-branch**: o ciclo issue → branch → `npm run check` → PR → comentário cumpriu o papel, sem carregar as skills.
+- **simplify, security-review, run, requesting-code-review, anthropic-skills:built-in-browser**: não foram necessárias.
+
+### Entregáveis do briefing
+
+- [x] Projeto rodando com 4 clientes fictícios, um por tema, cada um com assinatura única: `helena-prado` (Clássico Editorial), `livia-saraiva` (Contemporâneo Minimal), `bastos-arruda-lemos` (Institucional Premium), `marina-tavares` (Humano e Próximo). `npm run build:todos` gera os seis clientes (com `exemplo` e `tomas-reis`, só de teste).
+- [x] `README.md` com cliente novo, troca de tema, build e deploy; tema novo em `docs/temas.md`.
+- [x] `docs/skills-usadas.md`, `docs/checklist-oab.md`, `docs/decisoes.md`.
+- [x] Guia de Marca e Uso em PDF e DOCX (`docs/entregaveis/guia-de-marca.*`), regerado com os screenshots atuais.
+- [x] Proposta comercial modelo (`docs/entregaveis/proposta-comercial.docx`), com item de tema exclusivo.
+- [x] Planilha de briefing (`docs/entregaveis/briefing-cliente.xlsx`).
+- [x] Skill de projeto `nova-landing-advogado` (`.claude/skills/`).
+- [x] Screenshots desktop e mobile de cada demo em `docs/screenshots/`.
+- [x] Lighthouse ≥ 95 nas quatro categorias (`npm run lighthouse`: 99–100 em 13 páginas das 4 demos).
+- [x] WCAG AA (`npm run a11y`: 45 testes) e lint OAB sem erros (`npm run check`).
+- [ ] Formulário com envio real nas demos: depende da access key do Web3Forms (#87).
