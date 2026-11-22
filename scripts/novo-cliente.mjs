@@ -1,17 +1,41 @@
 #!/usr/bin/env node
 // Cria clientes/<slug>/ a partir de perguntas de briefing, já validado pelo schema.
 //   npm run novo-cliente
+//   npm run novo-cliente -- --de-planilha <arquivo.xlsx>   lê a planilha de briefing preenchida
 // Enter aceita a sugestão entre colchetes. Ctrl+C cancela sem gravar nada.
 // A lógica fica em src/lib/novo-cliente.ts (Node 22.18+ executa o TypeScript direto).
 import { stdin, stdout } from 'node:process';
 import { createInterface } from 'node:readline/promises';
 import { entrevistar, salvarCliente } from '../src/lib/novo-cliente.ts';
+import { importarPlanilha } from '../src/lib/planilha.ts';
+import { ErroCliente } from '../src/lib/schema.ts';
 
 const RAIZ = 'clientes';
 
-if (process.argv.includes('--de-planilha')) {
-  console.error('--de-planilha ainda não está disponível (ver issue #46).');
-  process.exit(1);
+function concluir(slug, arquivo) {
+  console.log(`
+Criado ${arquivo}.`);
+  console.log(`Revise os textos com docs/checklist-oab.md, coloque as fotos em ${RAIZ}/${slug}/fotos/ e rode:`);
+  console.log(`  CLIENTE=${slug} npm run dev`);
+}
+
+const indicePlanilha = process.argv.indexOf('--de-planilha');
+if (indicePlanilha !== -1) {
+  const planilha = process.argv[indicePlanilha + 1];
+  if (!planilha) {
+    console.error('Uso: npm run novo-cliente -- --de-planilha <arquivo.xlsx>');
+    process.exit(1);
+  }
+  try {
+    const { slug, cliente, avisos } = await importarPlanilha(planilha, { raiz: RAIZ });
+    for (const aviso of avisos) console.log(`  ! ${aviso}`);
+    concluir(slug, salvarCliente(slug, cliente, RAIZ));
+    process.exit(0);
+  } catch (erro) {
+    if (!(erro instanceof ErroCliente)) throw erro;
+    console.error(erro.message);
+    process.exit(1);
+  }
 }
 
 const rl = createInterface({ input: stdin, output: stdout });
