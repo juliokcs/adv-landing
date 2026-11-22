@@ -82,12 +82,12 @@ const blocos = [
       ['Artigos publicados na implantação', 'Não', 'Até [[3]]', 'Até [[5]]'],
       ['Seção de equipe e quadro de sócios', 'Não', 'Não', 'Sim'],
       ['Alterações mensais incluídas', '[[1]]', '[[3]]', '[[5]]'],
-      ['**Implantação (pagamento único)**', 'R$ [[valor]]', 'R$ [[valor]]', 'R$ [[valor]]'],
-      ['**Manutenção mensal**', 'R$ [[valor]]', 'R$ [[valor]]', 'R$ [[valor]]'],
+      ['**Implantação (pagamento único)**', 'R$ [[1.800]]', 'R$ [[3.200]]', 'R$ [[5.400]]'],
+      ['**Manutenção mensal**', 'R$ [[99]]', 'R$ [[169]]', 'R$ [[289]]'],
     ],
   },
   { tipo: 'p', texto: 'Pacote escolhido: [[Essencial, Profissional ou Escritório]].' },
-  { tipo: 'p', texto: 'Itens avulsos: artigo adicional, R$ [[valor]] por artigo; alteração além da franquia mensal, R$ [[valor]] por pedido; troca de tema, R$ [[valor]].' },
+  { tipo: 'p', texto: 'Itens avulsos: artigo adicional, R$ [[180]] por artigo; alteração além da franquia mensal, R$ [[90]] por pedido; troca de tema, R$ [[900]].' },
 
   { tipo: 'h1', texto: '5. Investimento e pagamento' },
   {
@@ -95,8 +95,8 @@ const blocos = [
     colunas: ['Item', 'Valor', 'Condição'],
     larguras: [0.4, 0.2, 0.4],
     linhas: [
-      ['Implantação', 'R$ [[valor]]', '[[50% no aceite e 50% na publicação]]'],
-      ['Manutenção mensal', 'R$ [[valor]]', 'A partir do mês seguinte à publicação, todo dia [[10]]'],
+      ['Implantação', 'R$ [[valor do pacote]]', '[[50% no aceite e 50% na publicação]]'],
+      ['Manutenção mensal', 'R$ [[valor do pacote]]', 'A partir do mês seguinte à publicação, todo dia [[10]]'],
       ['Forma de pagamento', '', '[[Pix ou boleto]]'],
     ],
   },
