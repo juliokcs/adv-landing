@@ -269,13 +269,19 @@ export function validarCampo(schema: z.ZodType, valor: unknown): string | undefi
   return resultado.success ? undefined : resultado.error.issues[0]?.message;
 }
 
+export type Problema = { caminho: string; mensagem: string };
+
+/** Valida os dados do cliente sem lançar: o resultado ou a lista de problemas, um por campo. */
+export function analisarCliente(dados: unknown): { cliente: Cliente; problemas?: never } | { cliente?: never; problemas: Problema[] } {
+  const resultado = clienteSchema.safeParse(dados, { error: mensagemPtBr });
+  if (resultado.success) return { cliente: resultado.data };
+  return { problemas: resultado.error.issues.map((issue) => ({ caminho: caminho(issue.path), mensagem: issue.message })) };
+}
+
 /** Valida os dados do cliente. Lança `ErroCliente` com uma linha por problema. */
 export function validarCliente(dados: unknown, origem = 'cliente.json'): Cliente {
-  const resultado = clienteSchema.safeParse(dados, { error: mensagemPtBr });
-  if (resultado.success) return resultado.data;
-  const linhas = resultado.error.issues.map((issue) => {
-    const onde = caminho(issue.path);
-    return `  - ${onde ? `${onde}: ` : ''}${issue.message}`;
-  });
+  const { cliente, problemas } = analisarCliente(dados);
+  if (cliente) return cliente;
+  const linhas = problemas.map(({ caminho: onde, mensagem }) => `  - ${onde ? `${onde}: ` : ''}${mensagem}`);
   throw new ErroCliente(`${origem} inválido:\n${linhas.join('\n')}`);
 }
