@@ -32,7 +32,7 @@ Mude o campo `tema` no `cliente.json` para um dos quatro nomes acima e rode o bu
 
 ## Cliente novo
 
-Há dois caminhos. Os dois terminam num `clientes/<slug>/cliente.json` já validado pelo schema (`src/lib/schema.ts`).
+Com o Claude Code, a skill do projeto `nova-landing-advogado` (`.claude/skills/`) faz o percurso inteiro a partir do briefing em texto ou da planilha: escolhe o tema, escreve o `cliente.json` dentro do checklist OAB, roda lint, build e screenshots e lista o que ficou pendente com o cliente. À mão, há dois caminhos. Os dois terminam num `clientes/<slug>/cliente.json` já validado pelo schema (`src/lib/schema.ts`).
 
 ### Pelo terminal
 
