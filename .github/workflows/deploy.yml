@@ -1,0 +1,93 @@
+# Builda e publica cada cliente no seu projeto do Cloudflare Pages.
+# - Manual (Actions → Deploy → Run workflow): um cliente pelo slug, ou "todos".
+# - Push na main: só os clientes afetados (pasta do cliente ou código compartilhado).
+# Só entra quem tem "cloudflare" (nome do projeto) no cliente.json. Passo a passo em docs/deploy.md.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      cliente:
+        description: 'Slug do cliente (pasta em clientes/) ou "todos"'
+        required: true
+        type: string
+
+# Um deploy por vez na main; um push novo não cancela o que já está publicando.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  planejar:
+    runs-on: ubuntu-latest
+    outputs:
+      alvos: ${{ steps.alvos.outputs.alvos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Escolher clientes
+        id: alvos
+        env:
+          EVENTO: ${{ github.event_name }}
+          CLIENTE: ${{ inputs.cliente }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            if [ "$CLIENTE" = "todos" ]; then node scripts/deploy-alvos.mjs --todos; else node scripts/deploy-alvos.mjs "$CLIENTE"; fi
+          else
+            node scripts/deploy-alvos.mjs --desde "$ANTES"
+          fi
+
+  publicar:
+    needs: planejar
+    if: needs.planejar.outputs.alvos != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        alvo: ${{ fromJSON(needs.planejar.outputs.alvos) }}
+    name: publicar ${{ matrix.alvo.slug }}
+    steps:
+      - name: Conferir secrets
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CONTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$CONTA" ]; then
+            echo "::error::Faltam os secrets CLOUDFLARE_API_TOKEN e/ou CLOUDFLARE_ACCOUNT_ID. Veja docs/deploy.md."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint OAB
+        run: node scripts/lint-oab.mjs ${{ matrix.alvo.slug }}
+      - name: Build
+        run: npm run build -- ${{ matrix.alvo.slug }}
+      - name: Criar o projeto no Cloudflare Pages, se ainda não existir
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJETO: ${{ matrix.alvo.projeto }}
+        # Falha também quando o projeto já existe; erro real de token aparece no passo seguinte.
+        run: npx --yes wrangler@4 pages project create "$PROJETO" --production-branch=main || true
+      - name: Publicar
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJETO: ${{ matrix.alvo.projeto }}
+          SLUG: ${{ matrix.alvo.slug }}
+        run: |
+          npx --yes wrangler@4 pages deploy "dist/$SLUG" --project-name="$PROJETO" --branch=main --commit-hash="$GITHUB_SHA"
