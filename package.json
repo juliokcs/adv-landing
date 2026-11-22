@@ -20,7 +20,8 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "a11y": "playwright test",
     "planilha": "node scripts/planilha-briefing.mjs",
-    "guia-de-marca": "node scripts/guia-de-marca.mjs"
+    "guia-de-marca": "node scripts/guia-de-marca.mjs",
+    "proposta": "node scripts/proposta-comercial.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
