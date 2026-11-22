@@ -1,0 +1,230 @@
+---
+/**
+ * "Sobre" do Clássico Editorial: o perfil como ensaio de revista. Uma coluna
+ * central de leitura, com capitular na biografia e o retrato como prancha com
+ * legenda; trajetória e formação fecham a página num colofão de duas colunas,
+ * com o ano em itálico correndo junto do texto. O tempo de trajetória entra
+ * como linha de assinatura, não como número de destaque.
+ *
+ * Mesmo conteúdo e mesma semântica da seção comum (`src/secoes/sobre.astro`);
+ * muda a composição.
+ */
+import { Picture } from 'astro:assets';
+import fotos from 'virtual:adv/fotos';
+import Movimento from '../../../movimento/Movimento.astro';
+import { tempoDeTrajetoria } from '../../../lib/trajetoria';
+import type { PropsSecao } from '../../tipos';
+
+type Props = PropsSecao;
+const { cliente, tema, id } = Astro.props;
+const { trajetoria, formacao } = cliente;
+
+const marcos = trajetoria.toSorted((a, b) => a.ano - b.ano);
+const tempo = tempoDeTrajetoria(trajetoria);
+const foto = (!tema.retratoNoHero && cliente.fotos.retrato) || cliente.fotos.escritorio;
+const imagem = foto && fotos[foto.arquivo];
+---
+<section id={id} class="sobre" aria-labelledby={`${id}-titulo`}>
+  <div class="grade">
+    <h2 id={`${id}-titulo`}>Sobre</h2>
+
+    <div class="ensaio">
+      {imagem && foto && (
+        <figure class="prancha">
+          <Picture
+            src={imagem}
+            alt={foto.alt}
+            formats={['avif', 'webp']}
+            widths={[240, 360, 480, 640]}
+            sizes="(max-width: 56rem) min(80vw, 20rem), 16rem"
+          />
+          <figcaption>{cliente.nome}</figcaption>
+        </figure>
+      )}
+      <p class="bio">{cliente.bio}</p>
+
+      {tempo && (
+        <p class="assinatura">
+          <span data-contador={tempo.anos}>{tempo.anos}</span>
+          {' '}{tempo.anos === 1 ? 'ano' : 'anos'} de trajetória, desde {tempo.desde}
+        </p>
+      )}
+    </div>
+
+    {(marcos.length > 0 || formacao.length > 0) && (
+      <div class="colofao">
+        {marcos.length > 0 && (
+          <div>
+            <h3 id={`${id}-trajetoria`}>Trajetória</h3>
+            <ol aria-labelledby={`${id}-trajetoria`}>
+              {marcos.map((m) => (
+                <li>
+                  <time datetime={String(m.ano)}>{m.ano}</time> {m.texto}
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {formacao.length > 0 && (
+          <div>
+            <h3 id={`${id}-formacao`}>Formação</h3>
+            <ul aria-labelledby={`${id}-formacao`}>
+              {formacao.map((f) => (
+                <li>
+                  <span class="curso">{f.curso}</span>
+                  <span class="instituicao">
+                    {f.instituicao}{f.ano && <>, <time datetime={String(f.ano)}>{f.ano}</time></>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    )}
+  </div>
+</section>
+{tempo && <Movimento />}
+
+<style>
+  .sobre {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    font-size: var(--texto-titulo-2);
+    text-align: center;
+  }
+
+  /* --- Ensaio: coluna central, prancha na margem ----------------------------- */
+
+  .ensaio {
+    grid-column: 3 / span 8;
+    margin-block-start: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .prancha {
+    float: inline-start;
+    inline-size: 16rem;
+    margin: 0.4rem clamp(1.5rem, 3vw, 2.5rem) 1.5rem calc(-1 * clamp(0rem, 8vw, 8rem));
+  }
+
+  .prancha :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: var(--sobre-foto-foco, 50% 25%);
+    filter: var(--sobre-foto-filtro, none);
+  }
+
+  figcaption {
+    margin-block-start: 0.625rem;
+    padding-block-start: 0.5rem;
+    border-block-start: var(--sobre-traco);
+    color: var(--cor-texto-suave);
+    font-size: var(--texto-pequeno);
+    font-style: italic;
+  }
+
+  .bio {
+    font-size: var(--texto-medio);
+    line-height: 1.7;
+    hyphens: auto;
+    text-align: justify;
+    text-wrap: pretty;
+  }
+
+  /* Capitular de três linhas, na tinta do destaque. */
+  .bio::first-letter {
+    float: inline-start;
+    margin: 0.06em 0.12em 0 0;
+    color: var(--cor-destaque);
+    font-family: var(--fonte-titulo);
+    font-size: calc(3 * 1.7em);
+    font-weight: 500;
+    line-height: 0.8;
+  }
+
+  .assinatura {
+    clear: both;
+    padding-block-start: clamp(2rem, 4vw, 2.5rem);
+    color: var(--cor-texto-suave);
+    font-style: italic;
+    text-align: end;
+  }
+
+  .assinatura span {
+    color: var(--sobre-numero-cor, var(--cor-texto));
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-titulo-2);
+    font-style: normal;
+    font-variant-numeric: lining-nums;
+    line-height: 1;
+  }
+
+  /* --- Colofão: trajetória e formação lado a lado ---------------------------- */
+
+  .colofao {
+    grid-column: 3 / span 8;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+    margin-block-start: clamp(3rem, 7vw, 5rem);
+    padding-block-start: clamp(2rem, 4vw, 3rem);
+    border-block-start: var(--sobre-traco);
+  }
+
+  h3 {
+    font-size: var(--texto-titulo-3);
+    font-style: italic;
+  }
+
+  ol,
+  ul {
+    margin-block-start: 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-block-start: 0.875rem;
+  }
+
+  ol time {
+    margin-inline-end: 0.35em;
+    color: var(--cor-destaque);
+    font-family: var(--fonte-titulo);
+    font-size: 1.15em;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  .curso {
+    display: block;
+    font-weight: 600;
+  }
+
+  .instituicao {
+    color: var(--cor-texto-suave);
+  }
+
+  @media (max-width: 56rem) {
+    .ensaio,
+    .colofao {
+      grid-column: 1 / -1;
+    }
+
+    .prancha {
+      float: none;
+      inline-size: min(80vw, 20rem);
+      margin: 0 auto 2rem;
+    }
+
+    .bio {
+      text-align: start;
+    }
+  }
+</style>

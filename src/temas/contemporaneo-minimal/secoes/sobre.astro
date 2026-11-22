@@ -1,0 +1,219 @@
+---
+/**
+ * "Sobre" do Contemporâneo Minimal: um cartaz. O tempo de trajetória, em escala
+ * de cartaz, ancora a esquerda; biografia e retrato ficam nas colunas da
+ * direita, o mesmo deslocamento do hero. Trajetória e formação correm na
+ * horizontal, um item por coluna sob a régua do tema.
+ *
+ * Mesmo conteúdo e mesma semântica da seção comum (`src/secoes/sobre.astro`);
+ * muda a composição. Sem trajetória, a biografia sobe para a esquerda.
+ */
+import { Picture } from 'astro:assets';
+import fotos from 'virtual:adv/fotos';
+import Movimento from '../../../movimento/Movimento.astro';
+import { tempoDeTrajetoria } from '../../../lib/trajetoria';
+import type { PropsSecao } from '../../tipos';
+
+type Props = PropsSecao;
+const { cliente, tema, id } = Astro.props;
+const { trajetoria, formacao } = cliente;
+
+const marcos = trajetoria.toSorted((a, b) => a.ano - b.ano);
+const tempo = tempoDeTrajetoria(trajetoria);
+const foto = (!tema.retratoNoHero && cliente.fotos.retrato) || cliente.fotos.escritorio;
+const imagem = foto && fotos[foto.arquivo];
+---
+<section id={id} class="sobre" aria-labelledby={`${id}-titulo`}>
+  <div class="grade cartaz">
+    <h2 id={`${id}-titulo`}>Sobre</h2>
+
+    {tempo && (
+      <p class="numero">
+        <span class="numero-valor" data-contador={tempo.anos}>{tempo.anos}</span>
+        <span class="numero-rotulo">{tempo.anos === 1 ? 'ano' : 'anos'} de trajetória, desde {tempo.desde}</span>
+      </p>
+    )}
+
+    <div class={tempo ? 'apoio' : 'apoio apoio-sem-numero'}>
+      <p class="bio">{cliente.bio}</p>
+      {imagem && foto && (
+        <div class="foto">
+          <Picture
+            src={imagem}
+            alt={foto.alt}
+            formats={['avif', 'webp']}
+            widths={[240, 360, 480, 640]}
+            sizes="(max-width: 56rem) min(60vw, 18rem), 18vw"
+          />
+        </div>
+      )}
+    </div>
+  </div>
+
+  {marcos.length > 0 && (
+    <div class="grade bloco">
+      <h3 id={`${id}-trajetoria`}>Trajetória</h3>
+      <ol class="marcos" aria-labelledby={`${id}-trajetoria`}>
+        {marcos.map((m) => (
+          <li>
+            <time datetime={String(m.ano)}>{m.ano}</time>
+            <p>{m.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )}
+
+  {formacao.length > 0 && (
+    <div class="grade bloco">
+      <h3 id={`${id}-formacao`}>Formação</h3>
+      <ul class="formacao" aria-labelledby={`${id}-formacao`}>
+        {formacao.map((f) => (
+          <li>
+            <span class="curso">{f.curso}</span>
+            <span class="instituicao">
+              {f.instituicao}{f.ano && <>, <time datetime={String(f.ano)}>{f.ano}</time></>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+</section>
+{tempo && <Movimento />}
+
+<style>
+  .sobre {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    font-size: var(--texto-titulo-2);
+  }
+
+  /* --- Cartaz: número à esquerda, biografia e retrato à direita -------------- */
+
+  .cartaz {
+    row-gap: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .numero {
+    grid-column: 1 / span 6;
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .numero-valor {
+    font-size: clamp(7rem, 2rem + 18vw, 17rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.06em;
+    line-height: 0.8;
+  }
+
+  .numero-rotulo {
+    font-weight: 700;
+  }
+
+  .apoio {
+    grid-column: 8 / -1;
+  }
+
+  .apoio-sem-numero {
+    grid-column: 1 / span 7;
+  }
+
+  .bio {
+    font-size: var(--texto-medio);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .foto {
+    max-inline-size: 18rem;
+    margin-block-start: clamp(2rem, 4vw, 3rem);
+  }
+
+  .foto :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: var(--sobre-foto-proporcao, 1);
+    object-fit: cover;
+    object-position: var(--sobre-foto-foco, 50% 25%);
+    filter: var(--sobre-foto-filtro, none);
+  }
+
+  /* --- Trajetória e formação ------------------------------------------------- */
+
+  .bloco {
+    margin-block-start: clamp(3.5rem, 8vw, 6rem);
+    row-gap: 1.75rem;
+  }
+
+  h3 {
+    grid-column: 1 / -1;
+    font-size: var(--texto-titulo-3);
+  }
+
+  ol,
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .marcos {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 2rem var(--grade-vao);
+  }
+
+  .marcos li {
+    padding-block-start: 1rem;
+    border-block-start: var(--sobre-traco);
+  }
+
+  .marcos time {
+    display: block;
+    font-size: var(--texto-titulo-3);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .marcos p {
+    margin-block-start: 0.5rem;
+    max-inline-size: 34ch;
+  }
+
+  .formacao {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem var(--grade-vao);
+  }
+
+  .formacao li {
+    padding-block-start: 1rem;
+    border-block-start: var(--sobre-traco);
+  }
+
+  .curso {
+    display: block;
+    font-weight: 700;
+  }
+
+  .instituicao {
+    color: var(--cor-texto-suave);
+  }
+
+  @media (max-width: 56rem) {
+    .numero,
+    .apoio,
+    .apoio-sem-numero {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
