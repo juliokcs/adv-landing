@@ -2,7 +2,8 @@
 // Builda, serve e captura cada cliente em página inteira, desktop e mobile.
 //   npm run screenshots                todos os clientes de clientes/
 //   npm run screenshots -- <slug> ...  só os clientes indicados
-// Saída: docs/screenshots/<slug>-desktop.png e <slug>-mobile.png.
+// Saída: docs/screenshots/<slug>-desktop.png e <slug>-mobile.png (página inteira)
+// e <slug>-tela.png (primeira tela do desktop, usada na tabela de temas do README).
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -59,6 +60,11 @@ async function capturar(navegador, slug, url) {
     const destino = join(SAIDA, `${slug}-${nome}.png`);
     await pagina.screenshot({ path: destino, fullPage: true });
     console.log(`  ${destino}`);
+    if (nome === 'desktop') {
+      const tela = join(SAIDA, `${slug}-tela.png`);
+      await pagina.screenshot({ path: tela });
+      console.log(`  ${tela}`);
+    }
     await contexto.close();
   }
 }
