@@ -339,9 +339,11 @@ export function lerPlanilha(
   // Dados: chave na coluna B, valor na D.
   const dados: Record<string, unknown> = {};
   const origemDados = new Map<string, Origem>();
+  // Só chaves conhecidas: a coluna vem do arquivo do cliente e vira caminho de objeto (`__proto__` não passa).
+  const chavesDados = new Set(DADOS.map((c) => c.chave));
   aba(ABA_DADOS).eachRow((linha, n) => {
     const chave = textoCelula(linha.getCell(2));
-    if (n === 1 || !chave) return;
+    if (n === 1 || !chavesDados.has(chave)) return;
     origemDados.set(chave, { aba: ABA_DADOS, linha: n });
     definir(dados, chave, textoCelula(linha.getCell(4)));
   });

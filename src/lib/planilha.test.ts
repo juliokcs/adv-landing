@@ -112,4 +112,13 @@ describe('planilha de briefing', () => {
     const { avisos } = lerPlanilha(await idaEVolta(livro), { raiz, biblioteca });
     expect(avisos).toEqual([expect.stringMatching(/Checklist OAB: itens sem "Sim" nas linhas 3;/)]);
   });
+
+  it('ignora chave desconhecida na aba Dados', async () => {
+    const livro = criarPlanilha({ biblioteca });
+    preencher(livro, exemplo as unknown as Record<string, unknown>, 'marina-teles');
+    livro.getWorksheet('Dados')!.addRow(['', '__proto__.poluido', '', 'sim']);
+    const { cliente } = lerPlanilha(await idaEVolta(livro), { raiz, biblioteca });
+    expect(cliente).toEqual(exemplo);
+    expect(({} as Record<string, unknown>).poluido).toBeUndefined();
+  });
 });
