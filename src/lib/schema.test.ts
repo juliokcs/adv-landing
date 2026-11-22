@@ -52,6 +52,14 @@ describe('validarCliente', () => {
     expect(mensagemDeErro(comAlteracao((d) => { d.site = 'http://exemplo.adv.br'; }))).toMatch(/site: site inválido/);
   });
 
+  it('aceita projeto do Cloudflare Pages opcional e rejeita nome fora do padrão', () => {
+    expect(validarCliente(comAlteracao((d) => { d.cloudflare = 'adv-helena-prado'; })).cloudflare).toBe('adv-helena-prado');
+    expect(validarCliente(comAlteracao((d) => { delete d.cloudflare; })).cloudflare).toBeUndefined();
+    for (const ruim of ['Adv_Helena', '-helena', 'helena-', 'a'.repeat(59)]) {
+      expect(mensagemDeErro(comAlteracao((d) => { d.cloudflare = ruim; }))).toContain('cloudflare');
+    }
+  });
+
   it('informa campo obrigatório ausente em pt-BR', () => {
     const msg = mensagemDeErro(comAlteracao((d) => { delete d.nome; }));
     expect(msg).toMatch(/nome: campo obrigatório/);

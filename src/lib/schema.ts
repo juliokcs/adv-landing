@@ -77,6 +77,14 @@ export const clienteSchema = z
       protocol: /^https$/,
       error: (issue) => (issue.code === 'invalid_format' ? 'site inválido; use o endereço completo com https://' : undefined),
     }),
+    // Projeto do Cloudflare Pages que recebe o site. Sem ele, o deploy automático ignora o cliente.
+    cloudflare: z
+      .string()
+      .regex(
+        /^[a-z0-9](?:[a-z0-9-]{0,56}[a-z0-9])?$/,
+        'projeto do Cloudflare inválido; use até 58 letras minúsculas, números e hífens, sem hífen nas pontas',
+      )
+      .optional(),
     nome: texto,
     oab,
     cnpj: z
