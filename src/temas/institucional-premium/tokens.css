@@ -44,10 +44,19 @@
     --sobre-marcador-tamanho: 0.4375rem;
     --sobre-numero-peso: 300;
 
-    /* Áreas: régua azul-noite no topo de cada coluna da grade, ícone no destaque. */
+    /* Áreas: régua azul-noite no topo de cada coluna da grade; ícone como placa de
+       sinalização, glifo de ponta quadrada e junção em ângulo, claro sobre azul-noite. */
     --areas-topo: 2px solid var(--cor-primaria);
     --areas-respiro: 1.75rem 0 0;
     --areas-largura-min: 16rem;
+    --areas-icone-tamanho: 1.75rem;
+    --areas-icone-respiro: 0.625rem;
+    --areas-icone-fundo: var(--cor-primaria);
+    --areas-icone-cor: var(--cor-sobre-primaria);
+    --areas-icone-ativo: var(--cor-sobre-primaria);
+    --areas-icone-traco: 1.75;
+    --areas-icone-ponta: square;
+    --areas-icone-juncao: miter;
 
     /* Etapas e diferenciais: número leve e tabular da faixa do hero, régua azul-noite e fio da grade. */
     --etapas-contagem: decimal-leading-zero;

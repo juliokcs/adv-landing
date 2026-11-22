@@ -42,13 +42,16 @@
     --sobre-foto-raio: var(--raio);
     --sobre-foto-foco: 50% 50%;
 
-    /* Áreas: cartões macios na superfície, cantos do tema e ícone maior no destaque. */
+    /* Áreas: cartões macios na superfície, cantos do tema e ícone maior no destaque,
+       em duotom: o corpo do objeto preenchido com um véu do destaque, traço grosso e redondo. */
     --areas-fundo: var(--cor-superficie);
     --areas-topo: 0;
     --areas-raio: var(--raio);
     --areas-respiro: clamp(1.5rem, 3vw, 2rem);
     --areas-vao: 1.25rem;
     --areas-icone-tamanho: 2.5rem;
+    --areas-icone-traco: 2;
+    --areas-icone-preenchimento: color-mix(in oklab, var(--cor-destaque) 30%, transparent);
 
     /* Diferenciais: sem fio, marcador em pílula do destaque. Etapas têm variante própria (secoes/como-funciona.astro). */
     --diferenciais-traco: 0;
@@ -77,7 +80,7 @@
 
     /* Localização: quadro macio na superfície, ruas e praça no destaque esmaecido. */
     --localizacao-raio: var(--raio);
-    --localizacao-rua: color-mix(in oklab, var(--cor-destaque) 22%, transparent);
+    --localizacao-rua: color-mix(in oklab, var(--cor-destaque) 30%, transparent);
     --localizacao-praca: color-mix(in oklab, var(--cor-destaque) 14%, transparent);
 
     /* Contato: campo na superfície quente, cantos do tema. */
