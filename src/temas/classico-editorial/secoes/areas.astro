@@ -1,0 +1,149 @@
+---
+/**
+ * "Áreas de atuação" do Clássico Editorial: uma página de sumário. As áreas
+ * descem numa coluna central, com o título em itálico de corpo grande, o resumo
+ * logo abaixo e uma vinheta entre uma e outra; a tipografia faz o papel do
+ * ícone, que aqui não entra. A `descricao` abre no lugar, num `<details>`,
+ * como na seção comum (`src/secoes/areas.astro`).
+ */
+import type { PropsSecao } from '../../tipos';
+
+type Props = PropsSecao;
+const { cliente, id } = Astro.props;
+---
+<section id={id} class="areas" aria-labelledby={`${id}-titulo`}>
+  <div class="grade">
+    <h2 id={`${id}-titulo`}>Áreas de atuação</h2>
+    <ul class="sumario">
+      {cliente.areas.map((area, i) => (
+        <li>
+          {i > 0 && <span class="vinheta" aria-hidden="true"></span>}
+          <h3>{area.titulo}</h3>
+          <p class="resumo">{area.resumo}</p>
+          {area.descricao && (
+            <details>
+              <summary>
+                O que inclui<span class="sr-only">, {area.titulo}</span>
+              </summary>
+              <p>{area.descricao}</p>
+            </details>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .areas {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+    interpolate-size: allow-keywords;
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    font-size: var(--texto-titulo-2);
+    text-align: center;
+  }
+
+  .sumario {
+    grid-column: 3 / span 8;
+    margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  /* Vinheta entre as áreas: losango pequeno entre dois fios curtos. */
+  .vinheta {
+    position: relative;
+    display: block;
+    inline-size: 5.5rem;
+    block-size: 0.5rem;
+    margin: clamp(2.25rem, 5vw, 3.25rem) auto;
+    background:
+      linear-gradient(var(--cor-destaque), var(--cor-destaque)) left center / 2.25rem 1px no-repeat,
+      linear-gradient(var(--cor-destaque), var(--cor-destaque)) right center / 2.25rem 1px no-repeat;
+  }
+
+  .vinheta::before {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    inline-size: 0.375rem;
+    aspect-ratio: 1;
+    background: var(--cor-destaque);
+    translate: -50% -50%;
+    rotate: 45deg;
+  }
+
+  h3 {
+    font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.625rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  .resumo {
+    max-inline-size: 46ch;
+    margin: 0.875rem auto 0;
+    color: var(--cor-texto-suave);
+    text-wrap: balance;
+  }
+
+  details {
+    margin-block-start: 1rem;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    color: var(--cor-destaque);
+    font-style: italic;
+    cursor: pointer;
+    list-style: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--duracao) ease-out,
+      content-visibility var(--duracao) allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+
+  details p {
+    max-inline-size: 52ch;
+    margin-inline: auto;
+    padding-block-start: 0.5rem;
+    text-align: start;
+  }
+
+  @media (max-width: 56rem) {
+    .sumario {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
+  }
+</style>
