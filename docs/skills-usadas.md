@@ -1,6 +1,6 @@
 # Skills — inventário e uso
 
-Levantamento feito em 2026-11-18. Fontes: usuário (`~/.claude/skills`), plugins (`superpowers`, `frontend-design`, `claude-seo`, `marketing-skills`, `anthropic-skills`) e nativas do Claude Code. O projeto ainda não tem skills próprias; `nova-landing-advogado` será criada na issue correspondente (M6).
+Levantamento feito em 2026-11-18. Fontes: usuário (`~/.claude/skills`), plugins (`superpowers`, `frontend-design`, `claude-seo`, `marketing-skills`, `anthropic-skills`) e nativas do Claude Code. Skill própria do projeto: `nova-landing-advogado` (`.claude/skills/`), que leva um briefing em texto ou planilha até o site buildado, com lint OAB e screenshots.
 
 Legenda: ✅ usar · ➖ opcional/pontual · ❌ não se aplica
 
