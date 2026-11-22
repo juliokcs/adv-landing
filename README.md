@@ -8,6 +8,7 @@ Todo site sai em conformidade com o Provimento 205/2021 da OAB (lint no `check`)
 - Decisões e justificativas: [`docs/decisoes.md`](docs/decisoes.md)
 - Regras da OAB em itens verificáveis: [`docs/checklist-oab.md`](docs/checklist-oab.md)
 - Deploy em detalhe: [`docs/deploy.md`](docs/deploy.md)
+- Como criar um tema: [`docs/temas.md`](docs/temas.md)
 
 ## Requisitos
 
@@ -29,6 +30,10 @@ Clique na imagem para ver a página inteira. Há também a versão mobile de cad
 ### Trocar o tema de um cliente
 
 Mude o campo `tema` no `cliente.json` para um dos quatro nomes acima e rode o build. Conteúdo e seções continuam os mesmos; tipografia, composição e paleta mudam. A paleta é recalculada a partir do nome dentro da faixa de cores do tema novo, a não ser que `cores.primaria` ou `cores.destaque` estejam fixados no arquivo.
+
+### Criar um tema novo
+
+O passo a passo, a lista de tokens e o checklist de saída estão em [`docs/temas.md`](docs/temas.md).
 
 ## Cliente novo
 
