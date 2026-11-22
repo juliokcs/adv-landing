@@ -72,6 +72,10 @@ Para conferir a lista contra o código: `grep -rhoE 'var\(--(cabecalho|areas|sob
 1. Acrescente o `id` em `TEMAS` (`src/lib/schema.ts`). Isso já leva o tema ao schema, ao `novo-cliente` e à lista suspensa da planilha.
 2. Rode `npm run planilha` para regerar `docs/entregaveis/briefing-cliente.xlsx`; ajuste o texto "quatro temas" na orientação do campo `tema` em `src/lib/planilha.ts`.
 
+### Tema exclusivo de um cliente
+
+Tema sob encomenda segue os mesmos passos, com uma diferença no registro: o `id` **não** entra em `TEMAS`, e sim em `TEMAS_EXCLUSIVOS` (`src/lib/schema.ts`), com o slug do cliente dono (`'<id>': '<slug>'`). Assim ele fica fora da planilha e do `novo-cliente`, e o build de qualquer outro cliente que use o tema falha com o nome do dono. Não precisa de demo nem de entrada no Guia de Marca; os screenshots do próprio cliente fazem esse papel.
+
 ## 3. Fora do código
 
 - **Demo:** crie `clientes/<slug-demo>/cliente.json` com o tema novo (copy dentro do `docs/checklist-oab.md`) e acrescente o slug em `DEMOS` (`scripts/demos.mjs`). Lighthouse, a11y e o Guia de Marca leem essa lista.

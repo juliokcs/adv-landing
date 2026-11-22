@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { ErroCliente, validarCliente, type Cliente } from './schema';
+import { ErroCliente, conferirDonoDoTema, validarCliente, type Cliente } from './schema';
 
 export type ClienteCarregado = Cliente & { slug: string };
 
@@ -33,5 +33,7 @@ export function carregarCliente(slug = process.env.CLIENTE ?? '', raiz = RAIZ_CL
     throw new ErroCliente(`JSON inválido em ${arquivo}: ${(erro as Error).message}`);
   }
 
-  return { ...validarCliente(dados, arquivo), slug };
+  const cliente = validarCliente(dados, arquivo);
+  conferirDonoDoTema(cliente.tema, slug);
+  return { ...cliente, slug };
 }
