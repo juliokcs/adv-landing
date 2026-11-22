@@ -1,0 +1,172 @@
+---
+/**
+ * "Áreas de atuação" do Contemporâneo Minimal: um índice. Cada área é uma
+ * linha inteira da grade, aberta por régua preta grossa, com o título em
+ * escala de cartaz colado à esquerda e o resumo deslocado para as colunas da
+ * direita, como o texto do hero. Sem ícone e sem cartão: tamanho e peso fazem
+ * a hierarquia. A `descricao` abre no lugar, num `<details>`, como na seção
+ * comum (`src/secoes/areas.astro`).
+ */
+import type { PropsSecao } from '../../tipos';
+
+type Props = PropsSecao;
+const { cliente, id } = Astro.props;
+---
+<section id={id} class="areas" aria-labelledby={`${id}-titulo`}>
+  <div class="grade">
+    <h2 id={`${id}-titulo`}>Áreas de atuação</h2>
+  </div>
+  <ul class="indice">
+    {cliente.areas.map((area) => (
+      <li class="grade">
+        <h3>{area.titulo}</h3>
+        <div class="texto">
+          <p>{area.resumo}</p>
+          {area.descricao && (
+            <details>
+              <summary>
+                O que inclui<span class="sr-only">, {area.titulo}</span>
+                <span class="marca" aria-hidden="true"></span>
+              </summary>
+              <p>{area.descricao}</p>
+            </details>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .areas {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+    interpolate-size: allow-keywords;
+  }
+
+  h2 {
+    grid-column: 1 / -1;
+    font-size: var(--texto-titulo-2);
+  }
+
+  .indice {
+    margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A régua fica na largura do conteúdo, não da tela. */
+  li {
+    position: relative;
+    row-gap: 1.25rem;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    inset: 0 var(--margem) auto;
+    border-block-start: var(--areas-topo, 2px solid var(--cor-texto));
+  }
+
+  h3 {
+    grid-column: 1 / span 7;
+    font-size: clamp(2rem, 1.2rem + 2.8vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .texto {
+    grid-column: 9 / -1;
+    padding-block-start: 0.4rem;
+  }
+
+  .texto > p {
+    font-size: var(--texto-medio);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  details {
+    margin-block-start: 1rem;
+  }
+
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-block-size: 2.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  /* Mais que vira menos: a haste vertical gira até deitar. */
+  .marca {
+    position: relative;
+    inline-size: 0.75rem;
+    aspect-ratio: 1;
+  }
+
+  .marca::before,
+  .marca::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    block-size: 2px;
+    margin-block-start: -1px;
+    background: currentColor;
+    transition: rotate var(--duracao) ease-out;
+  }
+
+  .marca::after {
+    rotate: 90deg;
+  }
+
+  details[open] .marca::after {
+    rotate: 0deg;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--duracao) ease-out,
+      content-visibility var(--duracao) allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+
+  details p {
+    padding-block-start: 0.5rem;
+    color: var(--cor-texto-suave);
+  }
+
+  @media (max-width: 56rem) {
+    h3,
+    .texto {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marca::before,
+    .marca::after,
+    details::details-content {
+      transition: none;
+    }
+  }
+</style>
