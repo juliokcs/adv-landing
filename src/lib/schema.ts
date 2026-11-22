@@ -13,6 +13,16 @@ export const TEMAS = [
   'humano-proximo',
 ] as const;
 
+/**
+ * Temas sob encomenda: id do tema → slug do único cliente que pode usá-lo.
+ * O código fica em `src/temas/<id>/`, como o dos públicos (ver `docs/temas.md`),
+ * mas o id fica fora de `TEMAS`: planilha e `novo-cliente` não o oferecem.
+ */
+export const TEMAS_EXCLUSIVOS = {} as const satisfies Readonly<Record<string, string>>;
+
+/** Todo tema que o schema aceita; o dono do exclusivo é conferido por `conferirDonoDoTema`. */
+export const TODOS_TEMAS = [...TEMAS, ...Object.keys(TEMAS_EXCLUSIVOS)] as [Tema, ...Tema[]];
+
 /** Seções que o cliente pode ligar e ordenar. Cabeçalho e rodapé são fixos. */
 export const SECOES = [
   'hero',
@@ -71,7 +81,10 @@ export const itemFaq = z.strictObject({ pergunta: texto, resposta: texto });
 
 export const clienteSchema = z
   .strictObject({
-    tema: z.enum(TEMAS),
+    tema: z.enum(TODOS_TEMAS, {
+      // Lista só os públicos: tema exclusivo não aparece como opção.
+      error: (issue) => (issue.code === 'invalid_value' ? `valor inválido; use um destes: ${TEMAS.join(', ')}` : undefined),
+    }),
     // Endereço público do site; vira o `site` do Astro (URLs canônicas, sitemap, OG).
     site: z.url({
       protocol: /^https$/,
@@ -211,7 +224,7 @@ export const clienteSchema = z
   });
 
 export type Cliente = z.output<typeof clienteSchema>;
-export type Tema = (typeof TEMAS)[number];
+export type Tema = (typeof TEMAS)[number] | keyof typeof TEMAS_EXCLUSIVOS;
 export type Secao = (typeof SECOES)[number];
 
 export class ErroCliente extends Error {
@@ -276,6 +289,18 @@ export function analisarCliente(dados: unknown): { cliente: Cliente; problemas?:
   const resultado = clienteSchema.safeParse(dados, { error: mensagemPtBr });
   if (resultado.success) return { cliente: resultado.data };
   return { problemas: resultado.error.issues.map((issue) => ({ caminho: caminho(issue.path), mensagem: issue.message })) };
+}
+
+/** Recusa tema exclusivo usado por quem não é o dono. */
+export function conferirDonoDoTema(
+  tema: string,
+  slug: string,
+  exclusivos: Readonly<Record<string, string>> = TEMAS_EXCLUSIVOS,
+): void {
+  const dono = exclusivos[tema];
+  if (dono !== undefined && dono !== slug) {
+    throw new ErroCliente(`O tema "${tema}" é exclusivo do cliente "${dono}" e não pode ser usado por "${slug}". Use um destes: ${TEMAS.join(', ')}.`);
+  }
 }
 
 /** Valida os dados do cliente. Lança `ErroCliente` com uma linha por problema. */

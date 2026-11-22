@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { carregarCliente } from './cliente';
 import { arquivoFonte, svgOg } from './og';
 import { dadosEstruturados, jsonLd, robotsTxt } from './seo';
-import { TEMAS } from './schema';
+import { TODOS_TEMAS } from './schema';
 
 const site = new URL('https://exemplo.adv.br');
 const cliente = carregarCliente('exemplo');
@@ -52,7 +52,7 @@ describe('robotsTxt', () => {
 });
 
 describe('imagem OG', () => {
-  it.each(TEMAS)('encontra o woff2 das fontes do tema %s', async (id) => {
+  it.each(TODOS_TEMAS)('encontra o woff2 das fontes do tema %s', async (id) => {
     const { default: tema } = await import(`../temas/${id}/index.ts`);
     for (const fonte of tema.fontes) expect(arquivoFonte(fonte)).toMatch(/-latin-[a-z]+-normal\.woff2$/);
   });

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ErroCliente, MENSAGEM_WHATSAPP, validarCliente } from './schema';
+import { ErroCliente, MENSAGEM_WHATSAPP, TEMAS, TEMAS_EXCLUSIVOS, conferirDonoDoTema, validarCliente } from './schema';
 
 const exemplo = JSON.parse(
   readFileSync(new URL('../../clientes/exemplo/cliente.json', import.meta.url), 'utf8'),
@@ -154,5 +154,28 @@ describe('validarCliente', () => {
   it('aponta o índice do item com problema', () => {
     const msg = mensagemDeErro(comAlteracao((d) => { d.areas[1].titulo = ''; }));
     expect(msg).toContain('areas[1].titulo');
+  });
+});
+
+describe('tema exclusivo', () => {
+  const exclusivos = { 'tema-da-casa': 'helena-prado' };
+
+  it('aceita o tema para o cliente dono', () => {
+    expect(() => conferirDonoDoTema('tema-da-casa', 'helena-prado', exclusivos)).not.toThrow();
+  });
+
+  it('recusa o tema para outro cliente, dizendo quem é o dono', () => {
+    expect(() => conferirDonoDoTema('tema-da-casa', 'livia-saraiva', exclusivos)).toThrow(ErroCliente);
+    expect(() => conferirDonoDoTema('tema-da-casa', 'livia-saraiva', exclusivos)).toThrow(
+      'O tema "tema-da-casa" é exclusivo do cliente "helena-prado" e não pode ser usado por "livia-saraiva".',
+    );
+  });
+
+  it('não restringe os temas públicos', () => {
+    for (const tema of TEMAS) expect(() => conferirDonoDoTema(tema, 'livia-saraiva', exclusivos)).not.toThrow();
+  });
+
+  it('fica fora da lista pública que planilha e novo-cliente oferecem', () => {
+    for (const tema of Object.keys(TEMAS_EXCLUSIVOS)) expect(TEMAS).not.toContain(tema);
   });
 });
