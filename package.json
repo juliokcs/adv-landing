@@ -19,7 +19,8 @@
     "screenshots": "node scripts/screenshots.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "a11y": "playwright test",
-    "planilha": "node scripts/planilha-briefing.mjs"
+    "planilha": "node scripts/planilha-briefing.mjs",
+    "guia-de-marca": "node scripts/guia-de-marca.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -42,6 +43,7 @@
     "@playwright/test": "^1.65.1",
     "@types/fontkit": "^2.0.9",
     "@types/node": "^22.20.5",
+    "docx": "^9.16.0",
     "exceljs": "^4.4.0",
     "playwright": "^1.65.1",
     "typescript": "^6.0.3",

@@ -71,6 +71,7 @@ O script faz as perguntas do briefing uma a uma e valida cada resposta na hora. 
 | `npm run build:todos` | Gera todos os clientes de `clientes/`. |
 | `npm run check` | `astro check`, testes (Vitest) e lint OAB de todos os clientes. Precisa passar antes de qualquer commit. |
 | `npm run planilha` | Regera `docs/entregaveis/briefing-cliente.xlsx` a partir do schema, da biblioteca de áreas e do checklist OAB. |
+| `npm run guia-de-marca` | Gera `docs/entregaveis/guia-de-marca.pdf` e `.docx` a partir das 4 demos (rode `npm run screenshots` antes se os temas mudaram). |
 | `npm run lint-oab` | Só o lint OAB: erro para propaganda vedada, aviso para termo que também aparece em texto técnico. |
 | `npm run screenshots` | Builda e captura desktop (1440px) e mobile (390px) de todos os clientes em `docs/screenshots/`. Aceita slugs: `npm run screenshots -- <slug> ...`. |
 | `npm run lighthouse` | Lighthouse CI nas 4 demos, mobile, mínimo de 95 nas quatro categorias. |
