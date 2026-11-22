@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { z } from 'zod';
-import { ErroCliente, MENSAGEM_WHATSAPP, SECOES, TEMAS, clienteSchema, validarCampo, validarCliente, type Cliente, type Secao } from './schema.ts';
+import { ErroCliente, MENSAGEM_WHATSAPP, SECOES, TEMAS, clienteSchema, conferirDonoDoTema, validarCampo, validarCliente, type Cliente, type Secao } from './schema.ts';
 import { carregarBiblioteca, encontrarArea, type AreaModelo } from './biblioteca.ts';
 import { slugify } from './slug.ts';
 
@@ -191,6 +191,7 @@ export async function entrevistar(perguntar: Perguntar, { raiz, avisar = () => {
 /** Valida e grava `<raiz>/<slug>/cliente.json` com a pasta `fotos/`. Nunca sobrescreve. */
 export function salvarCliente(slug: string, dados: unknown, raiz: string): string {
   const cliente: Cliente = validarCliente(dados);
+  conferirDonoDoTema(cliente.tema, slug);
   const pasta = join(raiz, slug);
   if (existsSync(pasta)) throw new ErroCliente(`O cliente "${slug}" já existe em ${pasta}.`);
   mkdirSync(join(pasta, 'fotos'), { recursive: true });
