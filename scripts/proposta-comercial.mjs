@@ -89,6 +89,28 @@ const blocos = [
   { tipo: 'p', texto: 'Pacote escolhido: [[Essencial, Profissional ou Escritório]].' },
   { tipo: 'p', texto: 'Itens avulsos: artigo adicional, R$ [[180]] por artigo; alteração além da franquia mensal, R$ [[90]] por pedido; troca de tema, R$ [[900]].' },
 
+  { tipo: 'h2', texto: 'Opcional: tema exclusivo' },
+  { tipo: 'p', texto: 'Em vez de um dos quatro temas do Guia de Marca, um tema desenhado só para o contratante, que nenhum outro cliente pode usar. Soma-se a qualquer pacote.' },
+  {
+    tipo: 'lista',
+    itens: [
+      'Até [[2]] rodadas de direção visual antes da montagem: tipografia, faixa de cores, composição e referências, apresentadas em pranchas para aprovação.',
+      'Seções com composição própria, não só troca de cor e fonte: no mínimo [[2]] além da abertura.',
+      'Abertura da página (hero) com um momento visual próprio, que respeita a preferência do visitante por menos movimento.',
+      'Auditoria de acessibilidade no nível AA das diretrizes WCAG e de desempenho pelo Lighthouse, com nota mínima de 95 nas quatro categorias, antes da publicação.',
+    ],
+  },
+  {
+    tipo: 'tabela',
+    colunas: ['Item', 'Prazo adicional', 'Valor'],
+    larguras: [0.4, 0.3, 0.3],
+    linhas: [
+      ['Tema exclusivo (pagamento único, além da implantação do pacote)', '[[15]] dias úteis', 'R$ [[6.500]]'],
+      ['Manutenção do tema exclusivo (soma-se à mensalidade)', '', 'R$ [[60]] por mês'],
+    ],
+  },
+  { tipo: 'p', texto: 'Tema exclusivo contratado: [[Sim ou Não]].' },
+
   { tipo: 'h1', texto: '5. Investimento e pagamento' },
   {
     tipo: 'tabela',
@@ -159,6 +181,7 @@ const blocos = [
     itens: [
       'Textos, fotos, nome e domínio são do contratante.',
       'A base técnica do site é do contratado e é licenciada ao contratante enquanto durar a manutenção.',
+      'Tema exclusivo, quando contratado: o desenho visual criado para o contratante (composição das seções, abertura, combinação de tipografia e cores e elementos gráficos) é de uso exclusivo dele e não é oferecido nem reaproveitado para outro cliente, mesmo após o encerramento. O código que implementa o tema segue a regra da base técnica, e melhorias genéricas da base feitas durante o trabalho (correções, acessibilidade, desempenho) podem servir a todos os sites. As fontes usadas são de licença aberta e continuam livres para qualquer uso.',
       'A manutenção pode ser encerrada por qualquer das partes com [[30]] dias de aviso. No encerramento, o contratante recebe os arquivos do site publicado e o conteúdo em formato aberto, e o contratado apoia a transferência do domínio.',
     ],
   },
