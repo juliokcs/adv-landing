@@ -18,7 +18,8 @@
     "novo-cliente": "node scripts/novo-cliente.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "a11y": "playwright test"
+    "a11y": "playwright test",
+    "planilha": "node scripts/planilha-briefing.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -41,6 +42,7 @@
     "@playwright/test": "^1.65.1",
     "@types/fontkit": "^2.0.9",
     "@types/node": "^22.20.5",
+    "exceljs": "^4.4.0",
     "playwright": "^1.65.1",
     "typescript": "^6.0.3",
     "vitest": "^5.1.1"
