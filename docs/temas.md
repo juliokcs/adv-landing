@@ -49,7 +49,7 @@ Tudo dentro de `@layer tema { ... }`. **Sem cores fixas**: cor vem da paleta (`-
 |---|---|---|
 | `--cabecalho-*` | Cabeçalho | `fio`, `fundo`, `texto`, `suave`, `monograma`, `nome-fonte`, `nome-peso`, `nome-tamanho`, `nome-estilo`, `link-fundo`, `link-raio`, `link-sublinhado` |
 | `--sobre-*` | Sobre | `traco`, `marcador-cor`, `marcador-raio`, `marcador-tamanho`, `ano-fonte`, `ano-peso`, `ano-estilo`, `numero-cor`, `numero-peso`, `foto-proporcao`, `foto-raio`, `foto-filtro`, `foto-foco` |
-| `--areas-*` | Áreas | `topo`, `borda`, `fundo`, `raio`, `respiro`, `vao`, `largura-min`, `icone-cor`, `icone-ativo`, `icone-tamanho`, `icone-traco` |
+| `--areas-*` | Áreas | `topo`, `borda`, `fundo`, `raio`, `respiro`, `vao`, `largura-min`; desenho do ícone: `icone-cor`, `icone-ativo`, `icone-tamanho`, `icone-traco`, `icone-ponta`, `icone-juncao`, `icone-preenchimento` (duotom, só nos paths de `FORMAS`), `icone-fundo`, `icone-respiro`, `icone-raio` (placa) |
 | `--etapas-*` | Como funciona | `contagem`, `traco`, `numero-cor`, `numero-peso`, `numero-tamanho`, `numero-estilo`, `numero-fundo`, `numero-raio`, `numero-caixa` |
 | `--diferenciais-*` | Diferenciais | `traco`, `fundo`, `marcador-cor`, `marcador-largura`, `marcador-altura`, `marcador-raio` |
 | `--equipe-*` | Equipe | `largura-min`, `foto-proporcao`, `foto-raio`, `foto-filtro` |
@@ -64,7 +64,7 @@ Para conferir a lista contra o código: `grep -rhoE 'var\(--(cabecalho|areas|sob
 ### `secoes/`
 
 - `hero.astro` é obrigatório e é onde mora o momento memorável do tema. Use os helpers de `src/movimento/` (`data-entrada`, `data-reveal`); o estado oculto só existe com script e movimento permitido.
-- Outra variante só quando a composição muda (estrutura, não cor): ver Equipe no Institucional Premium e Como funciona no Humano e Próximo. Para mudar só a aparência, prefira tokens.
+- Outra variante só quando a composição muda (estrutura, não cor): ver Sobre e Áreas no Clássico Editorial e no Contemporâneo Minimal, Equipe no Institucional Premium e Como funciona no Humano e Próximo. Para mudar só a aparência, prefira tokens. Cada tema tem pelo menos uma seção com composição própria além do hero.
 - Toda seção recebe `PropsSecao` (`cliente`, `tema`, `id`) e usa `id` como âncora no elemento raiz.
 
 ## 2. Registro no código
