@@ -5,10 +5,11 @@
  * cartão: abre no lugar, por teclado ou toque, sem JS e sem tirar o leitor da
  * lista. O ícone vem do título (`src/lib/icones.ts`).
  *
- * A estrutura é a mesma nos quatro temas; superfície, fio, raio e cor do ícone
- * vêm dos tokens `--areas-*` do `tokens.css` de cada tema.
+ * Usada pelos temas sem variante própria de Áreas. Superfície, fio e raio vêm
+ * dos tokens `--areas-*`; o desenho do ícone (traço, ponta, junção, duotom e
+ * placa) vem dos `--areas-icone-*` do `tokens.css` de cada tema.
  */
-import { ICONES, iconeDaArea } from '../lib/icones';
+import { FORMAS, ICONES, iconeDaArea } from '../lib/icones';
 import type { PropsSecao } from '../temas/tipos';
 
 type Props = PropsSecao;
@@ -18,10 +19,12 @@ const { cliente, id } = Astro.props;
   <div class="grade">
     <h2 id={`${id}-titulo`}>Áreas de atuação</h2>
     <ul class="areas-lista">
-      {cliente.areas.map((area) => (
+      {cliente.areas.map((area) => {
+        const icone = iconeDaArea(area.titulo);
+        return (
         <li class="area">
           <svg class="area-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            {ICONES[iconeDaArea(area.titulo)].map((d) => <path d={d} />)}
+            {ICONES[icone].map((d, i) => <path d={d} class={FORMAS[icone].includes(i) ? 'forma' : undefined} />)}
           </svg>
           <h3>{area.titulo}</h3>
           <p class="area-resumo">{area.resumo}</p>
@@ -35,7 +38,8 @@ const { cliente, id } = Astro.props;
             </details>
           )}
         </li>
-      ))}
+        );
+      })}
     </ul>
   </div>
 </section>
@@ -74,17 +78,25 @@ const { cliente, id } = Astro.props;
   }
 
   .area-icone {
+    box-sizing: content-box;
     inline-size: var(--areas-icone-tamanho, 2rem);
     block-size: auto;
+    padding: var(--areas-icone-respiro, 0);
+    border-radius: var(--areas-icone-raio, 0);
+    background: var(--areas-icone-fundo, transparent);
     fill: none;
     stroke: currentColor;
     stroke-width: var(--areas-icone-traco, 1.5);
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    stroke-linecap: var(--areas-icone-ponta, round);
+    stroke-linejoin: var(--areas-icone-juncao, round);
     color: var(--areas-icone-cor, var(--cor-destaque));
     transition:
       color var(--duracao) ease-out,
       translate var(--duracao) ease-out;
+  }
+
+  .area-icone .forma {
+    fill: var(--areas-icone-preenchimento, none);
   }
 
   /* Intenção: o cartão sob o ponteiro ou com foco dentro acende o ícone. */

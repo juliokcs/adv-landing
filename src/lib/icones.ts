@@ -4,7 +4,9 @@
  * que todas as áreas de um site pareçam da mesma família. Área sem palavra
  * reconhecida recebe a balança.
  *
- * Cada ícone é uma lista de `d` de `<path>`; o traço e a cor vêm do CSS.
+ * Cada ícone é uma lista de `d` de `<path>`; traço, ponta, cor, preenchimento
+ * e placa vêm dos tokens `--areas-icone-*` do tema, que dão a cada um o seu
+ * desenho. Temas cujas Áreas dispensam o ícone nem importam este arquivo.
  */
 export const ICONES = {
   balanca: ['M12 3v17', 'M8 20h8', 'M5 7h14', 'M5 7l-3 7a3 3 0 0 0 6 0z', 'M19 7l-3 7a3 3 0 0 0 6 0z'],
@@ -25,6 +27,27 @@ export const ICONES = {
 export type NomeIcone = keyof typeof ICONES;
 
 /**
+ * Índices dos paths que são silhueta fechada (corpo do objeto, não alça nem
+ * haste). O tema que desenha em duotom preenche só esses, por
+ * `--areas-icone-preenchimento`; nos outros, o preenchimento fica vazio.
+ */
+export const FORMAS: Record<NomeIcone, readonly number[]> = {
+  balanca: [3, 4],
+  predio: [0, 1],
+  documento: [0],
+  sacola: [0],
+  casa: [1],
+  chave: [0],
+  maleta: [0],
+  'guarda-chuva': [0],
+  calculadora: [0],
+  escudo: [0],
+  cadeado: [0],
+  coracao: [0],
+  folha: [0],
+};
+
+/**
  * Palavras (sem acento, minúsculas) que apontam para cada ícone. A ordem
  * importa: o tema mais específico vem antes, então "Contratos imobiliários"
  * fica com a chave e "Consumidor para empresas" com a sacola.
@@ -42,8 +65,9 @@ const PALAVRAS: [NomeIcone, RegExp][] = [
   ['cadeado', /digital|dados|lgpd|tecnolog|internet/],
   ['coracao', /saude|medic/],
   ['folha', /ambient|agrar/],
-  ['predio', /empresar|societ|startup|recuperacao judicial|falenc/],
+  // Antes do prédio: "Contratos Empresariais" ao lado de "Direito Societário" não repete o ícone.
   ['documento', /contrat/],
+  ['predio', /empresar|societ|startup|recuperacao judicial|falenc/],
 ];
 
 export function iconeDaArea(titulo: string): NomeIcone {
