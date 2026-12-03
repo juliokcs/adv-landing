@@ -1,0 +1,43 @@
+---
+/**
+ * `404.html`: sem ele o Cloudflare Pages trata o site como SPA e responde a home
+ * com status 200 em qualquer caminho. Com ele, o endereço inexistente devolve 404.
+ */
+import tema from 'virtual:adv/tema';
+import Base from '../layouts/Base.astro';
+import { carregarCliente } from '../lib/cliente';
+import Cabecalho from '../secoes/Cabecalho.astro';
+
+const cliente = carregarCliente();
+---
+<Base cliente={cliente} tema={tema} titulo={`Página não encontrada · ${cliente.nome}`}>
+  <meta slot="head" name="robots" content="noindex" />
+  <Cabecalho slot="cabecalho" cliente={cliente} tema={tema} inicio="/" />
+
+  <section class="nao-encontrada" aria-labelledby="nao-encontrada-titulo">
+    <h1 id="nao-encontrada-titulo">Página não encontrada</h1>
+    <p>O endereço pode ter mudado ou estar incorreto.</p>
+    <p><a href="/">Voltar ao site</a></p>
+  </section>
+</Base>
+
+<style>
+  .nao-encontrada {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    inline-size: 100%;
+    max-inline-size: calc(var(--largura-texto) + 2 * var(--margem));
+    margin-inline: auto;
+    padding: clamp(4.5rem, 12vw, 9rem) var(--margem);
+  }
+
+  h1 {
+    font-size: var(--texto-titulo-2);
+  }
+
+  p:first-of-type {
+    font-size: var(--texto-medio);
+    color: var(--cor-texto-suave);
+  }
+</style>
