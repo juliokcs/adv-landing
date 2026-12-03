@@ -20,6 +20,15 @@ const clientes = readdirSync(RAIZ, { withFileTypes: true })
   }))
   .sort((a, b) => a.slug.localeCompare(b.slug));
 
+function existeCommit(sha) {
+  try {
+    execFileSync('git', ['cat-file', '-e', `${sha}^{commit}`], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function falhar(mensagem) {
   console.error(mensagem);
   process.exit(1);
@@ -31,8 +40,9 @@ let alvos;
 if (opcao === '--todos') {
   alvos = alvosDoDeploy(['src/'], clientes);
 } else if (opcao === '--desde') {
-  // Primeiro push de um branch chega com o SHA zerado: sem base para comparar, publica todos.
-  const semBase = !valor || /^0+$/.test(valor);
+  // Sem base para comparar, publica todos: primeiro push de um branch (SHA zerado) ou
+  // force-push, que deixa o SHA anterior inexistente no clone do runner.
+  const semBase = !valor || /^0+$/.test(valor) || !existeCommit(valor);
   const arquivos = semBase
     ? ['src/']
     : execFileSync('git', ['diff', '--name-only', valor, 'HEAD'], { encoding: 'utf8' }).split('\n').filter(Boolean);
