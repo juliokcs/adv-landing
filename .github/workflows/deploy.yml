@@ -25,6 +25,9 @@ permissions:
 jobs:
   planejar:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     outputs:
       alvos: ${{ steps.alvos.outputs.alvos }}
     steps:
@@ -39,12 +42,16 @@ jobs:
         env:
           EVENTO: ${{ github.event_name }}
           CLIENTE: ${{ inputs.cliente }}
-          ANTES: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$EVENTO" = "workflow_dispatch" ]; then
             if [ "$CLIENTE" = "todos" ]; then node scripts/deploy-alvos.mjs --todos; else node scripts/deploy-alvos.mjs "$CLIENTE"; fi
           else
-            node scripts/deploy-alvos.mjs --desde "$ANTES"
+            # Base = último push que terminou com sucesso, não o push anterior: a fila do
+            # `concurrency` cancela runs, e a mudança de um run cancelado nunca seria publicada.
+            # Sem base (primeiro deploy, ou SHA que sumiu num force-push), publica todos.
+            BASE=$(gh run list --workflow=Deploy --branch=main --event=push --status=success --limit 1 --json headSha --jq '.[0].headSha // empty')
+            node scripts/deploy-alvos.mjs --desde "$BASE"
           fi
 
   publicar:
