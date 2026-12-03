@@ -37,3 +37,17 @@ Proibido: promessa de resultado, preço ou "consulta grátis" como chamariz, sup
 ## Fluxo de trabalho
 Respostas no chat em modo caveman (pt-BR, curtas). Código, commits, issues e docs em prosa normal.
 Uma issue por sessão: `gh issue view N` → branch `issue-N-slug` → implementar lendo só o necessário → build + check → commit `Closes #N` → PR/merge → comentário de 2–3 linhas na issue. Imprevistos viram issue nova. Decisões novas vão para `docs/decisoes.md` (uma linha).
+
+## Agent skills
+
+### Issue tracker
+
+Issues no GitHub Issues do repo (CLI `gh`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Vocabulário padrão: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` e `docs/adr/` na raiz. See `docs/agents/domain.md`.
