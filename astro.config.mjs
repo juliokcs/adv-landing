@@ -17,5 +17,6 @@ export default defineConfig({
   outDir: slug ? `./dist/${slug}` : './dist',
   // Sitemap só com `site`; a página de confirmação do formulário é `noindex` e fica de fora.
   integrations: cliente ? [sitemap({ filter: (pagina) => !pagina.endsWith(CAMINHO_ENVIADO) })] : [],
-  vite: { plugins: cliente ? [montagem(cliente)] : [] },
+  // `assetsInlineLimit: 0` mantém todo script em arquivo próprio (CSP `script-src 'self'`, sem hashes por build).
+  vite: { plugins: cliente ? [montagem(cliente)] : [], build: { assetsInlineLimit: 0 } },
 });
