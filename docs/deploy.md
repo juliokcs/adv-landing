@@ -27,6 +27,8 @@ O `cliente.json` precisa do campo `cloudflare` com o nome do projeto:
 | Push que só muda docs, testes ou outros scripts | Ninguém |
 | Manual: **Actions → Deploy → Run workflow**, campo `cliente` | O slug informado, ou todos com `todos` |
 
+No push, a comparação é com o último deploy de push que terminou com sucesso, não com o push anterior: pushes seguidos podem ter runs cancelados pela fila, e assim nenhuma mudança se perde. Sem deploy anterior com sucesso, publica todos. Um deploy manual não avança essa base.
+
 Pelo terminal, o manual é `gh workflow run deploy.yml -f cliente=<slug>`.
 
 Cada cliente roda num job separado (`publicar <slug>`): a falha de um não impede os outros. Antes do build, o job roda o lint OAB do cliente; o build também valida o `cliente.json`. Para conferir localmente quem seria publicado: `node scripts/deploy-alvos.mjs --desde <sha>`.
