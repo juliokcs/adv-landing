@@ -20,12 +20,13 @@ const CRITERIOS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const DESKTOP = { width: 1440, height: 900 };
 const ESTREITO = { width: 390, height: 844 };
 
-/** Caminhos de todas as páginas do site (`/`, `/privacidade/`, `/artigos/x/`...). */
+/** Caminhos de todas as páginas do site (`/`, `/privacidade/`, `/artigos/x/`...) e a `/404.html`. */
 function paginas(slug: string): string[] {
   const raiz = join('dist', slug);
   return readdirSync(raiz, { recursive: true, encoding: 'utf8' })
     .filter((f) => f.endsWith('index.html'))
     .map((f) => ['', ...f.split(sep).slice(0, -1), ''].join('/'))
+    .concat('/404.html')
     .sort();
 }
 
